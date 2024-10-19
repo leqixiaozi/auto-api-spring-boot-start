@@ -1,0 +1,49 @@
+package cc.autoapi.pucong.auto.flow.provider.sys.controller;
+
+import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
+import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
+import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
+import cc.autoapi.pucong.auto.flow.provider.sys.entity.UserLoginVo;
+import cc.autoapi.pucong.auto.flow.provider.sys.service.SysLoginService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+
+/**
+ * @author pucong
+ * @company gitee.com/pucong
+ * @create 2020-12-01
+ */
+@RestController
+@RequestMapping("/sys/login")
+public class SysLoginController implements AutoFlowExceptionHandler {
+
+    @Autowired
+    private SysLoginService sysLoginService;
+
+    @GetMapping("/isLogin")
+    public Res<Boolean> isLogin() {
+        Boolean aBoolean = sysLoginService.isLogin();
+        return Res.ok(aBoolean);
+    }
+
+    @GetMapping("/getLoginUser")
+    public Res<UserJwt> getLoginUser() {
+        UserJwt userJwt = sysLoginService.getLoginUser();
+        return Res.ok(userJwt);
+    }
+
+    @PostMapping("/login")
+    public Res<UserJwt> login(@Valid @RequestBody UserLoginVo userLoginVo) {
+        UserJwt userJwt = sysLoginService.login(userLoginVo);
+        return Res.ok(userJwt);
+    }
+
+    @GetMapping("/loginOut")
+    public Res<SysReturnUrl> loginOut() {
+        SysReturnUrl sysReturnUrl = sysLoginService.loginOut();
+        return Res.ok(sysReturnUrl);
+    }
+}

@@ -1,0 +1,100 @@
+package cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.handler;
+
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDto;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.log.LogNodeHandlerMsgDto;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriberAbstract;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
+import cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.entity.node.*;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecLogPublish;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.LogLevelTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.MsgTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+
+import java.util.List;
+
+/**
+ * 节点执行处理器
+ */
+@Slf4j
+public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDto> {
+
+    public ProcessExecNodeHandler() {
+        super();
+    }
+
+    @Override
+    public Integer getIndexSort() {
+        return 0;
+    }
+
+    @Override
+    public String getMessageType() {
+        return MsgTypeEnum.NODE_MSG.getType();
+    }
+
+    @Override
+    public void receiveMessage(NodeHandlerMsgDto dto) {
+        // 判断api状态
+        ApiExecResult apiStatus = DataBus.getApiStatus(dto.getInstanceId());
+        if (apiStatus.getRunStatus() == RunStatusEnum.执行失败 || apiStatus.getRunStatus() == RunStatusEnum.执行成功) {
+            return;
+        }
+
+        String apiId = dto.getApiId();
+        String instanceId = dto.getInstanceId();
+        String nodeId = dto.getNodeId();
+
+        ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
+        ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
+        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, nodeId));
+
+        List<TaskNode> taskNodeList = DataBus.getTaskNodeList(apiId);
+        TaskNode taskNode = taskNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().get();
+        if (taskNode == null) {
+            String logContent = String.format("未找到执行节点,instanceId:{},nodeId:{}", instanceId, nodeId);
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, LogLevelTypeEnum.ERROR, logContent));
+            apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
+            apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
+            return;
+        }
+
+        ExecNode execNode = new ExecNode(taskNode);
+        if (NodeTypeEnum.FOR.getKey().equals(taskNode.getNodeType())) {
+            execNode = new ExecNodeFor(taskNode);
+        } else if (NodeTypeEnum.PROCESS.getKey().equals(taskNode.getNodeType())) {
+            execNode = new ExecNodeProcess(taskNode);
+        }
+        DataBus.addExecNodeList(instanceId, execNode);
+        AbstractTask task = TaskFactory.getTask(execNode.getNodeType());
+        task.setApiId(apiId);
+        task.setInstanceId(instanceId);
+        task.setExecNode(execNode);
+
+        try {
+            task.handle();
+            // 设置节点状态
+            execNode.setNodeExecResult(NodeExecResult.ok());
+            // 成功通知
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId));
+        } catch (Exception e) {
+            String stackTrace = ExceptionUtils.getStackTrace(e);
+            String logContent = String.format("节点执行失败,api实例id：%s，节点名称:%s,\r error: %s", instanceId, execNode.getNodeName(), stackTrace);
+            log.error(String.format("节点执行失败,api实例id：%s，节点id:%s", instanceId, execNode.getUuid()), e);
+            apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
+            apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, LogLevelTypeEnum.ERROR, logContent));
+            execNode.setNodeExecResult(NodeExecResult.error(logContent));
+        }
+    }
+}

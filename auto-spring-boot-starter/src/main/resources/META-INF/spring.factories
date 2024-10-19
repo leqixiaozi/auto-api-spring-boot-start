@@ -1,1 +1,1 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.collapse.union.gitee.auto.spring.boot.start.AutoServiceAutoConfiguration
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=cc.autoapi.pucong.auto.flow.spring.boot.start.AutoServiceAutoConfiguration

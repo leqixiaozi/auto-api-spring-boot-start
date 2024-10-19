@@ -3,11 +3,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.collapse.union.gitee</groupId>
+        <groupId>cc.autoapi.pucong.auto.flow</groupId>
         <artifactId>auto-core-parent</artifactId>
         <version>${auto.version}</version>
     </parent>
-    <groupId>com.collapse.union.gitee</groupId>
+    <groupId>cc.autoapi.pucong.auto.flow</groupId>
     <artifactId>auto-core-root</artifactId>
     <name>auto-core-root</name>
     <description>api-operation project for Spring Boot</description>
