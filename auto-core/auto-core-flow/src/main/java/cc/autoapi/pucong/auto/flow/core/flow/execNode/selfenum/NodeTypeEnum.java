@@ -1,7 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system.*;
-import cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.system.*;
+
 import org.apache.commons.lang3.StringUtils;
 
 /**
