@@ -1,6 +1,6 @@
 package com.collapse.union.gitee.auto.core.root.utils;
 
-import cc.autoapi.pucong.liteflow.design.core.exception.DesignException;
+import com.collapse.union.gitee.auto.core.root.exception.AutoFlowException;
 
 import java.security.MessageDigest;
 
@@ -34,7 +34,7 @@ public class MD5Utils {
             }
             return new String(chars);
         } catch (Exception e) {
-            throw new DesignException(e, "md5 encrypt error");
+            throw new AutoFlowException("md5 encrypt error" + e.getMessage());
         }
     }
 }
