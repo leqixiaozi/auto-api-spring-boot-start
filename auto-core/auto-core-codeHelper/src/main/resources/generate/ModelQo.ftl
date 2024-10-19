@@ -1,7 +1,6 @@
 package ${entityPackagePath};
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.SchemaProperty;
+
 import lombok.Data;
 
 import java.io.Serializable;
@@ -12,7 +11,7 @@ ${entityOtherImport}
  * @create ${date}
  */
 @Data
-@Schema(name = "${tableAnnotation} 查询 qo")
+
 public class ${changeTableName}Qo implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -20,9 +19,9 @@ public class ${changeTableName}Qo implements Serializable {
 <#if modelColumn?exists>
     <#list modelColumn as model>
         <#if (model.columnType = 'int2' || model.columnType = 'int4' || model.columnType = 'int8' || model.columnType = 'float4' || model.columnType = 'float8' || model.columnType = 'numeric')>
-    @SchemaProperty(name = "${model.columnComment}")
+
     <#else>
-    @SchemaProperty(name = "${model.columnComment}")
+
     </#if>
     <#if model.columnType = 'enum'>
     private ${model.changeEnumCode} ${model.changeColumnName?uncap_first};

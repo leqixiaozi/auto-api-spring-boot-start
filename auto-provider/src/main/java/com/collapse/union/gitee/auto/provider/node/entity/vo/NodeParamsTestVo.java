@@ -1,8 +1,7 @@
 package com.collapse.union.gitee.auto.provider.node.entity.vo;
 
 import com.collapse.union.gitee.auto.core.flow.execNode.selfenum.DataTypeEnum;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.SchemaProperty;
+
 import lombok.Data;
 
 import java.io.Serializable;
@@ -13,13 +12,13 @@ import java.io.Serializable;
  * @create 2023-06-09
  */
 @Data
-@Schema(name = "节点参数 测试信息vo")
+
 public class NodeParamsTestVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
 
-    @SchemaProperty(name = "参数编码")
+    
     private String paramCode;
 
     @SchemaProperty(name ="值")

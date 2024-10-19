@@ -1,7 +1,6 @@
 package com.collapse.union.gitee.auto.provider.sys.entity.vo;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.SchemaProperty;
+
 import lombok.Data;
 
 import java.io.Serializable;
@@ -13,7 +12,7 @@ import java.util.Date;
 * @create 2020-12-01
 */
 @Data
-@Schema(name = "用户基础信息 vo")
+
 public class SysUserInfoVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
