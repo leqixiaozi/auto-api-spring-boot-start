@@ -1,7 +1,7 @@
-# auto-api-spring-boot-start
+# AUTO API SERVICE
 
 #### Description
-可视化规则引擎，springboot插件
+自动化生成接口
 
 #### Software Architecture
 Software architecture description

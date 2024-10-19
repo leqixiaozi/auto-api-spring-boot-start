@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.collapse.union.gitee</groupId>
+        <artifactId>auto-parent</artifactId>
+        <version>${auto.version}</version>
+    </parent>
+    <groupId>com.collapse.union.gitee</groupId>
+    <artifactId>auto-core-parent</artifactId>
+    <version>${auto.version}</version>
+    <name>auto-core-parent</name>
+    <packaging>pom</packaging>
+    <description>api-operation project for Spring Boot</description>
+
+    <modules>
+        <module>auto-core-codeHelper</module>
+        <module>auto-core-flow</module>
+        <module>auto-core-root</module>
+    </modules>
+
+    <developers>
+        <developer>
+            <id>pc</id>
+            <name>puCong</name>
+            <email>906886111@qq.com</email>
+            <organization>www.gitee.com/pucong</organization>
+            <roles>
+                <role>coder</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>17</java.version>
+    </properties>
+</project>

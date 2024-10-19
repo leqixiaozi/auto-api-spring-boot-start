@@ -1,37 +1,33 @@
-# auto-api-spring-boot-start
+# AUTO FLOW
 
-#### 介绍
-可视化规则引擎，springboot插件
+## 介绍
+服务编排，可以用于快速开发接口、RAG、任务执行等
 
-#### 软件架构
-软件架构说明
+### 实现方式：
 
+发布订阅+任务工厂+动态脚本
 
-#### 安装教程
+### 技术框架
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+#### 后端
 
-#### 使用说明
+springboot+mybatis-plus
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+JAVA17 
 
-#### 参与贡献
+#### 前端
+vue2+x6
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 功能列表
 
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+1.扩展节点管理
+2.api管理
+3.导出服务zip
+4.导入服务zip
+5.导出组件zip
+6.导入组件zip
+7.复制服务
+8.自动生成CRUD接口
+9.AI生成组件
+10.支持在线调试 
+11.脚本历史记录

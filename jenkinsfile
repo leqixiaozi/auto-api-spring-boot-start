@@ -1,0 +1,130 @@
+def time_hour() {
+    // 定义一个版本号作为当次构建的版本，输出结果 2020-01-01-01
+    return new Date().format('yyyy-MM-dd-HH-mm')
+}
+def time_month() {
+    // 定义一个版本号作为当次构建的版本，输出结果 2020-01
+    return new Date().format('yyyy-MM')
+}
+def JVM_OPS() {
+    return "-Xms128m -Xmx512m"
+}
+
+env.program_name = ""
+env.project_name = ""
+env.port = ""
+env.otherOptions = ""
+env.git_commit_msg = ""
+
+pipeline{
+    agent {
+        node {
+            label '192.168.1.6'
+        }
+    }
+    environment {
+        time_hour = time_hour()
+        time_month = time_month()
+        JVM_OPS = JVM_OPS()
+    }
+    stages {
+     //maven打包
+     stage('mvn install') {
+         steps{
+             script{
+               env.git_commit_msg = sh (script: 'git log -1 --pretty=%h-%d-%s-%ci-%an ${GIT_COMMIT}', returnStdout: true).trim()
+               withFolderProperties{
+                   env.program_name = "${program_name}"
+                   env.project_name = "${project_name}"
+                   env.port = "${port}"
+                }
+             }
+              sh '''
+                  BUILD_CONTAINER_NAME=mvn_build_${program_name}_${BUILD_NUMBER}
+                  echo $PATH
+                  # 注意修改此处打包命令，通常为 mvn clean install package，具体参数咨询开发人员
+                  MAVEN_OPTS="-Xms256m -Xmx1024m"
+                  cmd="export MAVEN_OPTS='${MAVEN_OPTS}' && cd /app && mvn clean install package  -am -D maven.test.skip=true"
+                  docker run --rm --name  ${BUILD_CONTAINER_NAME} -v `pwd`:/app/ \
+                      -v /data/deploy/maven/settings.xml:/usr/share/maven/conf/settings.xml \
+                      -v /data/deploy/jenkinsWorkdir/repository/:/data/deploy/jenkinsWorkdir/repository/ \
+                      adoptopenjdk/maven-openjdk8 \
+                      /bin/bash -c "${cmd}"
+                  cd target
+                  mv ${program_name}.jar ${program_name}-${time_hour}.jar
+                  # 删除容器
+                  while :;do
+                       if docker inspect ${BUILD_CONTAINER_NAME} >/dev/null 2>&1; then
+                           docker rm -f ${BUILD_CONTAINER_NAME}
+                       else
+                           break
+                       fi
+                      sleep 1
+                  done
+              '''
+          }
+      }
+      //  上传ftp
+      stage('Upload') {
+          steps {
+              ftpPublisher alwaysPublishFromMaster: false,
+                  masterNodeName: '',
+                  paramPublish: null,
+                  continueOnError: false,
+                  failOnError: false,
+                  publishers: [[
+                      configName: 'ftpServer',
+                      transfers: [[
+                          patternSeparator: '[, ]+',
+                          remoteDirectory: "/pub/${project_name}/${program_name}/${time_month}",
+                          remoteDirectorySDF: false,
+                          removePrefix: "target",
+                          sourceFiles: "target/${program_name}-${time_hour}.jar"
+                      ]],
+                  ]]
+          }
+      }
+      stage('start container') {
+          steps{
+              sh '''
+                  WORKDIR=/data/deploy/${project_name}/${program_name}
+                  CONTAINER_NAME=${project_name}-${program_name}-
+                  # 删除旧容器
+                  while :;do
+                       if docker inspect ${CONTAINER_NAME} >/dev/null 2>&1; then
+                           docker rm -f ${CONTAINER_NAME}
+                       else
+                           break
+                       fi
+                       sleep 1
+                  done
+                  ls
+                  # 清理目录
+                  ! [ -d $WORKDIR ] && mkdir -pv $WORKDIR
+                  rm -rf ${WORKDIR}/*.jar
+                  cp `pwd`/target/*.jar $WORKDIR/
+                  ls
+                  # 运行新容器
+                  cmd="cd /app && java -jar ${JVM_OPS} ${program_name}-${time_hour}.jar --spring.profiles.active=test --server.port=${port} --system.isServer=true "
+                  echo cmd
+                  docker run -d --name  ${CONTAINER_NAME} -v ${WORKDIR}:/app/ \
+                  -v /sbin/dmidecode:/sbin/dmidecode -v /dev/mem:/dev/mem --privileged=true \
+                      -e TZ=Asia/Shanghai --restart always \
+                      --network host \
+                      williamyeh/java8 \
+                      /bin/sh -c "${cmd}"
+              '''
+          }
+      }
+      stage('delete workspace') {
+          steps{
+              deleteDir()
+          }
+      }
+  }
+  post {
+      always {
+          deleteDir()
+      }
+  }
+}

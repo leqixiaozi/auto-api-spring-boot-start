@@ -1,0 +1,13 @@
+FROM nginx:1.23.1
+ADD default.conf /etc/nginx/conf.d/
+
+MAINTAINER pucong
+
+# 暴露端口
+EXPOSE 80
+EXPOSE 443
+VOLUME ["/etc/nginx"]
+VOLUME ["/usr/share/nginx/html"]
+VOLUME ["/var/log/nginx"]
+VOLUME ["/usr/share/certbot"]
+CMD ["nginx", "-g", "daemon off;"]

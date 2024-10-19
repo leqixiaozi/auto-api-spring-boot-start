@@ -1,0 +1,224 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "addNode",
+      "description": "把组件列表中的组件，添加实例到画布中，并返回最终设置的实例组件id、状态、失败原因。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "nodeName",
+          "nodeCode",
+          "nodeDesc"
+        ],
+        "properties": {
+          "nodeName": {
+            "type": "string",
+            "description": "组件名称，简洁且明了，让人很容易知道组件实现的主体功能。"
+          },
+          "nodeCode": {
+            "type": "string",
+            "description": "组件编码。"
+          },
+          "nodeDesc": {
+            "type": "string",
+            "description": "组件实现的功能描述。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "addParamIn",
+      "description": "为组件实例添加输入参数，并返回最终设置的实例组件输入参数id、设置状态和失败原因，注意只能为可以添加输入参数的组件使用。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "instanceNodeId",
+          "paramCode",
+          "dataType",
+          "paramDesc"
+        ],
+        "properties": {
+          "instanceNodeId": {
+            "type": "string",
+            "description": "需要设置的实例组件id。"
+          },
+          "paramCode": {
+            "type": "string",
+            "description": "输入参数编码。"
+          },
+          "dataType": {
+            "type": "string",
+            "description": "数据类型。",
+            "example": [
+              "number",
+              "string",
+              "txt",
+              "Boolean",
+              "Date",
+              "List",
+              "Object"
+            ]
+          },
+          "paramDesc": {
+            "type": "string",
+            "description": "输入参数描述，说明该参数的用处。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "addParamOut",
+      "description": "为组件实例添加输出参数，并返回最终设置的实例组件输出参数id、设置状态和失败原因，注意只能为可以添加输出参数的组件使用。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "instanceNodeId",
+          "paramCode",
+          "dataType",
+          "paramDesc",
+          "returnValue"
+        ],
+        "properties": {
+          "instanceNodeId": {
+            "type": "string",
+            "description": "需要设置的实例组件id。"
+          },
+          "paramCode": {
+            "type": "string",
+            "description": "输入参数编码。"
+          },
+          "dataType": {
+            "type": "string",
+            "description": "数据类型。有7种数据类型，分别是：number、string、txt、Boolean、Date、List、Object",
+          },
+          "paramDesc": {
+            "type": "string",
+            "description": "输出参数描述，说明该参数的用处。"
+          },
+          "returnValue": {
+            "type": "boolean",
+            "description": "该输出值，是否是整个流程的输出值。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "setParamInValue",
+      "description": "为组件实例的输入参数设置值，并返回最终设置的状态和失败原因。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "instanceNodeId",
+          "paramCode",
+          "paramValue",
+          "paramDataType"
+        ],
+        "properties": {
+          "instanceNodeId": {
+            "type": "string",
+            "description": "需要设置的实例组件id。"
+          },
+          "paramCode": {
+            "type": "string",
+            "description": "输入参数编码。"
+          },
+          "paramValue": {
+            "type": "string",
+            "description": "参数值。"
+          },
+          "paramDataType": {
+            "type": "integer",
+            "description": "输入参数值类型，分别有 0：静态值，1：前置接口返回值， 2：全局参数。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "setNodeTag",
+      "description": "为组件实例设置别名，方便在switch时，根据别名执行下一节点；并返回最终设置的状态和失败原因。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "instanceNodeId",
+          "tagName"
+        ],
+        "properties": {
+          "instanceNodeId": {
+            "type": "string",
+            "description": "需要设置的实例组件id。"
+          },
+          "tagName": {
+            "type": "string",
+            "description": "别名名称。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "setNodeScript",
+      "description": "为组件实例设置脚本内容，并返回最终设置的状态和失败原因。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "instanceNodeId",
+          "script"
+        ],
+        "properties": {
+          "instanceNodeId": {
+            "type": "string",
+            "description": "需要设置的实例组件id。"
+          },
+          "script": {
+            "type": "string",
+            "description": "脚本内容。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "addNodeRelation",
+      "description": "添加执行关系，返回最终设置的状态和失败原因。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "relationType",
+          "fromId",
+          "nodeToId"
+        ],
+        "properties": {
+          "relationType": {
+            "type": "integer",
+            "description": "0：一般执行关系，1：catch执行关系，2：工具执行关系，3：true执行关系，4：false执行关系。"
+          },
+          "fromId": {
+            "type": "string",
+            "description": "源节点实例id。"
+          },
+          "nodeToId": {
+            "type": "string",
+            "description": "目标节点实例id。"
+          }
+        }
+      }
+    }
+  }
+]
