@@ -21,10 +21,10 @@ public class NodeParamsTestVo implements Serializable {
     
     private String paramCode;
 
-    @SchemaProperty(name ="值")
+    
     private String paramValue;
 
-    @SchemaProperty(name ="数据类型")
+    
     private DataTypeEnum dateType;
 
 }

@@ -17,10 +17,10 @@ public class NodeParamsJsTestVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @SchemaProperty(name ="名称")
+    
     private String paramName;
 
-    @SchemaProperty(name ="值")
+    
     private String paramValue;
 
     

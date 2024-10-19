@@ -18,19 +18,19 @@ public class NodeTreeVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @SchemaProperty(name ="主键")
+    
     private String uuid;
 
-    @SchemaProperty(name ="节点名称")
+    
     private String nodeName;
 
-    @SchemaProperty(name ="节点code")
+    
     private String nodeCode;
 
-    @SchemaProperty(name ="父id")
+    
     private String parentId;
 
-    @SchemaProperty(name ="图标id")
+    
     private String nodeIcoId;
 
     
@@ -39,6 +39,6 @@ public class NodeTreeVo implements Serializable {
     
     private Integer treeType;
 
-    @SchemaProperty(name ="是否启用 1启用 0未启用")
+    
     private CommonBoolenEnum whetherEnable;
 }
