@@ -30,43 +30,6 @@
     </dependencies>
 
 
-    <build>
-        <finalName>auto-main</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <mainClass>cc.autoapi.pucong.auto.flow.auto.api.AutoApiApplication</mainClass>
-                    <!--将第三方jar打包到jar中-->
-                    <includeSystemScope>true</includeSystemScope>
-                </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>repackage</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-        <resources>
-            <!-- mapper.xml文件在java目录下 -->
-            <resource>
-                <directory>src/main/java</directory>
-                <includes>
-                    <include>**/*.xml</include>
-                </includes>
-            </resource>
-            <resource>
-                <directory>src/main/resources</directory>
-                <includes>
-                    <include>**</include>
-                </includes>
-            </resource>
-        </resources>
-    </build>
-
     <!-- 代码库 -->
     <repositories>
         <repository>
