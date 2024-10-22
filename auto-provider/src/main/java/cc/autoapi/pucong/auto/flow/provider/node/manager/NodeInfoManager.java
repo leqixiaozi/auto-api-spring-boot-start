@@ -21,7 +21,7 @@ import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeInfoDetailVo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsJsTestVo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsTestVo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeTreeVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.python.core.PyObject;

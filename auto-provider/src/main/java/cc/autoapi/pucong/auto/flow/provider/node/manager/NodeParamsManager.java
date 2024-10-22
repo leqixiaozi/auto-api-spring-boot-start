@@ -9,7 +9,7 @@ import cc.autoapi.pucong.auto.flow.provider.node.entity.dto.NodeParamsAddDto;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.dto.NodeParamsUpdateDto;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.qo.NodeParamsQo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;

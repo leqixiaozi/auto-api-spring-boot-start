@@ -15,7 +15,7 @@ import cc.autoapi.pucong.auto.flow.core.root.selfenum.ApiTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 

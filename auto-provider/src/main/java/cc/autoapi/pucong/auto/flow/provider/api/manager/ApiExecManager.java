@@ -13,8 +13,8 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
-import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServletRequest;
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

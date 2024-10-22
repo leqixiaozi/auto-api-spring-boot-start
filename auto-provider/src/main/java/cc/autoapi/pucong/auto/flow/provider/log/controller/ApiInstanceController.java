@@ -7,7 +7,7 @@ import cc.autoapi.pucong.auto.flow.provider.log.manager.ApiInstanceManager;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.qo.ApiInstanceQo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceDetailVo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 

@@ -10,7 +10,7 @@ import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoInsertDto;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoSelectDto;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoUpdateDto;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

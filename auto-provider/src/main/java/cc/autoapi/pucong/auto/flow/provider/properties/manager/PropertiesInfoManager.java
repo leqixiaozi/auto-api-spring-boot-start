@@ -12,7 +12,7 @@ import cc.autoapi.pucong.auto.flow.provider.properties.entity.dto.PropertiesInfo
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.qo.PropertiesInfoQo;
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.vo.PropertiesInfoTreeVo;
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.vo.PropertiesInfoVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;

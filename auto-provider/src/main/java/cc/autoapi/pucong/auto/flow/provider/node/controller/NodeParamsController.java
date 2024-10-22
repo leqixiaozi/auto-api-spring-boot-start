@@ -8,7 +8,7 @@ import cc.autoapi.pucong.auto.flow.provider.node.entity.dto.NodeParamsAddDto;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.dto.NodeParamsUpdateDto;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.qo.NodeParamsQo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 

@@ -9,7 +9,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.properties.PropertiesI
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiHandler;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiNodeLogHandler;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.context.annotation.Configuration;
 
 /**

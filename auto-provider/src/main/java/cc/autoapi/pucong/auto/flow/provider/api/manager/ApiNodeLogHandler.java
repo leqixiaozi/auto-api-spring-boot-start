@@ -9,7 +9,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ThreadPoolUtils;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 /**

@@ -64,9 +64,7 @@ public class SwitchTask extends AbstractTask {
 
     @Override
     public String getTaskDesc() {
-        return """
-                根据输入参数，选择执行下一节点；输入参数编码为nextNodeName的值，为下一节点的节点tag别名，匹配则会执行该节点。
-                """;
+        return "根据输入参数，选择执行下一节点；输入参数编码为nextNodeName的值，为下一节点的节点tag别名，匹配则会执行该节点。";
     }
 
     @Override

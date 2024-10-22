@@ -6,7 +6,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiParamsService;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.ApiParamsConvert;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.qo.ApiParamsQo;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiParamsVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

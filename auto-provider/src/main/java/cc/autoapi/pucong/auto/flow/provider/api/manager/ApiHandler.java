@@ -15,7 +15,7 @@ import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstancePo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;

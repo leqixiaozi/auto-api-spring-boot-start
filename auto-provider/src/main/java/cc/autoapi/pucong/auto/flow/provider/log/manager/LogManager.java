@@ -5,7 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.ThreadPoolUtils;
 import cc.autoapi.pucong.auto.flow.persistence.bo.log.LogInsertDto;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;

@@ -9,7 +9,7 @@ import cc.autoapi.pucong.auto.flow.provider.properties.entity.dto.PropertiesInfo
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.qo.PropertiesInfoQo;
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.vo.PropertiesInfoTreeVo;
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.vo.PropertiesInfoVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 

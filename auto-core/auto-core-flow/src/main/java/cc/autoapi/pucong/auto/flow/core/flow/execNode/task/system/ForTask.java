@@ -230,19 +230,17 @@ public class ForTask extends ProcessTask {
 
     @Override
     public String getTaskDesc() {
-        return """
-                本组件为循环组件，可以根据设置的属性信息和子流程id，把参数遍历放入子流程中执行。
-                
-                本组件有4个属性可以设置，分别是:
-                1.forDataType：参数类型 0静态值 1前置接口返回值 2全局参数
-                2.forValue: 需要循环执行的值
-                3.forAsync：是否异步执行
-                4.processId： 子流程id
-                
-                本组件没有输入参数。
-                
-                本组件有1个输出参数，参数编码为result，是数组类型，每次循环执行的结果值就会放到该数组中。
-                """;
+        return " 本组件为循环组件，可以根据设置的属性信息和子流程id，把参数遍历放入子流程中执行。\n" +
+                "                \n" +
+                "                本组件有4个属性可以设置，分别是:\n" +
+                "                1.forDataType：参数类型 0静态值 1前置接口返回值 2全局参数\n" +
+                "                2.forValue: 需要循环执行的值\n" +
+                "                3.forAsync：是否异步执行\n" +
+                "                4.processId： 子流程id\n" +
+                "                \n" +
+                "                本组件没有输入参数。\n" +
+                "                \n" +
+                "                本组件有1个输出参数，参数编码为result，是数组类型，每次循环执行的结果值就会放到该数组中。";
     }
 
     @Override

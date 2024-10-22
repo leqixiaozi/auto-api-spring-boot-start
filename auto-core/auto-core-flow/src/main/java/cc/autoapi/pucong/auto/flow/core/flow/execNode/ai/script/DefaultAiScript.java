@@ -50,19 +50,17 @@ public class DefaultAiScript extends AbstractAiScript {
         }
         String promptFromJsonFile = AiJsonUtils.getPromptFromJsonFile(aiType);
 
-        String question = """
-                节点名称：
-                {name}
-                                
-                节点描述：
-                {desc}
-                                
-                输入参数：
-                {ins}
-                                
-                输出参数：
-                {outs}
-                """;
+        String question = " 节点名称：\n" +
+                "                {name}\n" +
+                "                                \n" +
+                "                节点描述：\n" +
+                "                {desc}\n" +
+                "                                \n" +
+                "                输入参数：\n" +
+                "                {ins}\n" +
+                "                                \n" +
+                "                输出参数：\n" +
+                "                {outs}";
 
         question = question.replace("{name}", nodeName);
         question = question.replace("{desc}", desc);

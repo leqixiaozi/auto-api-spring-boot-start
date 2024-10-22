@@ -109,9 +109,7 @@ public class ProcessTask extends AbstractTask {
 
     @Override
     public String getTaskDesc() {
-        return """
-                本组件有processId属性，是子流程的id，执行该组件会启动执行一个子流程，且会等待子流程执行完成，本组件状态才会变为执行完成。
-                """;
+        return "本组件有processId属性，是子流程的id，执行该组件会启动执行一个子流程，且会等待子流程执行完成，本组件状态才会变为执行完成。";
     }
 
     @Override

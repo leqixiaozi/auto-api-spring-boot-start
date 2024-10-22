@@ -79,14 +79,14 @@ public class AutoFlowDesignConfiguration {
      * 打印banner
      */
     public void printBanner(String systemPath, Integer systemPort) {
-        System.out.println(String.format("""
-                             _           __ _              
-                            | |         / _| |             
-                  __ _ _   _| |_ ___   | |_| | _____      __     __
-                 / _` | | | | __/ _ \\  |  _| |/ _ \\ \\ /\\ / /  /
-                | (_| | |_| | || (_) | | | | | (_) \\ V  V / V   /
-                 \\__,_|\\__,_|\\__\\___/  |_| |_|\\___/ \\_/\\_/ 
-                """, getVersion(), getUrl(systemPath, systemPort)));
+        System.out.println(String.format("" +
+                "                  _           __ _              " +
+                "                 | |         / _| |             " +
+                "       __ _ _   _| |_ ___   | |_| | _____      __     __" +
+                "      / _` | | | | __/ _ \\  |  _| |/ _ \\ \\ /\\ / /  /" +
+                "     | (_| | |_| | || (_) | | | | | (_) \\ V  V / V   /" +
+                "      \\__,_|\\__,_|\\__\\___/  |_| |_|\\___/ \\_/\\_/ " +
+                "", getVersion(), getUrl(systemPath, systemPort)));
     }
 
     private String getUrl(String systemPath, Integer systemPort) {

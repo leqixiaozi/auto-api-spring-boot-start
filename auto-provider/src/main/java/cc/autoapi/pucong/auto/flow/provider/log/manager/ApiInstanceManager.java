@@ -8,7 +8,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService
 import cc.autoapi.pucong.auto.flow.provider.log.entity.qo.ApiInstanceQo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceDetailVo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;

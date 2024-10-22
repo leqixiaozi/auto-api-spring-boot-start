@@ -2,8 +2,9 @@ package cc.autoapi.pucong.auto.flow.core.root.utils;
 
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import com.alibaba.fastjson2.JSONObject;
-import jakarta.servlet.ServletOutputStream;
-import jakarta.servlet.http.HttpServletResponse;
+
+import javax.servlet.ServletOutputStream;
+import javax.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;

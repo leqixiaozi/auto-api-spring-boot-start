@@ -73,16 +73,14 @@ public class PythonScriptTask extends AbstractTask {
 
     @Override
     public String getTaskDesc() {
-        return """
-                本组件可以把脚本内容设置到“script”属性。
-                本组件只能用来做数据处理，无法实现复杂的业务功能。脚本内容需要存在 def run(params)方法，且组件会执行脚本的run函数，把脚本的输出对象，作为组件的输出参数。
-                生成的Python脚本，脚本内容尽量不要超过20行，该脚本包含一个名为def run(params)的函数。参数params是一个JSON对象，函数应返回一个JSON对象作为输出。确保代码简洁且高效。
-                脚本示例：
-                def run(params)
-                    return {
-                        context.a
-                    }
-                """;
+        return "本组件可以把脚本内容设置到“script”属性。\n" +
+                "本组件只能用来做数据处理，无法实现复杂的业务功能。脚本内容需要存在 def run(params)方法，且组件会执行脚本的run函数，把脚本的输出对象，作为组件的输出参数。\n" +
+                "生成的Python脚本，脚本内容尽量不要超过20行，该脚本包含一个名为def run(params)的函数。参数params是一个JSON对象，函数应返回一个JSON对象作为输出。确保代码简洁且高效。\n" +
+                "脚本示例：\n" +
+                "def run(params)\n" +
+                "    return {\n" +
+                "        context.a\n" +
+                "    }";
     }
 
     @Override

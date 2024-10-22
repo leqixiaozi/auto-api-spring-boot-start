@@ -62,42 +62,40 @@ public class JavaScriptTask extends AbstractTask {
 
     @Override
     public String getTaskDesc() {
-        return """
-                本组件可以把脚本内容设置到“script”属性。脚本内容必须是java8语法，并继承cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.extend.AbstractScriptTask类，实现handle方法，根据业务功能智能生成包名和类名。
-                
-                AbstractScriptTask类如下：
-                    package cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.extend;
-                                   
-                    import com.alibaba.fastjson2.JSONObject;
-                                    
-                    /**
-                     * 扩展的自定义组件，需要基础此类
-                     */
-                    public abstract class AbstractScriptTask {
-                        /**
-                         * 执行
-                         *
-                         * @return
-                         */
-                        public abstract JSONObject handle(JSONObject json);
-                    }
-                
-                生成示例：
-                    package cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.extend;
-                                    
-                    import com.alibaba.fastjson2.JSONObject;
-                    import java.util.List;
-                    import java.util.stream.Collectors;
-                                    
-                    public class DemoName extends AbstractScriptTask {
-                        @Override
-                        public JSONObject handle(JSONObject json) {
-                            JSONObject result = new JSONObject();
-                            // do something
-                            return result;
-                        }
-                    }
-                """;
+        return " 本组件可以把脚本内容设置到“script”属性。脚本内容必须是java8语法，并继承cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.extend.AbstractScriptTask类，实现handle方法，根据业务功能智能生成包名和类名。\n" +
+                "                \n" +
+                "                AbstractScriptTask类如下：\n" +
+                "                    package cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.extend;\n" +
+                "                                   \n" +
+                "                    import com.alibaba.fastjson2.JSONObject;\n" +
+                "                                    \n" +
+                "                    /**\n" +
+                "                     * 扩展的自定义组件，需要基础此类\n" +
+                "                     */\n" +
+                "                    public abstract class AbstractScriptTask {\n" +
+                "                        /**\n" +
+                "                         * 执行\n" +
+                "                         *\n" +
+                "                         * @return\n" +
+                "                         */\n" +
+                "                        public abstract JSONObject handle(JSONObject json);\n" +
+                "                    }\n" +
+                "                \n" +
+                "                生成示例：\n" +
+                "                    package cc.autoapi.pucong.auto.flow.auto.core.flow.execNode.task.extend;\n" +
+                "                                    \n" +
+                "                    import com.alibaba.fastjson2.JSONObject;\n" +
+                "                    import java.util.List;\n" +
+                "                    import java.util.stream.Collectors;\n" +
+                "                                    \n" +
+                "                    public class DemoName extends AbstractScriptTask {\n" +
+                "                        @Override\n" +
+                "                        public JSONObject handle(JSONObject json) {\n" +
+                "                            JSONObject result = new JSONObject();\n" +
+                "                            // do something\n" +
+                "                            return result;\n" +
+                "                        }\n" +
+                "                    }";
     }
 
     @Override

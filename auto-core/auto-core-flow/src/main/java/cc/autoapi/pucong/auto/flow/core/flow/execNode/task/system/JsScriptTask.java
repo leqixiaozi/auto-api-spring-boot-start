@@ -63,17 +63,15 @@ public class JsScriptTask extends AbstractTask {
 
     @Override
     public String getTaskDesc() {
-        return """
-                本组件可以把脚本内容设置到“script”属性。
-                本组件只能用来做数据处理，无法实现复杂的业务功能。
-                脚本内容需要存在function run(context)方法，JavaScrip 是ES5版本，且会使用es5语法执行脚本，脚本内容尽量不要超过20行。
-                脚本示例：
-                function run(context){
-                    return {
-                        context.a
-                    }
-                }
-                """;
+        return "   本组件可以把脚本内容设置到“script”属性。\n" +
+                "                本组件只能用来做数据处理，无法实现复杂的业务功能。\n" +
+                "                脚本内容需要存在function run(context)方法，JavaScrip 是ES5版本，且会使用es5语法执行脚本，脚本内容尽量不要超过20行。\n" +
+                "                脚本示例：\n" +
+                "                function run(context){\n" +
+                "                    return {\n" +
+                "                        context.a\n" +
+                "                    }\n" +
+                "                }";
     }
 
     @Override

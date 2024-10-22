@@ -5,7 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiParamsManager;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.qo.ApiParamsQo;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiParamsVo;
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
