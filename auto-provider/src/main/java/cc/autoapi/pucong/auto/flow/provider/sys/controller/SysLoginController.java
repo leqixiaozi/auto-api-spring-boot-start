@@ -6,9 +6,10 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.UserLoginVo;
 import cc.autoapi.pucong.auto.flow.provider.sys.service.SysLoginService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 
 /**

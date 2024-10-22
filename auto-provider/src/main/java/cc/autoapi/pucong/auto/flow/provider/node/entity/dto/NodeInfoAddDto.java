@@ -2,10 +2,9 @@ package cc.autoapi.pucong.auto.flow.provider.node.entity.dto;
 
 
 import lombok.Data;
-import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 
+import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
-import java.util.Date;
 
 /**
  * @author pucong
@@ -13,21 +12,17 @@ import java.util.Date;
  * @create 2024-09-23
  */
 @Data
-
 public class NodeInfoAddDto implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     @NotBlank
-    
     private String nodeName;
 
     @NotBlank
-    
     private String nodeCode;
 
     @NotBlank
-    
     private String groupId;
 
     

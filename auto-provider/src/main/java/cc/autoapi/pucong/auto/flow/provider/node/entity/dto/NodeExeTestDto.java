@@ -4,7 +4,7 @@ import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsTestVo;
 
 import lombok.Data;
 
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
 import java.util.List;
 

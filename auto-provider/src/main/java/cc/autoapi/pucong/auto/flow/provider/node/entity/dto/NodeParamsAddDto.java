@@ -1,7 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.node.entity.dto;
 
 import lombok.Data;
-import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 
 import java.io.Serializable;
 

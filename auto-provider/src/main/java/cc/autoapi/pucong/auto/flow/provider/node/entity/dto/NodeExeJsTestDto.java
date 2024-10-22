@@ -1,7 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.node.entity.dto;
 
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsJsTestVo;
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.io.Serializable;

@@ -1,6 +1,6 @@
 package cc.autoapi.pucong.auto.flow.provider.api.entity.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.io.Serializable;

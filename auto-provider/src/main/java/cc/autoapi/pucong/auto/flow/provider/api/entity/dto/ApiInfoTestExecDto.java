@@ -1,7 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.api.entity.dto;
 
 import com.alibaba.fastjson2.JSONObject;
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.io.Serializable;

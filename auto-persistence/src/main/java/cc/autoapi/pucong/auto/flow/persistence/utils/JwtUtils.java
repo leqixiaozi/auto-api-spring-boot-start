@@ -8,7 +8,8 @@ import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.Claims;
 import com.nimbusds.jose.*;
 import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jose.crypto.MACVerifier;
-import jakarta.servlet.http.Cookie;
+
+import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;

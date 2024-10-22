@@ -527,7 +527,7 @@ public class DatabaseUtils {
 
     private static String humpToLine(String name) {
         Matcher matcher = Pattern.compile("[A-Z]").matcher(name);
-        StringBuilder sb = new StringBuilder();
+        StringBuffer sb = new StringBuffer();
         while (matcher.find()) {
             String matchStr = matcher.group();
             matcher.appendReplacement(sb, "_" + matchStr.toLowerCase());
