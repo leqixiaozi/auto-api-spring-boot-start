@@ -1,29 +1,30 @@
 package cc.autoapi.pucong.auto.flow.provider.api.manager;
 
 
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
-import com.alibaba.fastjson2.JSONWriter;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.Kimi8kAiHandlerSend;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.TransAiHandlerSend;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeParamsVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeRelationVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeVo;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.AiJsonUtils;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowDesignUtils;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiDesignAiDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiDesignAiVo;
-import javax.annotation.Resource;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONWriter;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.*;
 
 /**
@@ -41,14 +42,9 @@ public class ApiDesignAiManager {
     @Resource
     private ApiNodeService apiNodeService;
 
-    @Value("${system.kimiKey}")
-    private String kimiKey;
+    @Resource
+    private AutoFlowDesignProperties autoFlowDesignProperties;
 
-    @Value("${system.tranId}")
-    private String tranAppid;
-
-    @Value("${system.tranKey}")
-    private String tranAppkey;
 
     private static final Map<String, JSONArray> aiMsgs = new HashMap<>(16);
 
@@ -89,8 +85,8 @@ public class ApiDesignAiManager {
     }
 
     public synchronized ApiDesignAiVo aiDesign(String chatId, ApiDesignAiDto dto) {
-//        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(kimiKey);
-        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend(tranAppid, tranAppkey);
+//        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignProperties.getAiConfig().getKimiKey());
+        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend(autoFlowDesignProperties.getAiConfig().getTranAppid(), autoFlowDesignProperties.getAiConfig().getTranAppkey());
         JSONArray messages = aiMsgs.get(chatId);
         if (messages == null) {
             List<ApiNodeRelationVo> addRelateList = new ArrayList<>();
