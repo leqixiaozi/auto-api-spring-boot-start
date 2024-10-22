@@ -85,8 +85,8 @@ public class ApiDesignAiManager {
     }
 
     public synchronized ApiDesignAiVo aiDesign(String chatId, ApiDesignAiDto dto) {
-//        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignProperties.getAiConfig().getKimiKey());
-        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend(autoFlowDesignProperties.getAiConfig().getTranAppid(), autoFlowDesignProperties.getAiConfig().getTranAppkey());
+        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignProperties.getAiConfig().getKimiKey());
+//        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend(autoFlowDesignProperties.getAiConfig().getTranAppid(), autoFlowDesignProperties.getAiConfig().getTranAppkey());
         JSONArray messages = aiMsgs.get(chatId);
         if (messages == null) {
             List<ApiNodeRelationVo> addRelateList = new ArrayList<>();
