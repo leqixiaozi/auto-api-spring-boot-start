@@ -18,15 +18,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class FlowStart implements ApplicationRunner, DisposableBean {
 
     @Autowired
-    private DataSourceInitializer dataSourceInitializer;
-
-    @Autowired
     private FlowSet flowSet;
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        // 数据源初始化
-        dataSourceInitializer.startDbInitializer();
         // 流程初始化
         flowSet.initFlow();
     }
