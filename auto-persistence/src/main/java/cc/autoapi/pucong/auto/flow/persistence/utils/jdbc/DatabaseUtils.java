@@ -20,7 +20,6 @@ import java.util.Date;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 /**
  * 数据库工具类
@@ -333,7 +332,7 @@ public class DatabaseUtils {
             end = System.currentTimeMillis();
         } catch (Exception e) {
             log.error("[execSql Exception] --> "
-                    + "the exception message is:" + e.getMessage());
+                    + "the exception message is:" + e.getMessage(), e);
             end = System.currentTimeMillis();
         } finally {
             AutoFlowJdbcUtil.closePreparedStatement(pst);
@@ -591,7 +590,7 @@ public class DatabaseUtils {
         // 组装修改语句
         StringBuilder sb = new StringBuilder();
         sb.append("insert into " + tableName + " (");
-        sb.append(Collectors.joining(", "));
+        sb.append(String.join(",", list));
         sb.append(") values (");
         for (int i = 0; i < list.size(); i++) {
             sb.append("?");
