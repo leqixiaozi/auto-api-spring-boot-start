@@ -501,9 +501,6 @@ public class DatabaseUtils {
                         continue;
                     }
                 }
-                if (value instanceof Date) {
-                    value = dateFormat.format(value);
-                }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
                 list.add(name);
@@ -577,9 +574,6 @@ public class DatabaseUtils {
                     if (StringUtils.isBlank(((String) value))) {
                         continue;
                     }
-                }
-                if (value instanceof Date) {
-                    value = dateFormat.format(value);
                 }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
