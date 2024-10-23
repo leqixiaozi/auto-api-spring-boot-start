@@ -1,9 +1,9 @@
 package cc.autoapi.pucong.auto.flow.persistence.utils.jdbc;
 
-import cn.hutool.core.lang.Assert;
-import com.alibaba.fastjson2.JSON;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import cc.autoapi.pucong.auto.flow.core.root.utils.AutoFlowJdbcUtil;
+import cn.hutool.core.lang.Assert;
+import com.alibaba.fastjson2.JSON;
 import org.apache.commons.lang3.StringUtils;
 import org.python.google.common.base.CaseFormat;
 import org.slf4j.Logger;
@@ -15,10 +15,9 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -32,6 +31,8 @@ import java.util.stream.Collectors;
  */
 public class DatabaseUtils {
     private static final Logger log = LoggerFactory.getLogger(DatabaseUtils.class);
+    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
 
     public static <T> ExeRunSqlResultPage<T> runSQLByPage(int pageNum, int pageSize, String sql, List<Object> params, Class<T> type) {
         long start = System.currentTimeMillis();
@@ -332,7 +333,7 @@ public class DatabaseUtils {
             end = System.currentTimeMillis();
         } catch (Exception e) {
             log.error("[execSql Exception] --> "
-                      + "the exception message is:" + e.getMessage());
+                    + "the exception message is:" + e.getMessage());
             end = System.currentTimeMillis();
         } finally {
             AutoFlowJdbcUtil.closePreparedStatement(pst);
@@ -501,6 +502,9 @@ public class DatabaseUtils {
                         continue;
                     }
                 }
+                if (value instanceof Date) {
+                    value = dateFormat.format(value);
+                }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
                 list.add(name);
@@ -575,6 +579,9 @@ public class DatabaseUtils {
                         continue;
                     }
                 }
+                if (value instanceof Date) {
+                    value = dateFormat.format(value);
+                }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
                 list.add(name);
@@ -587,7 +594,7 @@ public class DatabaseUtils {
         sb.append(Collectors.joining(", "));
         sb.append(") values (");
         for (int i = 0; i < list.size(); i++) {
-            sb.append(list.get(i) + " = ?");
+            sb.append("?");
             if (i < list.size() - 1) {
                 sb.append(", ");
             }
