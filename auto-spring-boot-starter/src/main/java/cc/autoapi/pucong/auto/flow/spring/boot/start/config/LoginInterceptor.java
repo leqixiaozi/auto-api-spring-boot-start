@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.spring.boot.start.config;
 
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
@@ -37,7 +38,7 @@ public class LoginInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
-        if (!(handler instanceof AutoFlowExceptionHandler)) {
+        if (!(handler instanceof AutoFlowBaseController)) {
             return true;
         }
         if (!autoFlowDesignConfiguration.isEnable()) {

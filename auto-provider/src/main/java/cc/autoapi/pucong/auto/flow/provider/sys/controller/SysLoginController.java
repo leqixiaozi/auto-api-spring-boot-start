@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.sys.controller;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
@@ -19,7 +20,7 @@ import javax.validation.Valid;
  */
 @RestController
 @RequestMapping("/sys/login")
-public class SysLoginController implements AutoFlowExceptionHandler {
+public class SysLoginController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Autowired
     private SysLoginService sysLoginService;

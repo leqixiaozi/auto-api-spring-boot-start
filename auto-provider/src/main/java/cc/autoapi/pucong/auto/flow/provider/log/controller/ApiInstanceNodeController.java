@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.provider.log.controller;
 
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.ApiInstanceNodeManager;
@@ -23,7 +24,7 @@ import java.util.List;
 @RestController
 @Validated
 @RequestMapping("/log/apiInstanceNode")
-public class ApiInstanceNodeController implements AutoFlowExceptionHandler {
+public class ApiInstanceNodeController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Resource
     private ApiInstanceNodeManager apiInstanceNodeManager;

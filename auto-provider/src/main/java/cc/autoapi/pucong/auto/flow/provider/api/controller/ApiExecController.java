@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.provider.api.controller;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriber;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiExecManager;
@@ -25,7 +26,7 @@ import java.util.concurrent.atomic.AtomicReference;
 @Validated
 @RequestMapping("/api/exec")
 @Slf4j
-public class ApiExecController implements AutoFlowExceptionHandler {
+public class ApiExecController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Resource
     private ApiExecManager apiExecManager;

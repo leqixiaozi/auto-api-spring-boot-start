@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.provider.api.controller;
 
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiNodeManager;
@@ -22,7 +23,7 @@ import java.util.List;
 @RestController
 @Validated
 @RequestMapping("/api/apiNode")
-public class ApiNodeController implements AutoFlowExceptionHandler {
+public class ApiNodeController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Resource
     private ApiNodeManager apiNodeManager;

@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.group.controller;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.BatchDeleteIdDto;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoInsertDto;
@@ -21,7 +22,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/business/group/groupInfo")
-public class GroupInfoController implements AutoFlowExceptionHandler {
+public class GroupInfoController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Autowired
     private GroupInfoService groupInfoService;

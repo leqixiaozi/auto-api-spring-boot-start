@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.node.controller;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.BatchDeleteIdDto;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.node.manager.NodeParamsManager;
@@ -22,7 +23,7 @@ import java.util.List;
 @RestController
 @Validated
 @RequestMapping("/node/nodeParams")
-public class NodeParamsController implements AutoFlowExceptionHandler {
+public class NodeParamsController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Resource
     private NodeParamsManager nodeParamsManager;

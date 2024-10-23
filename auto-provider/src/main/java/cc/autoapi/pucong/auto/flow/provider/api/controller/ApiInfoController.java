@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.api.controller;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.BatchDeleteIdDto;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiInfoManager;
@@ -28,7 +29,7 @@ import java.util.List;
 @RestController
 @Validated
 @RequestMapping("/api/apiInfo")
-public class ApiInfoController implements AutoFlowExceptionHandler {
+public class ApiInfoController extends AutoFlowBaseController implements AutoFlowExceptionHandler{
 
     @Resource
     private ApiInfoManager apiInfoManager;
