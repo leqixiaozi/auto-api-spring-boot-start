@@ -101,18 +101,16 @@ public class AutoFlowDesignConfiguration {
      * 打印banner
      */
     public void printBanner(String systemPath, Integer systemPort) {
-        System.out.println(String.format("" +
-                "                  _           __ _              " +
-                "                 | |         / _| |             " +
-                "       __ _ _   _| |_ ___   | |_| | _____      __     __" +
-                "      / _` | | | | __/ _ \\  |  _| |/ _ \\ \\ /\\ / /  /" +
-                "     | (_| | |_| | || (_) | | | | | (_) \\ V  V / V   /" +
-                "      \\__,_|\\__,_|\\__\\___/  |_| |_|\\___/ \\_/\\_/ " +
-                "", getVersion(), getUrl(systemPath, systemPort)));
+        System.out.println("                  _           __ _              ");
+        System.out.println("                 | |         / _| |             ");
+        System.out.println("       __ _ _   _| |_ ___   | |_| | _____      __     __");
+        System.out.println("      / _` | | | | __/ _ \\  |  _| |/ _ \\ \\ /\\ / /  /");
+        System.out.println("     | (_| | |_| | || (_) | | | | | (_) \\ V  V / V   /");
+        System.out.println(String.format("      \\__,_|\\__,_|\\__\\___/  |_| |_|\\___/ \\_/\\_/ %s, %s", getVersion(), getUrl(systemPath, systemPort)));
     }
 
     private String getUrl(String systemPath, Integer systemPort) {
-        return String.format("http://127.0.0.1:%d%s/auto-flow-web/index.html", systemPort, systemPath);
+        return String.format("http://127.0.0.1:%d%s%s/index.html", systemPort, systemPath, getWebPath());
     }
 
     private String getVersion() {
