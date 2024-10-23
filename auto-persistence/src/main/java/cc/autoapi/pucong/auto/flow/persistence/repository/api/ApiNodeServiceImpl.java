@@ -10,7 +10,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeV
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.ParamPositionEnum;
-import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -28,12 +28,12 @@ public class ApiNodeServiceImpl implements ApiNodeService {
 
 
     @Resource
-    private AutoFlowDesignProperties autoFlowDesignProperties;
+    private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
 
     @Override
     public String getScriptByAi(String nodeName, String desc, String nodeType, List<AiNodeScriptParamIn> ins, List<AiNodeScriptParamOut> outs) {
         DefaultAiScript defaultAiScript = new DefaultAiScript();
-        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignProperties.getAiConfig().getKimiKey());
+        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignConfiguration.getAiConfig().getKimiKey());
         defaultAiScript.initAiTool(aiSendSendTool);
         String s = defaultAiScript.getScript(nodeName, desc, ins, outs, nodeType);
         return s;

@@ -3,11 +3,10 @@ package cc.autoapi.pucong.auto.flow.spring.boot.start;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
-import cc.autoapi.pucong.auto.flow.spring.boot.start.config.AutoFlowDesignConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -30,8 +29,6 @@ public class AutoServiceAutoConfiguration {
 
     private final Environment environment;
 
-    private final ObjectProvider<AbstractAiSendSendTool> aiSendSendTools;
-
     private final ApplicationContext applicationContext;
 
 
@@ -43,11 +40,9 @@ public class AutoServiceAutoConfiguration {
 
     public AutoServiceAutoConfiguration(AutoFlowDesignProperties autoFlowDesignProperties,
                                         Environment environment,
-                                        ObjectProvider<AbstractAiSendSendTool> aiSendSendTools,
                                         ApplicationContext applicationContext) {
         this.properties = autoFlowDesignProperties;
         this.environment = environment;
-        this.aiSendSendTools = aiSendSendTools;
         this.applicationContext = applicationContext;
     }
 
@@ -57,8 +52,10 @@ public class AutoServiceAutoConfiguration {
         AutoFlowDesignConfiguration configuration = new AutoFlowDesignConfiguration();
         configuration.setEnable(properties.isEnable());
         configuration.setWeb(properties.getWeb());
+        configuration.setJdbcConfig(properties.getJdbcConfig());
+        configuration.setAiConfig(properties.getAiConfig());
+        configuration.setSecurityConfig(properties.getSecurityConfig());
         configuration.setSupportCrossDomain(properties.isSupportCrossDomain());
-        configuration.setAiSendSendTool(aiSendSendTools.getIfAvailable(this::createAiTool));
         // 打印banner
         if (properties.isBanner() && properties.isEnable()) {
             configuration.printBanner(systemPath, systemPort);
@@ -66,6 +63,8 @@ public class AutoServiceAutoConfiguration {
         return configuration;
     }
 
+    @Bean
+    @ConditionalOnMissingBean
     public AbstractAiSendSendTool createAiTool() {
         return new AbstractAiSendSendTool() {
             @Override

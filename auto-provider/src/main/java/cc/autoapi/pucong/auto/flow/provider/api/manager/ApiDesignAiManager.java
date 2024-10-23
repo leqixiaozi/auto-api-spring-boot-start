@@ -13,7 +13,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.AiJsonUtils;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowDesignUtils;
-import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiDesignAiDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiDesignAiVo;
@@ -43,7 +43,7 @@ public class ApiDesignAiManager {
     private ApiNodeService apiNodeService;
 
     @Resource
-    private AutoFlowDesignProperties autoFlowDesignProperties;
+    private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
 
 
     private static final Map<String, JSONArray> aiMsgs = new HashMap<>(16);
@@ -85,7 +85,7 @@ public class ApiDesignAiManager {
     }
 
     public synchronized ApiDesignAiVo aiDesign(String chatId, ApiDesignAiDto dto) {
-        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignProperties.getAiConfig().getKimiKey());
+        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignConfiguration.getAiConfig().getKimiKey());
 //        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend(autoFlowDesignProperties.getAiConfig().getTranAppid(), autoFlowDesignProperties.getAiConfig().getTranAppkey());
         JSONArray messages = aiMsgs.get(chatId);
         if (messages == null) {

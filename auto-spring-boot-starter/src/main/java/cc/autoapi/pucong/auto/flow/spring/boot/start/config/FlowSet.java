@@ -4,12 +4,17 @@ package cc.autoapi.pucong.auto.flow.spring.boot.start.config;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.AutoFlow;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend.HttpTask;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.properties.PropertiesInfoService;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiHandler;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiNodeLogHandler;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
+
 import javax.annotation.Resource;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 
 /**
@@ -18,6 +23,7 @@ import org.springframework.context.annotation.Configuration;
  * @create: 2024-10-08 09:28
  **/
 @Configuration
+@Slf4j
 public class FlowSet {
     @Resource
     private ApiInfoService apiInfoService;
@@ -34,6 +40,15 @@ public class FlowSet {
     @Resource
     private PropertiesInfoService propertiesInfoService;
 
+    @Resource
+    private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
+
+    @Value("${server.servlet.context-path}")
+    private String systemPath;
+
+    @Value("${server.port}")
+    private Integer systemPort;
+
     public void initFlow() {
         // 初始化发布接口
         apiInfoService.initPublishApi();
@@ -46,5 +61,7 @@ public class FlowSet {
         propertiesInfoService.initCache();
         // 初始化日志处理
         logManager.initLogDeal();
+
+        log.info(String.format("auto-flow-web地址: http://127.0.0.1:%s/%s%s/index.html", systemPort, systemPath, autoFlowDesignConfiguration.getWebPath()));
     }
 }

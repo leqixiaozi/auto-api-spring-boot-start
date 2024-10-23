@@ -1,7 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.root.utils;
 
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
-import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,15 +21,15 @@ public class AutoFlowJdbcUtil {
      * @return 返回数据库连接
      */
     public static Connection getConn() {
-        AutoFlowDesignProperties autoFlowDesignProperties = (AutoFlowDesignProperties) ApplicationContextUtil.getBean(AutoFlowDesignProperties.class);
+        AutoFlowDesignConfiguration autoFlowDesignConfiguration = (AutoFlowDesignConfiguration) ApplicationContextUtil.getBean(AutoFlowDesignConfiguration.class);
         Connection connection = null;
-        String url = autoFlowDesignProperties.getJdbcConfig().getUrl();
-        String username = autoFlowDesignProperties.getJdbcConfig().getUsername();
-        String password = autoFlowDesignProperties.getJdbcConfig().getPassword();
+        String url = autoFlowDesignConfiguration.getJdbcConfig().getUrl();
+        String username = autoFlowDesignConfiguration.getJdbcConfig().getUsername();
+        String password = autoFlowDesignConfiguration.getJdbcConfig().getPassword();
 
         try {
             // 如果不配置 jdbc 连接相关配置，代表使用项目数据源
-            if (autoFlowDesignProperties.getJdbcConfig().isDefaultDataSource()) {
+            if (autoFlowDesignConfiguration.getJdbcConfig().isDefaultDataSource()) {
                 String executeSql = "select count(0) from auto_flow_api_info";
                 if (dataSource == null) {
                     Map<String, DataSource> dataSourceMap = ApplicationContextUtil.getBeansOfType(DataSource.class);

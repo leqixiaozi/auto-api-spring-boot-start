@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.spring.boot.start.config;
 
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.spring.boot.start.AutoServiceAutoConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;

@@ -2,7 +2,7 @@ package cc.autoapi.pucong.auto.flow.provider.sys.service;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
-import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
+import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.core.root.properties.SecurityConfig;
 import cc.autoapi.pucong.auto.flow.core.root.utils.SystemConstant;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
@@ -13,19 +13,20 @@ import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.UserLoginVo;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import javax.servlet.http.HttpServletRequest;
+
 
 @Service
 public class SysLoginServiceImpl implements SysLoginService {
 
     @Autowired
-    private AutoFlowDesignProperties autoFlowDesignProperties;
+    private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
 
     @Override
     public Boolean isLogin() {
@@ -57,7 +58,7 @@ public class SysLoginServiceImpl implements SysLoginService {
     @Override
     public UserJwt login(UserLoginVo userLoginVo) {
         // 获取账号密码
-        SecurityConfig securityConfig = autoFlowDesignProperties.getSecurityConfig();
+        SecurityConfig securityConfig = autoFlowDesignConfiguration.getSecurityConfig();
         String adminAccount = securityConfig.getUsername();
         String adminPassword = securityConfig.getPassword();
 
