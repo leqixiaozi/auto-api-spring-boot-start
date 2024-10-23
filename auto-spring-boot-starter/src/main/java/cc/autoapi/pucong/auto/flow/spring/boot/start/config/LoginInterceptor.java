@@ -3,7 +3,6 @@ package cc.autoapi.pucong.auto.flow.spring.boot.start.config;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
-import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.core.root.utils.SystemConstant;
@@ -11,12 +10,13 @@ import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.CheckResult;
 import cc.autoapi.pucong.auto.flow.persistence.utils.JwtUtils;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 
@@ -38,7 +38,14 @@ public class LoginInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
-        if (!(handler instanceof AutoFlowBaseController)) {
+        HandlerMethod handlerMethod;
+        if (handler instanceof HandlerMethod) {
+            handlerMethod = (HandlerMethod) handler;
+            handler = handlerMethod.getBean();
+            if (!(handler instanceof AutoFlowBaseController)) {
+                return true;
+            }
+        } else {
             return true;
         }
         if (!autoFlowDesignConfiguration.isEnable()) {
