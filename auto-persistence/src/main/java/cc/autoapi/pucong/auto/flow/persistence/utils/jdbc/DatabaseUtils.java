@@ -16,8 +16,10 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -500,6 +502,8 @@ public class DatabaseUtils {
                     if (StringUtils.isBlank(((String) value))) {
                         continue;
                     }
+                } else if (value instanceof java.util.Date) {
+                    value = new Timestamp(((java.util.Date) value).getTime());
                 }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
@@ -574,6 +578,8 @@ public class DatabaseUtils {
                     if (StringUtils.isBlank(((String) value))) {
                         continue;
                     }
+                } else if (value instanceof java.util.Date) {
+                    value = new Timestamp(((java.util.Date) value).getTime());
                 }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
