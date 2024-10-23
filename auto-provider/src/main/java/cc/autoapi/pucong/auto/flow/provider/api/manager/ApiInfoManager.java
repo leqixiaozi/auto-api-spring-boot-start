@@ -94,7 +94,7 @@ public class ApiInfoManager {
         // 获取分组信息
         if (apiInfos.size() > 0) {
             List<String> groupIds = apiInfos.stream().map(ApiInfoPo::getGroupId).collect(Collectors.toList());
-            List<GroupInfoPo> groupInfos = groupInfoService.list(groupIds);
+            List<GroupInfoPo> groupInfos = groupInfoService.listByIds(groupIds);
             for (GroupInfoPo groupInfo : groupInfos) {
                 ApiTreeVo vo = new ApiTreeVo();
                 vo.setUuid(groupInfo.getUuid());

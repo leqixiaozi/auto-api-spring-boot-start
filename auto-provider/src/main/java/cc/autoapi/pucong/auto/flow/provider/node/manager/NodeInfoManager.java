@@ -54,7 +54,7 @@ public class NodeInfoManager {
         // 获取分组信息
         if (nodeInfos.size() > 0) {
             List<String> groupIds = nodeInfos.stream().map(NodeInfoPo::getGroupId).collect(Collectors.toList());
-            List<GroupInfoPo> groupInfos = groupInfoService.list(groupIds);
+            List<GroupInfoPo> groupInfos = groupInfoService.listByIds(groupIds);
             for (GroupInfoPo groupInfo : groupInfos) {
                 NodeTreeVo vo = new NodeTreeVo();
                 vo.setUuid(groupInfo.getUuid());

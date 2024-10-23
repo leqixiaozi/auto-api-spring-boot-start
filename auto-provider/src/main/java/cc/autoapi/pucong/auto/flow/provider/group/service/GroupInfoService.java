@@ -52,8 +52,6 @@ public interface GroupInfoService {
 
     Long getGroupCount(GroupInfoSelectDto dto);
 
-    List<GroupInfoPo> list(List<String> groupIds);
-
     GroupInfoPo getById(String uuid);
 
     int save(GroupInfoPo groupInfo3);
@@ -65,6 +63,4 @@ public interface GroupInfoService {
     List<GroupInfoPo> list(String name, Integer groupType);
 
     Long selectCount(String name, Integer groupType);
-
-    List<GroupInfoPo> getByIds(List<String> groupIds);
 }

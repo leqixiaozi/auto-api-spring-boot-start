@@ -91,7 +91,7 @@ public class PropertiesInfoManager {
         List<PropertiesInfoVo> list = getList(dto);
         if (list.size() > 0) {
             List<String> groupIds = list.stream().map(PropertiesInfoVo::getGroupId).collect(Collectors.toList());
-            List<GroupInfoPo> groupInfos = groupInfoService.getByIds(groupIds);
+            List<GroupInfoPo> groupInfos = groupInfoService.listByIds(groupIds);
             for (GroupInfoPo groupInfo : groupInfos) {
                 PropertiesInfoTreeVo vo = new PropertiesInfoTreeVo();
                 vo.setUuid(groupInfo.getUuid());
@@ -120,7 +120,7 @@ public class PropertiesInfoManager {
         List<PropertiesInfoVo> list = getList(dto);
         if (list.size() > 0) {
             List<String> groupIds = list.stream().map(PropertiesInfoVo::getGroupId).collect(Collectors.toList());
-            List<GroupInfoPo> groupInfos = groupInfoService.getByIds(groupIds);
+            List<GroupInfoPo> groupInfos = groupInfoService.listByIds(groupIds);
             for (GroupInfoPo groupInfo : groupInfos) {
                 PropertiesInfoTreeVo vo = new PropertiesInfoTreeVo();
                 vo.setUuid(groupInfo.getUuid());

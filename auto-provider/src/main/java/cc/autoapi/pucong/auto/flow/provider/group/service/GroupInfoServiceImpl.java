@@ -3,20 +3,24 @@ package cc.autoapi.pucong.auto.flow.provider.group.service;
 
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
+import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import cc.autoapi.pucong.auto.flow.provider.group.convert.GroupInfoBeanConvert;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoInsertDto;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoSelectDto;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoUpdateDto;
 import cc.autoapi.pucong.auto.flow.provider.group.entity.GroupInfoVo;
-import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -76,7 +80,21 @@ public class GroupInfoServiceImpl implements GroupInfoService {
     }
 
     private int deleteByIds(List<String> ids) {
-        return 0;
+        if (ids == null || ids.size() < 1) {
+            return 0;
+        }
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("delete from auto_flow_group_info where uuid in (");
+        for (int i = 0; i < ids.size(); i++) {
+            sqlBf.append("?,");
+        }
+        sqlBf.deleteCharAt(sqlBf.length() - 1);
+        sqlBf.append(")");
+        List<Object> params = new ArrayList<>();
+        params.addAll(ids);
+
+        DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
+        return 1;
     }
 
     @Override
@@ -86,44 +104,77 @@ public class GroupInfoServiceImpl implements GroupInfoService {
     }
 
     @Override
-    public List<GroupInfoPo> list(List<String> groupIds) {
-        return null;
-    }
-
-    @Override
     public GroupInfoPo getById(String uuid) {
-        return null;
+        List<Object> params = new ArrayList<>();
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("select * from auto_flow_group_info where 1=1 and uuid = ? ");
+        params.add(uuid);
+        GroupInfoPo apiInstancePo = DatabaseUtils.execQueryOneSql(params, sqlBf.toString(), GroupInfoPo.class);
+        return apiInstancePo;
     }
 
     @Override
-    public int save(GroupInfoPo groupInfo3) {
-
+    public int save(GroupInfoPo groupInfoPo) {
+        DatabaseUtils.saveAuto("auto_flow_group_info", groupInfoPo);
         return 1;
     }
 
     @Override
-    public int updateById(GroupInfoPo groupInfo3) {
-
+    public int updateById(GroupInfoPo groupInfoPo) {
+        DatabaseUtils.updateAutoById("auto_flow_group_info", groupInfoPo);
         return 1;
     }
 
     @Override
     public List<GroupInfoPo> listByIds(List<String> groupIds) {
-        return null;
+        if (groupIds == null || groupIds.size() < 1) {
+            return new ArrayList<>();
+        }
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("select * from auto_flow_group_info where 1=1 and uuid in ( ");
+        for (int i = 0; i < groupIds.size(); i++) {
+            sqlBf.append("?,");
+        }
+        sqlBf.deleteCharAt(sqlBf.length() - 1);
+        sqlBf.append(")");
+        List<Object> params = new ArrayList<>();
+        params.addAll(groupIds);
+        List<GroupInfoPo> apiInstanceNodePos = DatabaseUtils.execQueryListSql(params, sqlBf.toString(), GroupInfoPo.class);
+        return apiInstanceNodePos;
     }
 
     @Override
     public List<GroupInfoPo> list(String name, Integer groupType) {
-        return null;
+        List<Object> params = new ArrayList<>();
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("select * from auto_flow_group_info where 1=1 ");
+        if (StringUtils.isNotBlank(name)) {
+            sqlBf.append(" and name like '%?%' ");
+            params.add(name);
+        }
+        if (groupType != null) {
+            sqlBf.append(" and group_type = ? ");
+            params.add(groupType);
+        }
+        sqlBf.append(" order by name asc ");
+        List<GroupInfoPo> apiInfoPos = DatabaseUtils.execQueryListSql(params, sqlBf.toString(), GroupInfoPo.class);
+        return apiInfoPos;
     }
 
     @Override
     public Long selectCount(String name, Integer groupType) {
-        return null;
-    }
-
-    @Override
-    public List<GroupInfoPo> getByIds(List<String> groupIds) {
-        return null;
+        StringBuffer sqlBf = new StringBuffer();
+        List<Object> params = new ArrayList<>();
+        sqlBf.append("select count(0) from auto_flow_group_info where 1=1 ");
+        if (StringUtils.isNotBlank(name)) {
+            sqlBf.append(" and name like '%?%' ");
+            params.add(name);
+        }
+        if (groupType != null) {
+            sqlBf.append(" and group_type = ? ");
+            params.add(groupType);
+        }
+        Long l = DatabaseUtils.execQueryOneSql(params, sqlBf.toString(), Long.class);
+        return l;
     }
 }

@@ -124,7 +124,7 @@ public class ApiInfoServiceImpl implements ApiInfoService {
             params.add(groupId);
         }
         if (apiStatus != null) {
-            sqlBf.append(" and api_status = '" + apiStatus + "' ");
+            sqlBf.append(" and api_status = ? ");
             params.add(apiStatus.getValue());
         }
         sqlBf.append(" order by api_name asc ");
