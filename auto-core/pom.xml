@@ -3,14 +3,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>cc.autoapi.pucong.auto.flow</groupId>
-        <artifactId>auto-parent</artifactId>
+        <groupId>cc.autoapi.pucong</groupId>
+        <artifactId>auto-flow-parent</artifactId>
         <version>${auto.version}</version>
     </parent>
-    <groupId>cc.autoapi.pucong.auto.flow</groupId>
-    <artifactId>auto-core-parent</artifactId>
+    <groupId>cc.autoapi.pucong</groupId>
+    <artifactId>auto-flow-core-parent</artifactId>
     <version>${auto.version}</version>
-    <name>auto-core-parent</name>
+    <name>auto-flow-core-parent</name>
     <packaging>pom</packaging>
     <description>api-operation project for Spring Boot</description>
 

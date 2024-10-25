@@ -2,11 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>cc.autoapi.pucong.auto.flow</groupId>
-    <artifactId>auto-parent</artifactId>
+    <groupId>cc.autoapi.pucong</groupId>
+    <artifactId>auto-flow-parent</artifactId>
     <version>${auto.version}</version>
-    <name>auto-parent</name>
+    <name>auto-flow-parent</name>
     <packaging>pom</packaging>
+    <url>https://gitee.com/pucong/auto-api-spring-boot-start</url>
     <description>api-operation project for Spring Boot</description>
 
     <modules>
@@ -28,6 +29,26 @@
             </roles>
         </developer>
     </developers>
+
+    <issueManagement>
+        <system>Gitee Issue</system>
+        <url>https://gitee.com/pucong/auto-api-spring-boot-start/issues</url>
+    </issueManagement>
+
+    <licenses>
+        <license>
+            <name>THE GNU AFFERO GENERAL PUBLIC LICENSE Version 3</name>
+            <url>https://www.gnu.org/licenses</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <tag>master</tag>
+        <url>git@https://gitee.com/pucong/auto-api-spring-boot-start.git</url>
+        <connection>scm:git:git@https://gitee.com/pucong/auto-api-spring-boot-start.git</connection>
+        <developerConnection>scm:git:git@https://gitee.com/pucong/auto-api-spring-boot-start.git</developerConnection>
+    </scm>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -72,8 +93,8 @@
                 <optional>true</optional>
             </dependency>
             <dependency>
-                <groupId>cc.autoapi.pucong.auto.flow</groupId>
-                <artifactId>auto-provider</artifactId>
+                <groupId>cc.autoapi.pucong</groupId>
+                <artifactId>auto-flow-provider</artifactId>
                 <version>${auto.version}</version>
             </dependency>
             <dependency>
@@ -82,23 +103,23 @@
                 <version>5.7.4</version>
             </dependency>
             <dependency>
-                <groupId>cc.autoapi.pucong.auto.flow</groupId>
-                <artifactId>auto-persistence</artifactId>
+                <groupId>cc.autoapi.pucong</groupId>
+                <artifactId>auto-flow-persistence</artifactId>
                 <version>${auto.version}</version>
             </dependency>
             <dependency>
-                <groupId>cc.autoapi.pucong.auto.flow</groupId>
-                <artifactId>auto-web</artifactId>
+                <groupId>cc.autoapi.pucong</groupId>
+                <artifactId>auto-flow-web</artifactId>
                 <version>${auto.version}</version>
             </dependency>
             <dependency>
-                <groupId>cc.autoapi.pucong.auto.flow</groupId>
-                <artifactId>auto-core-flow</artifactId>
+                <groupId>cc.autoapi.pucong</groupId>
+                <artifactId>auto-flow-core-flow</artifactId>
                 <version>${auto.version}</version>
             </dependency>
             <dependency>
-                <groupId>cc.autoapi.pucong.auto.flow</groupId>
-                <artifactId>auto-core-root</artifactId>
+                <groupId>cc.autoapi.pucong</groupId>
+                <artifactId>auto-flow-core-root</artifactId>
                 <version>${auto.version}</version>
             </dependency>
             <dependency>

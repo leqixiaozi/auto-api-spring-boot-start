@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>cc.autoapi.pucong.auto.flow</groupId>
-        <artifactId>auto-parent</artifactId>
+        <groupId>cc.autoapi.pucong</groupId>
+        <artifactId>auto-flow-parent</artifactId>
         <version>${auto.version}</version>
     </parent>
 
@@ -24,12 +24,12 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>cc.autoapi.pucong.auto.flow</groupId>
-            <artifactId>auto-provider</artifactId>
+            <groupId>cc.autoapi.pucong</groupId>
+            <artifactId>auto-flow-provider</artifactId>
         </dependency>
         <dependency>
-            <groupId>cc.autoapi.pucong.auto.flow</groupId>
-            <artifactId>auto-web</artifactId>
+            <groupId>cc.autoapi.pucong</groupId>
+            <artifactId>auto-flow-web</artifactId>
         </dependency>
         <!--lang3工具包-->
         <dependency>
