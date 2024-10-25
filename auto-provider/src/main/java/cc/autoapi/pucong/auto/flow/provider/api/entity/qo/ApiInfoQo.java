@@ -19,5 +19,5 @@ public class ApiInfoQo implements Serializable {
 
     private String groupId;
 
-    private CommonBoolenEnum apiStatus;
+    private Integer apiStatus;
 }

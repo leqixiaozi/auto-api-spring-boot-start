@@ -32,13 +32,6 @@ public interface ApiInfoConvert {
      * @param dto
      * @return
      */
-    ApiInfoPo dto2po(ApiInfoQo dto);
-
-    /**
-     * dto转po
-     * @param dto
-     * @return
-     */
     ApiInfoPo dto2po(ApiInfoAddDto dto);
 
 

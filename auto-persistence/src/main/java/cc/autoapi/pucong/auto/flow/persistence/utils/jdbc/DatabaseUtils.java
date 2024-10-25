@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.persistence.utils.jdbc;
 
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
+import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.AutoFlowJdbcUtil;
 import cn.hutool.core.lang.Assert;
 import com.alibaba.fastjson2.JSON;
@@ -228,7 +229,11 @@ public class DatabaseUtils {
             // 参数赋值
             if (params != null) {
                 for (int i = 0; i < params.size(); i++) {
-                    pst.setObject(i + 1, params.get(i));
+                    Object value = params.get(i);
+                    if (value instanceof CommonBoolenEnum) {
+                        value = ((CommonBoolenEnum) value).getValue();
+                    }
+                    pst.setObject(i + 1, value);
                 }
             }
             // 执行
@@ -314,7 +319,11 @@ public class DatabaseUtils {
             // 参数赋值
             if (params != null) {
                 for (int i = 0; i < params.size(); i++) {
-                    pst.setObject(i + 1, params.get(i));
+                    Object value = params.get(i);
+                    if (value instanceof CommonBoolenEnum) {
+                        value = ((CommonBoolenEnum) value).getValue();
+                    }
+                    pst.setObject(i + 1, value);
                 }
             }
             boolean execute = pst.execute();
@@ -334,7 +343,7 @@ public class DatabaseUtils {
             end = System.currentTimeMillis();
         } catch (Exception e) {
             log.error("[execSql Exception] --> "
-                    + "the exception message is:" + e.getMessage(), e);
+                      + "the exception message is:" + e.getMessage(), e);
             end = System.currentTimeMillis();
         } finally {
             AutoFlowJdbcUtil.closePreparedStatement(pst);
@@ -504,6 +513,8 @@ public class DatabaseUtils {
                     }
                 } else if (value instanceof java.util.Date) {
                     value = new Timestamp(((java.util.Date) value).getTime());
+                } else if (value instanceof CommonBoolenEnum) {
+                    value = ((CommonBoolenEnum) value).getValue();
                 }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
@@ -580,6 +591,8 @@ public class DatabaseUtils {
                     }
                 } else if (value instanceof java.util.Date) {
                     value = new Timestamp(((java.util.Date) value).getTime());
+                } else if (value instanceof CommonBoolenEnum) {
+                    value = ((CommonBoolenEnum) value).getValue();
                 }
                 // 驼峰转化为下划线
                 name = humpToLine(name);

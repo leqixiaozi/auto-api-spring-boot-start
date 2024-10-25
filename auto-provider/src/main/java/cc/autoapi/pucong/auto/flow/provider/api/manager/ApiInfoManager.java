@@ -1,9 +1,6 @@
 package cc.autoapi.pucong.auto.flow.provider.api.manager;
 
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeParamsVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeRelationVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeVo;
@@ -44,8 +41,9 @@ import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiTestExecResult;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiTreeVo;
 import cc.autoapi.pucong.auto.flow.provider.api.utils.ApiDesignUtils;
 import cc.autoapi.pucong.auto.flow.provider.group.service.GroupInfoService;
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
@@ -54,6 +52,8 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -89,7 +89,7 @@ public class ApiInfoManager {
 
     public List<ApiTreeVo> getList(ApiInfoQo qo) {
         //接口名称
-        List<ApiInfoPo> apiInfos = apiInfoService.list(qo.getApiName(), qo.getGroupId(), qo.getApiStatus());
+        List<ApiInfoPo> apiInfos = apiInfoService.list(qo.getApiName(), qo.getGroupId(), CommonBoolenEnum.getItemByValue(qo.getApiStatus()));
         List<ApiTreeVo> apiInfoVos = new ArrayList<>();
         // 获取分组信息
         if (apiInfos.size() > 0) {
