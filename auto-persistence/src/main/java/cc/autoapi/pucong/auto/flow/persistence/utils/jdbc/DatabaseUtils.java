@@ -504,6 +504,9 @@ public class DatabaseUtils {
             if ("uuid".equals(name)) {
                 continue;
             }
+            if ("serialVersionUID".equals(name)) {
+                continue;
+            }
             // 获取值
             Object value = getFieldValueByName(name, obj);
             if (value != null) {
