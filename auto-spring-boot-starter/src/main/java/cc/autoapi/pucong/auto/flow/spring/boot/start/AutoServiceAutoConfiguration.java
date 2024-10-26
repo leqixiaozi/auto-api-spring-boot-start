@@ -1,8 +1,7 @@
 package cc.autoapi.pucong.auto.flow.spring.boot.start;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
-import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.Kimi32kAiHandlerSend;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
 import org.slf4j.Logger;
@@ -53,7 +52,6 @@ public class AutoServiceAutoConfiguration {
         configuration.setEnable(properties.isEnable());
         configuration.setWeb(properties.getWeb());
         configuration.setJdbcConfig(properties.getJdbcConfig());
-        configuration.setAiConfig(properties.getAiConfig());
         configuration.setSecurityConfig(properties.getSecurityConfig());
         configuration.setSupportCrossDomain(properties.isSupportCrossDomain());
         // 打印banner
@@ -66,22 +64,7 @@ public class AutoServiceAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public AbstractAiSendSendTool createAiTool() {
-        return new AbstractAiSendSendTool() {
-            @Override
-            public void initToken() {
-                throw new AutoFlowException("尚未初始化AI工具");
-            }
-
-            @Override
-            public String sendToAi(String question) {
-                throw new AutoFlowException("尚未初始化AI工具");
-            }
-
-            @Override
-            public IStreamSubscriber sendToAiStream(String question) {
-                throw new AutoFlowException("尚未初始化AI工具");
-            }
-        };
+        return new Kimi32kAiHandlerSend(properties.getAiConfig().getKimiKey());
     }
 
 }

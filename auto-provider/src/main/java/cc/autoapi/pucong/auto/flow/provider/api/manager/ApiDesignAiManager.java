@@ -45,6 +45,9 @@ public class ApiDesignAiManager {
     @Resource
     private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
 
+    @Resource
+    private AbstractAiSendSendTool aiSendSendTool;
+
 
     private static final Map<String, JSONArray> aiMsgs = new HashMap<>(16);
 
@@ -85,8 +88,6 @@ public class ApiDesignAiManager {
     }
 
     public synchronized ApiDesignAiVo aiDesign(String chatId, ApiDesignAiDto dto) {
-        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignConfiguration.getAiConfig().getKimiKey());
-//        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend(autoFlowDesignProperties.getAiConfig().getTranAppid(), autoFlowDesignProperties.getAiConfig().getTranAppkey());
         JSONArray messages = aiMsgs.get(chatId);
         if (messages == null) {
             List<ApiNodeRelationVo> addRelateList = new ArrayList<>();

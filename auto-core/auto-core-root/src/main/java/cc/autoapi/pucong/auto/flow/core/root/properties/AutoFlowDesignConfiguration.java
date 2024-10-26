@@ -28,8 +28,6 @@ public class AutoFlowDesignConfiguration {
 
     private SecurityConfig securityConfig = new SecurityConfig();
 
-    private AiConfig aiConfig = new AiConfig();
-
     public boolean isSupportCrossDomain() {
         return supportCrossDomain;
     }
@@ -87,14 +85,6 @@ public class AutoFlowDesignConfiguration {
 
     public void setSecurityConfig(SecurityConfig securityConfig) {
         this.securityConfig = securityConfig;
-    }
-
-    public AiConfig getAiConfig() {
-        return aiConfig;
-    }
-
-    public void setAiConfig(AiConfig aiConfig) {
-        this.aiConfig = aiConfig;
     }
 
     /**

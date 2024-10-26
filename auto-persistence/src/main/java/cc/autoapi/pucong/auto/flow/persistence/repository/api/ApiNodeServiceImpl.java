@@ -26,14 +26,15 @@ import java.util.stream.Collectors;
 @Service
 public class ApiNodeServiceImpl implements ApiNodeService {
 
-
     @Resource
     private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
+
+    @Resource
+    private AbstractAiSendSendTool aiSendSendTool;
 
     @Override
     public String getScriptByAi(String nodeName, String desc, String nodeType, List<AiNodeScriptParamIn> ins, List<AiNodeScriptParamOut> outs) {
         DefaultAiScript defaultAiScript = new DefaultAiScript();
-        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend(autoFlowDesignConfiguration.getAiConfig().getKimiKey());
         defaultAiScript.initAiTool(aiSendSendTool);
         String s = defaultAiScript.getScript(nodeName, desc, ins, outs, nodeType);
         return s;

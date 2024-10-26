@@ -89,8 +89,8 @@ public class DefaultAiScript extends AbstractAiScript {
 
     public static void main(String[] args) {
         DefaultAiScript defaultAiScript = new DefaultAiScript();
-//        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend("c_MjQwOTA1MDAxbQ", "FR9jx5Xn987vW2KtbesKrHitgBeHVvoH");
-        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend("sk-WXjv1pzKwxSvuGP9a6BpjVlM56N3HhWP9T741jMAjvdlRCQ2");
+//        AbstractAiSendSendTool aiSendSendTool = new TransAiHandlerSend("xxx", "xxx");
+        AbstractAiSendSendTool aiSendSendTool = new Kimi8kAiHandlerSend("xxxx");
         defaultAiScript.initAiTool(aiSendSendTool);
         List<AiNodeScriptParamIn> ins = new ArrayList<>();
         AiNodeScriptParamIn a = new AiNodeScriptParamIn();
