@@ -3,6 +3,8 @@
 ## 介绍
 服务编排，可以用于快速开发接口、RAG、任务执行等
 
+使用[样例地址](https://gitee.com/pucong/auto-flow-springboot-demo)
+
 ### 实现方式：
 
 发布订阅+任务工厂+动态脚本
@@ -30,3 +32,14 @@ vue2+x6
 8.AI生成组件
 9.支持在线调试 
 10.脚本历史记录
+
+
+## 使用方法
+
+```
+<dependency>
+    <groupId>cc.autoapi.pucong.auto.flow</groupId>
+    <artifactId>auto-flow-spring-boot-starter</artifactId>
+    <version>2.0.0</version>
+</dependency>
+```
