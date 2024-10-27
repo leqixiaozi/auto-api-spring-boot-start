@@ -79,3 +79,8 @@ auto-flow:
   #  web页面访问前缀
   web: /auto-flow-web
 ```
+
+表结构初始化
+
+需要先在数据源中执行初始化脚本
+[sql](auto-spring-boot-starter%2Fsrc%2Fmain%2Fresources%2Fsql)
