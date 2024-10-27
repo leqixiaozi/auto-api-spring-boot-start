@@ -36,10 +36,46 @@ vue2+x6
 
 ## 使用方法
 
+依赖安装
 ```
 <dependency>
     <groupId>cc.autoapi.pucong.auto.flow</groupId>
     <artifactId>auto-flow-spring-boot-starter</artifactId>
     <version>2.0.0</version>
 </dependency>
+```
+
+application.yml 配置说明
+```
+#auto flow编排系统配置信息
+auto-flow:
+  ai-config:
+    # kimi ai key
+    kimi-key: xxx
+    # gpt ai app id
+    tran-appid: xxx
+    # gpt ai app key
+    tran-appkey: xxx
+  # 数据源配置，不配置则使用默认数据源，多数据源自动匹配合适的数据源
+  jdbc-config:
+    # 驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 用户名
+    username: admin
+    # 密码
+    password: 123456
+    # 数据源连接url
+    url: jdbc:mysql://localhost:3306/auto_flow?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+  # web系统登录设置
+  security-config:
+    # 用户名
+    username: admin
+    # 密码
+    password: 123456
+  # 是否开启web设计器
+  enable: true
+  #  是否打印banner
+  banner: true
+  #  web页面访问前缀
+  web: /auto-flow-web
 ```
