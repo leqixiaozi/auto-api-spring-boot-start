@@ -1,19 +1,21 @@
 package cc.autoapi.pucong.auto.flow.provider.log.manager;
 
 
-import cc.autoapi.pucong.auto.flow.provider.log.entity.ApiInstanceConvert;
-import cn.hutool.core.date.DateUtil;
 import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstancePo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.BasePageVo;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.ExeRunSqlResultPage;
+import cc.autoapi.pucong.auto.flow.provider.log.entity.ApiInstanceConvert;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.qo.ApiInstanceQo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceDetailVo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceVo;
-import javax.annotation.Resource;
+import cn.hutool.core.date.DateUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -28,9 +30,16 @@ public class ApiInstanceManager {
     @Resource
     private ApiInstanceService apiInstanceService;
 
-    public List<ApiInstanceVo> queryByPage(int pageNum, int pageSize, ApiInstanceQo qo) {
-        List<ApiInstancePo> pages = apiInstanceService.page(pageNum, pageSize, qo.getApiId(), qo.getExeStartTime(), qo.getExeEndTime(), qo.getExeStatus());
-        return ApiInstanceConvert.INSTANCE.po2vos(pages);
+    public BasePageVo<ApiInstanceVo> queryByPage(int pageNum, int pageSize, ApiInstanceQo qo) {
+        ExeRunSqlResultPage<ApiInstancePo> pages = apiInstanceService.page(pageNum, pageSize, qo.getApiId(), qo.getExeStartTime(), qo.getExeEndTime(), qo.getExeStatus());
+        BasePageVo<ApiInstancePo> execResultMapPage = pages.getExecResultMapPage();
+        List<ApiInstanceVo> apiInstanceVos = ApiInstanceConvert.INSTANCE.po2vos(execResultMapPage.getRecords());
+
+        BasePageVo<ApiInstanceVo> pageVo = new BasePageVo<>(pageSize, pageNum);
+        pageVo.setPages(execResultMapPage.getPages());
+        pageVo.setTotal(execResultMapPage.getTotal());
+        pageVo.setRecords(apiInstanceVos);
+        return pageVo;
     }
 
     public ApiInstanceDetailVo getDetailById(String id) {

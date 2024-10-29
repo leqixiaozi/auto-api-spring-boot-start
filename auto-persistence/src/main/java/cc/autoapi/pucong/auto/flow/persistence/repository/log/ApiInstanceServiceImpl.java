@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.persistence.repository.log;
 
 import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstancePo;
 import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.ExeRunSqlResultPage;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -96,7 +97,7 @@ public class ApiInstanceServiceImpl implements ApiInstanceService {
     }
 
     @Override
-    public List<ApiInstancePo> page(int pageNum, int pageSize, String apiId, Date exeStartTime, Date exeEndTime, Integer exeStatus) {
+    public ExeRunSqlResultPage<ApiInstancePo> page(int pageNum, int pageSize, String apiId, Date exeStartTime, Date exeEndTime, Integer exeStatus) {
         List<Object> params = new ArrayList<>();
         StringBuffer sqlBf = new StringBuffer();
         sqlBf.append("select * from auto_flow_api_instance where 1=1 ");
@@ -117,7 +118,7 @@ public class ApiInstanceServiceImpl implements ApiInstanceService {
             params.add(exeStatus);
         }
         sqlBf.append(" order by create_time desc ");
-        List<ApiInstancePo> apiInfoPos = DatabaseUtils.execQueryPageSql(pageNum, pageSize, params, sqlBf.toString(), ApiInstancePo.class);
-        return apiInfoPos;
+        ExeRunSqlResultPage<ApiInstancePo> page = DatabaseUtils.runSQLByPage(pageNum, pageSize, sqlBf.toString(), params, ApiInstancePo.class);
+        return page;
     }
 }

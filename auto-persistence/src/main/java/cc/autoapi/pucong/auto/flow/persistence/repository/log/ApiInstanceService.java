@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.persistence.repository.log;
 
 import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstancePo;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.ExeRunSqlResultPage;
 
 import java.util.Date;
 import java.util.List;
@@ -24,5 +25,5 @@ public interface ApiInstanceService {
 
     Boolean removeBatchByIds(List<String> ids);
 
-    List<ApiInstancePo> page(int pageNum, int pageSize, String apiId, Date exeStartTime, Date exeEndTime, Integer exeStatus);
+    ExeRunSqlResultPage<ApiInstancePo> page(int pageNum, int pageSize, String apiId, Date exeStartTime, Date exeEndTime, Integer exeStatus);
 }

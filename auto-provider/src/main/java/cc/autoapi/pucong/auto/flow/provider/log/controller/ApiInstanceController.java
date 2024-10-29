@@ -4,6 +4,7 @@ import cc.autoapi.pucong.auto.flow.core.root.entity.BatchDeleteIdDto;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.BasePageVo;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.ApiInstanceManager;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.qo.ApiInstanceQo;
 import cc.autoapi.pucong.auto.flow.provider.log.entity.vo.ApiInstanceDetailVo;
@@ -28,10 +29,10 @@ public class ApiInstanceController extends AutoFlowBaseController implements Aut
     private ApiInstanceManager apiInstanceManager;
 
     @GetMapping("/queryByPage/{pageNum}/{pageSize}")
-    public Res<List<ApiInstanceVo>> queryByPage(@PathVariable("pageNum") int pageNum,
-                                                @PathVariable("pageSize") int pageSize,
-                                                ApiInstanceQo qo) {
-        List<ApiInstanceVo> apiInstancePageList = apiInstanceManager.queryByPage(pageNum, pageSize, qo);
+    public Res<BasePageVo<ApiInstanceVo>> queryByPage(@PathVariable("pageNum") int pageNum,
+                                                      @PathVariable("pageSize") int pageSize,
+                                                      ApiInstanceQo qo) {
+        BasePageVo<ApiInstanceVo> apiInstancePageList = apiInstanceManager.queryByPage(pageNum, pageSize, qo);
         return Res.ok(apiInstancePageList);
     }
 

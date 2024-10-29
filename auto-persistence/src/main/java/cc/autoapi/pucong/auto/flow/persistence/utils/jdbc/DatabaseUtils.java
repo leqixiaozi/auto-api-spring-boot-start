@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.AutoFlowJdbcUtil;
 import cn.hutool.core.lang.Assert;
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import org.apache.commons.lang3.StringUtils;
 import org.python.google.common.base.CaseFormat;
 import org.slf4j.Logger;
@@ -16,7 +17,6 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,8 +33,6 @@ import java.util.regex.Pattern;
  */
 public class DatabaseUtils {
     private static final Logger log = LoggerFactory.getLogger(DatabaseUtils.class);
-    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-
 
     public static <T> ExeRunSqlResultPage<T> runSQLByPage(int pageNum, int pageSize, String sql, List<Object> params, Class<T> type) {
         long start = System.currentTimeMillis();
@@ -165,9 +163,10 @@ public class DatabaseUtils {
         return stringBuffer.toString();
     }
 
-    public static Integer getTotal(List<Object> params, String sql) throws Exception {
+    public static Integer getTotal(List<Object> params, String sql) {
         sql = getCountSql(sql);
-        Integer count = execQueryOneSql(params, sql, Integer.class);
+        JSONObject jsonObject = execQueryOneSql(params, sql, JSONObject.class);
+        Integer count = jsonObject.getInteger("countnum");
         return count;
     }
 
@@ -343,7 +342,7 @@ public class DatabaseUtils {
             end = System.currentTimeMillis();
         } catch (Exception e) {
             log.error("[execSql Exception] --> "
-                      + "the exception message is:" + e.getMessage(), e);
+                    + "the exception message is:" + e.getMessage(), e);
             end = System.currentTimeMillis();
         } finally {
             AutoFlowJdbcUtil.closePreparedStatement(pst);

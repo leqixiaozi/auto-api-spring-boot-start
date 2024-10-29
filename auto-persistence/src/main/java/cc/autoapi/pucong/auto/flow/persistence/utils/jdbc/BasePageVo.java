@@ -15,7 +15,7 @@ public class BasePageVo<T> implements Serializable {
     private Integer pageSize;
 
     private Integer pageNum;
-    //    总页数
+    // 总页数
     private Integer pages;
 
     private List<T> records;
