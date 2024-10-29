@@ -534,7 +534,7 @@ public class DatabaseUtils {
                 sb.append(", ");
             }
         }
-        sb.append(" where id = ?");
+        sb.append(" where uuid = ?");
         params.add(getFieldValueByName("uuid", obj));
         ExeSqlResult<?> exeSqlResult = execSql(params, sb.toString(), obj.getClass());
         if (exeSqlResult.getResult() != null) {
