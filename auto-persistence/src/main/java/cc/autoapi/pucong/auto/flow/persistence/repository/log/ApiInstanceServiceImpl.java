@@ -116,7 +116,7 @@ public class ApiInstanceServiceImpl implements ApiInstanceService {
             sqlBf.append(" and exe_status = ? ");
             params.add(exeStatus);
         }
-        sqlBf.append(" order by param_code asc ");
+        sqlBf.append(" order by create_time desc ");
         List<ApiInstancePo> apiInfoPos = DatabaseUtils.execQueryPageSql(pageNum, pageSize, params, sqlBf.toString(), ApiInstancePo.class);
         return apiInfoPos;
     }
