@@ -89,8 +89,8 @@ public class DatabaseUtils {
         }
     }
 
-    private static String buildPgPaginationSql(String originalSql, long offset, long limit) {
-        return String.format("%s limit %s offset %s", originalSql, limit, offset);
+    private static String buildPgPaginationSql(String originalSql, long offset, long size) {
+        return String.format("%s limit %s offset %s", originalSql, offset, size);
     }
 
     private static String buildOraclePaginationSql(String originalSql, long offset, long limit) {
