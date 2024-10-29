@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.persistence.utils.jdbc;
 
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
+import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.AutoFlowJdbcUtil;
 import cn.hutool.core.lang.Assert;
 import com.alibaba.fastjson2.JSON;
@@ -230,8 +231,8 @@ public class DatabaseUtils {
             if (params != null) {
                 for (int i = 0; i < params.size(); i++) {
                     Object value = params.get(i);
-                    if (value instanceof CommonBoolenEnum) {
-                        value = ((CommonBoolenEnum) value).getValue();
+                    if (value instanceof CommonEnum) {
+                        value = ((CommonEnum) value).getValue();
                     }
                     pst.setObject(i + 1, value);
                 }
@@ -597,8 +598,8 @@ public class DatabaseUtils {
                     }
                 } else if (value instanceof java.util.Date) {
                     value = new Timestamp(((java.util.Date) value).getTime());
-                } else if (value instanceof CommonBoolenEnum) {
-                    value = ((CommonBoolenEnum) value).getValue();
+                } else if (value instanceof CommonEnum) {
+                    value = ((CommonEnum) value).getValue();
                 }
                 // 驼峰转化为下划线
                 name = humpToLine(name);
