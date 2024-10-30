@@ -290,6 +290,9 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
                 return false;
             }
             NodeExecResult nodeExecResult = execNode.getNodeExecResult();
+            if (nodeExecResult == null) {
+                return false;
+            }
             if (nodeExecResult.getRunStatus() != RunStatusEnum.执行成功 && nodeExecResult.getRunStatus() != RunStatusEnum.已跳过) {
                 return false;
             }
