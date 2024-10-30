@@ -80,12 +80,12 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         }
 
         ExecNode execNode = new ExecNode(taskNode);
-        execNode.setIsIgnore(isIgnore);
         if (NodeTypeEnum.FOR.getKey().equals(taskNode.getNodeType())) {
             execNode = new ExecNodeFor(taskNode);
         } else if (NodeTypeEnum.PROCESS.getKey().equals(taskNode.getNodeType())) {
             execNode = new ExecNodeProcess(taskNode);
         }
+        execNode.setIsIgnore(isIgnore);
         DataBus.addExecNodeList(instanceId, execNode);
         AbstractTask task = TaskFactory.getTask(execNode.getNodeType());
         task.setApiId(apiId);
