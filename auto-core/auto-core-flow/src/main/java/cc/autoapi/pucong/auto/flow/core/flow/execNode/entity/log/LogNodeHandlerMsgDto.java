@@ -52,10 +52,10 @@ public class LogNodeHandlerMsgDto extends PublishMsg implements Serializable {
         return msg;
     }
 
-    public static LogNodeHandlerMsgDto ok(String apiId, String instanceId, String nodeId) {
+    public static LogNodeHandlerMsgDto ok(String apiId, String instanceId, String nodeId, Boolean isIgnore) {
         LogNodeHandlerMsgDto msg = new LogNodeHandlerMsgDto();
         msg.setApiId(apiId);
-        msg.setRunStatus(RunStatusEnum.执行成功);
+        msg.setRunStatus(isIgnore ? RunStatusEnum.已跳过 : RunStatusEnum.执行成功);
         msg.setInstanceId(instanceId);
         msg.setNodeId(nodeId);
         msg.setCreateTime(new Date());

@@ -28,6 +28,10 @@ public class NodeExecResult implements Serializable {
         return new NodeExecResult(RunStatusEnum.执行成功);
     }
 
+    public static NodeExecResult ignore() {
+        return new NodeExecResult(RunStatusEnum.已跳过);
+    }
+
     public static NodeExecResult error(String error) {
         return new NodeExecResult(error, RunStatusEnum.执行失败);
     }

@@ -10,6 +10,7 @@ public enum RunStatusEnum {
     执行成功(1),
     执行失败(2),
     执行中(3),
+    已跳过(4),
     ;
 
     private Integer type;

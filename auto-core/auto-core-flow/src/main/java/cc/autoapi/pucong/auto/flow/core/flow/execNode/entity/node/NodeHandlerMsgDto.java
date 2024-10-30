@@ -18,9 +18,20 @@ public class NodeHandlerMsgDto extends PublishMsg implements Serializable {
 
     private String nodeId;
 
+    // 是否忽略、跳过执行
+    private Boolean isIgnore;
+
     public NodeHandlerMsgDto(String apiId, String instanceId, String nodeId) {
         this.apiId = apiId;
         this.instanceId = instanceId;
         this.nodeId = nodeId;
+        this.isIgnore = false;
+    }
+
+    public NodeHandlerMsgDto(String apiId, String instanceId, String nodeId, Boolean isIgnore) {
+        this.apiId = apiId;
+        this.instanceId = instanceId;
+        this.nodeId = nodeId;
+        this.isIgnore = isIgnore;
     }
 }

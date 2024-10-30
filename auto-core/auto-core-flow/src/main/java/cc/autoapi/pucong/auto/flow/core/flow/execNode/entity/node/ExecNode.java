@@ -36,24 +36,16 @@ public class ExecNode implements Serializable {
      */
     private String nodeScript;
 
+    /**
+     * 是否忽略、跳过执行
+     */
+    private Boolean isIgnore;
+
     private List<ExecParamIn> paramInList;
 
     private List<ExecParamOut> paramOutList;
 
     private NodeExecResult nodeExecResult;
-
-    public ExecNode(ExecNode execNode) {
-        this.uuid = execNode.getUuid();
-        this.nodeName = execNode.getNodeName();
-        this.nodeTag = execNode.getNodeTag();
-        this.nodeType = execNode.getNodeType();
-        if (execNode.getParamInList() != null) {
-            this.paramInList = new ArrayList<>(execNode.getParamInList());
-        }
-        if (execNode.getParamOutList() != null) {
-            this.paramOutList = new ArrayList<>(execNode.getParamOutList());
-        }
-    }
 
     public ExecNode(TaskNode taskNode) {
         this.uuid = taskNode.getUuid();
@@ -86,6 +78,7 @@ public class ExecNode implements Serializable {
         }
         return null;
     }
+
     public Object getParamInValue(String paramCode) {
         ExecParamIn execParamIn = paramInList.stream().filter(paramOut -> paramCode.equals(paramOut.getParamCode())).findFirst().orElse(null);
         if (execParamIn != null) {

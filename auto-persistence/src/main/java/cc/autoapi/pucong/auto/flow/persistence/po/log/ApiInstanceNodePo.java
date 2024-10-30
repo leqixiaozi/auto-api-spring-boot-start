@@ -71,7 +71,7 @@ public class ApiInstanceNodePo implements Serializable {
     private String paramsOut;
 
     /**
-     * 执行状态 0失败 1成功 2进行中 3未执行
+     * 执行状态 0失败 1成功 2进行中 3未执行 4已跳过
      */
     private Integer exeStatus;
 

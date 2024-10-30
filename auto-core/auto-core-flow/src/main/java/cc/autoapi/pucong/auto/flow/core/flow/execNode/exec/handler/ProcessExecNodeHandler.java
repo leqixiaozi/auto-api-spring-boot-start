@@ -18,7 +18,9 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 节点执行处理器
@@ -51,7 +53,17 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         String apiId = dto.getApiId();
         String instanceId = dto.getInstanceId();
         String nodeId = dto.getNodeId();
-
+        Boolean isIgnore = dto.getIsIgnore();
+        // 如果是忽略执行，则需要判断父级节点，有一个不是忽略执行，则执行
+        if (isIgnore) {
+            List<ExecNode> parentNodeList = getParentNodeList(apiId, instanceId, nodeId);
+            for (ExecNode parentNode : parentNodeList) {
+                if (!parentNode.getIsIgnore()) {
+                    isIgnore = false;
+                    break;
+                }
+            }
+        }
         ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
         nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, nodeId));
@@ -68,6 +80,7 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         }
 
         ExecNode execNode = new ExecNode(taskNode);
+        execNode.setIsIgnore(isIgnore);
         if (NodeTypeEnum.FOR.getKey().equals(taskNode.getNodeType())) {
             execNode = new ExecNodeFor(taskNode);
         } else if (NodeTypeEnum.PROCESS.getKey().equals(taskNode.getNodeType())) {
@@ -82,7 +95,7 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         try {
             task.handle();
             // 成功通知
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId, isIgnore));
         } catch (Exception e) {
             String stackTrace = ExceptionUtils.getStackTrace(e);
             String logContent = String.format("节点执行失败,api实例id：%s，节点名称:%s,\r error: %s", instanceId, execNode.getNodeName(), stackTrace);
@@ -93,5 +106,25 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
             nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, LogLevelTypeEnum.ERROR, logContent));
             execNode.setNodeExecResult(NodeExecResult.error(logContent));
         }
+    }
+
+    /**
+     * 获取父级节点
+     *
+     * @param apiId
+     * @param instanceId
+     * @param nodeId
+     * @return
+     */
+    private List<ExecNode> getParentNodeList(String apiId, String instanceId, String nodeId) {
+        List<ExecNode> brotherNodeList = new ArrayList<>();
+        List<ExecNode> execNodeList = DataBus.getExecNodeList(instanceId);
+        List<TaskNodeRelation> taskNodeRelationList = DataBus.getTaskNodeRelationList(apiId);
+        List<String> execNodeIds = taskNodeRelationList.stream().filter(relation -> relation.getNodeToId().equals(nodeId)).map(relation -> relation.getNodeFromId()).collect(Collectors.toList());
+        execNodeIds.forEach(id -> {
+            ExecNode execNode = execNodeList.stream().filter(node -> node.getUuid().equals(id)).findFirst().get();
+            brotherNodeList.add(execNode);
+        });
+        return brotherNodeList;
     }
 }

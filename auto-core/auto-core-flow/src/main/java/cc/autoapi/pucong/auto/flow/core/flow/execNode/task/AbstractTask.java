@@ -77,18 +77,25 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
 
     @Override
     public final void handle() {
-        // 设置并校验参数值
-        checkAndSetParamsValue();
-        // 前置执行
-        preHandle();
-        // 执行
-        run();
-        // 后置执行
-        afterHandle();
-        // 设置节点状态
-        execNode.setNodeExecResult(NodeExecResult.ok());
+        Boolean isIgnore = execNode.getIsIgnore();
+        // 没有忽略执行
+        if (isIgnore) {
+            // 设置节点状态
+            execNode.setNodeExecResult(NodeExecResult.ignore());
+        } else {
+            // 设置并校验参数值
+            checkAndSetParamsValue();
+            // 前置执行
+            preHandle();
+            // 执行
+            run();
+            // 后置执行
+            afterHandle();
+            // 设置节点状态
+            execNode.setNodeExecResult(NodeExecResult.ok());
+        }
         // 执行下一节点
-        publish2NextNode(execNode.getUuid());
+        publish2NextNode();
     }
 
     public final void checkAndSetParamsValue() {
@@ -204,25 +211,31 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
         execParamOut.setDateValue(dataValue);
     }
 
-    private synchronized void publish2NextNode(String nodeId) {
+    private synchronized void publish2NextNode() {
+        String nodeId = execNode.getUuid();
+        Boolean isIgnore = execNode.getIsIgnore();
         // 查询下一节点
         List<TaskNode> nextNodeList = getNextNodeList(nodeId);
         if (!nextNodeList.isEmpty()) {
             ProcessExecNodePublish nodeExecPublish = DataBus.getNodeExecPublish();
-            nextNodeList = fitterNextPublishNode(nextNodeList);
-            if (nextNodeList == null) {
-                nextNodeList = new ArrayList<>();
+            List<TaskNode> runNodeList = null;
+            if (!isIgnore) {
+                runNodeList = fitterNextPublishNode(nextNodeList);
             }
+            if (runNodeList == null) {
+                runNodeList = new ArrayList<>();
+            }
+            List<String> runNodeIdList = runNodeList.stream().map(TaskNode::getUuid).collect(Collectors.toList());
             for (TaskNode nextNode : nextNodeList) {
                 String nextId = nextNode.getUuid();
                 // 查找兄弟节点
-                List<TaskNode> brotherNodeList = getBrotherNodeList(nextId);
+                List<TaskNode> brotherNodeList = getParentNodeList(nextId);
                 // 兄弟节点是否执行完成
                 Boolean finish = checkBrotherNodeFinish(brotherNodeList);
                 // 通知执行下一节点
                 if (finish) {
                     // 通知执行
-                    NodeHandlerMsgDto nodeHandlerMsgDto = new NodeHandlerMsgDto(apiId, instanceId, nextId);
+                    NodeHandlerMsgDto nodeHandlerMsgDto = new NodeHandlerMsgDto(apiId, instanceId, nextId, !runNodeIdList.contains(nextId));
                     nodeExecPublish.publicMessageByAsync(nodeHandlerMsgDto);
                 }
             }
@@ -273,8 +286,11 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
         }
         for (TaskNode taskNode : brotherNodeList) {
             ExecNode execNode = getExecNodeById(taskNode.getUuid());
+            if (execNode == null) {
+                return false;
+            }
             NodeExecResult nodeExecResult = execNode.getNodeExecResult();
-            if (nodeExecResult.getRunStatus() != RunStatusEnum.执行成功) {
+            if (nodeExecResult.getRunStatus() != RunStatusEnum.执行成功 && nodeExecResult.getRunStatus() != RunStatusEnum.已跳过) {
                 return false;
             }
         }
@@ -282,18 +298,17 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
     }
 
     /**
-     * 获取兄弟节点
+     * 获取父级节点
      *
      * @param nodeId
      * @return
      */
-    private List<TaskNode> getBrotherNodeList(String nodeId) {
+    private List<TaskNode> getParentNodeList(String nodeId) {
         List<TaskNode> brotherNodeList = new ArrayList<>();
         List<TaskNode> execNodeList = DataBus.getTaskNodeList(apiId);
         List<TaskNodeRelation> taskNodeRelationList = DataBus.getTaskNodeRelationList(apiId);
-        List<String> execNodeIds = taskNodeRelationList.stream().filter(relation -> relation.getRelationType() == 0 && relation.getNodeToId().equals(nodeId)).map(relation -> relation.getNodeFromId()).collect(Collectors.toList());
+        List<String> execNodeIds = taskNodeRelationList.stream().filter(relation -> relation.getNodeToId().equals(nodeId)).map(relation -> relation.getNodeFromId()).collect(Collectors.toList());
         execNodeIds.forEach(id -> {
-            // 获取兄弟节点
             TaskNode brotherNode = execNodeList.stream().filter(node -> node.getUuid().equals(id)).findFirst().get();
             brotherNodeList.add(brotherNode);
         });

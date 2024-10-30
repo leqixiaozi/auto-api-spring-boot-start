@@ -1,9 +1,6 @@
 package cc.autoapi.pucong.auto.flow.persistence.repository.log;
 
 
-import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstanceNodePo;
-import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamOut;
@@ -11,6 +8,9 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.TaskNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
+import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstanceNodePo;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
+import com.alibaba.fastjson2.JSONObject;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -86,6 +86,8 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
                 } else if (runStatus == RunStatusEnum.执行失败) {
                     update.setExeStatus(0);
                     update.setExeEndTime(createTime);
+                } else if (runStatus == RunStatusEnum.已跳过) {
+                    update.setExeStatus(4);
                 }
                 updateById(update);
             }

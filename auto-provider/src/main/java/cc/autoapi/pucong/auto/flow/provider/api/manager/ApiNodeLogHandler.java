@@ -44,6 +44,8 @@ public class ApiNodeLogHandler extends ISubscriberAbstract<LogNodeHandlerMsgDto>
                 logManager.appendLog(LogLevelTypeEnum.INFO, message.getInstanceId(), message.getNodeId(), "执行成功");
             } else if (runStatus == RunStatusEnum.执行失败) {
                 logManager.appendLog(LogLevelTypeEnum.INFO, message.getInstanceId(), message.getNodeId(), "执行失败");
+            } else if (runStatus == RunStatusEnum.已跳过) {
+                logManager.appendLog(LogLevelTypeEnum.INFO, message.getInstanceId(), message.getNodeId(), "跳过执行");
             }
         }
         LogLevelTypeEnum logLevel = message.getLogLevel();
