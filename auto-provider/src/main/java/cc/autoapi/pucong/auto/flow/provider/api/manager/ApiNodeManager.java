@@ -25,11 +25,11 @@ import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiNodeParamsOutVo;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiNodePreTreeVo;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiNodeTreeVo;
 import cc.autoapi.pucong.auto.flow.provider.group.service.GroupInfoService;
-import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -266,6 +266,10 @@ public class ApiNodeManager {
                     if (apiNodePo.getNodeType().equals(NodeTypeEnum.API_CONFIG.getKey()) && apiNodeParamsPo.getParamType() == 1) {
                         continue;
                     } else if (apiNodePo.getNodeType().equals(NodeTypeEnum.CRON_CONFIG.getKey())) {
+                        continue;
+                    } else if (!apiNodePo.getNodeType().equals(NodeTypeEnum.API_CONFIG.getKey())
+                               && !apiNodePo.getNodeType().equals(NodeTypeEnum.CRON_CONFIG.getKey())
+                               && apiNodeParamsPo.getParamType() != 1) {
                         continue;
                     }
                     ApiNodePreTreeVo tree = new ApiNodePreTreeVo();
