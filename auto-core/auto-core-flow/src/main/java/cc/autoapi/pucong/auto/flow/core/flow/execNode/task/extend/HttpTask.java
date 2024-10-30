@@ -3,18 +3,15 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
-import cn.hutool.http.HttpRequest;
-import cn.hutool.http.HttpResponse;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
+import cn.hutool.http.HttpRequest;
+import cn.hutool.http.HttpResponse;
+import com.alibaba.fastjson2.JSONObject;
 import org.apache.commons.lang3.StringUtils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class HttpTask extends AbstractExtendTask {
 
@@ -104,11 +101,17 @@ public class HttpTask extends AbstractExtendTask {
         Map<String, String> headerMap = getMap2(headerParams);
         Map<String, Object> queryMap = getMap(queryParams);
         String urlWithParam = url;
-        for (Map.Entry<String, Object> entry : queryMap.entrySet()) {
-            urlWithParam += "?" + entry.getKey() + "=" + entry.getValue() + "&";
-        }
-        if (!queryMap.isEmpty()) {
-            urlWithParam = urlWithParam.substring(0, urlWithParam.length() - 1);
+        Set<Map.Entry<String, Object>> entries = queryMap.entrySet();
+        if (entries.size() > 0) {
+            if (!urlWithParam.contains("?")) {
+                urlWithParam = url + "?";
+            }
+            for (Map.Entry<String, Object> entry : entries) {
+                urlWithParam += entry.getKey() + "=" + entry.getValue() + "&";
+            }
+            if (!queryMap.isEmpty()) {
+                urlWithParam = urlWithParam.substring(0, urlWithParam.length() - 1);
+            }
         }
         HttpResponse response = null;
         if ("GET".equals(methodType)) {
