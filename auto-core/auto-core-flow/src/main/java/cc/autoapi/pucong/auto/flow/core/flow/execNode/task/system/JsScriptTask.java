@@ -1,10 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
 import cn.hutool.script.ScriptUtil;
 import com.alibaba.fastjson2.JSONArray;
@@ -46,8 +43,11 @@ public class JsScriptTask extends AbstractTask {
             jsonObjectParams.put(paramCode, dateValue1);
         }
         // 执行
-        Object run = ScriptUtil.invoke(nodeScript, "run", jsonObjectParams);
+        Object run = null;
         Object json = null;
+        synchronized (JsScriptTask.class) {
+            run = ScriptUtil.invoke(nodeScript, "run", jsonObjectParams);
+        }
         if (run instanceof ScriptObjectMirror) {
             ScriptObjectMirror res = (ScriptObjectMirror) run;
             json = toObject(res);
@@ -56,9 +56,11 @@ public class JsScriptTask extends AbstractTask {
         }
         if (json instanceof JSONObject) {
             JSONObject jsonObject = (JSONObject) json;
-            jsonObject.forEach((key, value) -> {
-                setParamOutValue(key, value);
-            });
+            List<ExecParamOut> paramOutList = execNode.getParamOutList();
+            for (ExecParamOut execParamOut : paramOutList) {
+                String paramCode = execParamOut.getParamCode();
+                setParamOutValue(paramCode, jsonObject.get(paramCode));
+            }
         } else {
             throw new RuntimeException("脚本返回值只能是对象！,节点名称：" + getExecNode().getNodeName());
         }
@@ -101,14 +103,14 @@ public class JsScriptTask extends AbstractTask {
     @Override
     public String getTaskDesc() {
         return "   本组件可以把脚本内容设置到“script”属性。\n" +
-               "                本组件只能用来做数据处理，无法实现复杂的业务功能。\n" +
-               "                脚本内容需要存在function run(context)方法，JavaScrip 是ES5版本，且会使用es5语法执行脚本，脚本内容尽量不要超过20行。\n" +
-               "                脚本示例：\n" +
-               "                function run(context){\n" +
-               "                    return {\n" +
-               "                        context.a\n" +
-               "                    }\n" +
-               "                }";
+                "                本组件只能用来做数据处理，无法实现复杂的业务功能。\n" +
+                "                脚本内容需要存在function run(context)方法，JavaScrip 是ES5版本，且会使用es5语法执行脚本，脚本内容尽量不要超过20行。\n" +
+                "                脚本示例：\n" +
+                "                function run(context){\n" +
+                "                    return {\n" +
+                "                        context.a\n" +
+                "                    }\n" +
+                "                }";
     }
 
     @Override
