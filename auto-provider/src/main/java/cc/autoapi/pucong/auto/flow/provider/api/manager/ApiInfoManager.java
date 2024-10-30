@@ -462,6 +462,11 @@ public class ApiInfoManager {
 
     public ApiTestExecResult testExecById(String apiId, ApiInfoTestExecDto dto) {
         Date date = new Date();
+        ApiInfoPo byId = apiInfoService.getById(apiId);
+        // 未发布则清除缓存
+        if (byId.getApiStatus() == CommonBoolenEnum.否) {
+            apiInfoService.removeApi(apiId);
+        }
         JSONObject params = dto.getParams();
         // 初始化任务节点
         apiInfoService.publishApi(apiId);
@@ -507,10 +512,16 @@ public class ApiInfoManager {
             result.setRunSuccess(execResult.getRunStatus() == RunStatusEnum.执行成功);
             result.setData(execResult.getData());
         }
-        ApiInfoPo byId = apiInfoService.getById(apiId);
         // 未发布则清除缓存
         if (byId.getApiStatus() == CommonBoolenEnum.否) {
-            apiInfoService.removeApi(apiId);
+            // 清理缓存,延迟3秒执行
+            Timer timer = new Timer();
+            timer.schedule(new TimerTask() {
+                @Override
+                public void run() {
+                    apiInfoService.removeApi(apiId);
+                }
+            }, 3000);
         }
         result.setTime(new Date().getTime() - date.getTime());
         return result;
