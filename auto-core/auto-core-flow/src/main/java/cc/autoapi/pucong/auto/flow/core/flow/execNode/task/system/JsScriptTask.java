@@ -3,16 +3,18 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
-import cn.hutool.script.ScriptUtil;
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
+import cn.hutool.script.ScriptUtil;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import jdk.nashorn.api.scripting.ScriptObjectMirror;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class JsScriptTask extends AbstractTask {
 
@@ -45,7 +47,13 @@ public class JsScriptTask extends AbstractTask {
         }
         // 执行
         Object run = ScriptUtil.invoke(nodeScript, "run", jsonObjectParams);
-        Object json = JSON.toJSON(run);
+        Object json = null;
+        if (run instanceof ScriptObjectMirror) {
+            ScriptObjectMirror res = (ScriptObjectMirror) run;
+            json = toObject(res);
+        } else {
+            json = run;
+        }
         if (json instanceof JSONObject) {
             JSONObject jsonObject = (JSONObject) json;
             jsonObject.forEach((key, value) -> {
@@ -56,6 +64,35 @@ public class JsScriptTask extends AbstractTask {
         }
     }
 
+    public static Object toObject(ScriptObjectMirror mirror) {
+        if (mirror.isEmpty()) {
+            return null;
+        }
+        if (mirror.isArray()) {
+            JSONArray list = new JSONArray();
+            for (Map.Entry<String, Object> entry : mirror.entrySet()) {
+                Object result = entry.getValue();
+                if (result instanceof ScriptObjectMirror) {
+                    list.add(toObject((ScriptObjectMirror) result));
+                } else {
+                    list.add(result);
+                }
+            }
+            return list;
+        }
+
+        JSONObject map = new JSONObject();
+        for (Map.Entry<String, Object> entry : mirror.entrySet()) {
+            Object result = entry.getValue();
+            if (result instanceof ScriptObjectMirror) {
+                map.put(entry.getKey(), toObject((ScriptObjectMirror) result));
+            } else {
+                map.put(entry.getKey(), result);
+            }
+        }
+        return map;
+    }
+
     @Override
     public String getTaskName() {
         return "js脚本节点";
@@ -64,14 +101,14 @@ public class JsScriptTask extends AbstractTask {
     @Override
     public String getTaskDesc() {
         return "   本组件可以把脚本内容设置到“script”属性。\n" +
-                "                本组件只能用来做数据处理，无法实现复杂的业务功能。\n" +
-                "                脚本内容需要存在function run(context)方法，JavaScrip 是ES5版本，且会使用es5语法执行脚本，脚本内容尽量不要超过20行。\n" +
-                "                脚本示例：\n" +
-                "                function run(context){\n" +
-                "                    return {\n" +
-                "                        context.a\n" +
-                "                    }\n" +
-                "                }";
+               "                本组件只能用来做数据处理，无法实现复杂的业务功能。\n" +
+               "                脚本内容需要存在function run(context)方法，JavaScrip 是ES5版本，且会使用es5语法执行脚本，脚本内容尽量不要超过20行。\n" +
+               "                脚本示例：\n" +
+               "                function run(context){\n" +
+               "                    return {\n" +
+               "                        context.a\n" +
+               "                    }\n" +
+               "                }";
     }
 
     @Override
