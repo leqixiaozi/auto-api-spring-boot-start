@@ -7,15 +7,14 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriberAbstract;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
-
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecLogPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.LogLevelTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.MsgTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
@@ -82,8 +81,6 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
 
         try {
             task.handle();
-            // 设置节点状态
-            execNode.setNodeExecResult(NodeExecResult.ok());
             // 成功通知
             nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId));
         } catch (Exception e) {

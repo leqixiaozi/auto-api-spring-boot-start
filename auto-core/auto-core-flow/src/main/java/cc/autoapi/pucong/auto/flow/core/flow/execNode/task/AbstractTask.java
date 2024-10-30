@@ -6,15 +6,14 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
-import com.alibaba.fastjson2.JSONArray;
-
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecNodePublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.ParamPositionEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
+import com.alibaba.fastjson2.JSONArray;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -86,6 +85,8 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
         run();
         // 后置执行
         afterHandle();
+        // 设置节点状态
+        execNode.setNodeExecResult(NodeExecResult.ok());
         // 执行下一节点
         publish2NextNode(execNode.getUuid());
     }
@@ -204,41 +205,34 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
     }
 
     private synchronized void publish2NextNode(String nodeId) {
-        // 查找兄弟节点
-        List<TaskNode> brotherNodeList = getBrotherNodeList(nodeId);
-        // 兄弟节点是否执行完成
-        Boolean finish = checkBrotherNodeFinish(brotherNodeList);
-        // 通知执行下一节点
-        if (finish) {
-            // 查询下一节点
-            List<TaskNode> nextNodeList = getNextNodeList(nodeId);
-            if (!nextNodeList.isEmpty()) {
-                ProcessExecNodePublish nodeExecPublish = DataBus.getNodeExecPublish();
-                nextNodeList = fitterNextPublishNode(nextNodeList);
-                if (nextNodeList == null) {
-                    nextNodeList = new ArrayList<>();
-                }
-                for (TaskNode nextNode : nextNodeList) {
-                    String nextId = nextNode.getUuid();
+        // 查询下一节点
+        List<TaskNode> nextNodeList = getNextNodeList(nodeId);
+        if (!nextNodeList.isEmpty()) {
+            ProcessExecNodePublish nodeExecPublish = DataBus.getNodeExecPublish();
+            nextNodeList = fitterNextPublishNode(nextNodeList);
+            if (nextNodeList == null) {
+                nextNodeList = new ArrayList<>();
+            }
+            for (TaskNode nextNode : nextNodeList) {
+                String nextId = nextNode.getUuid();
+                // 查找兄弟节点
+                List<TaskNode> brotherNodeList = getBrotherNodeList(nextId);
+                // 兄弟节点是否执行完成
+                Boolean finish = checkBrotherNodeFinish(brotherNodeList);
+                // 通知执行下一节点
+                if (finish) {
                     // 通知执行
                     NodeHandlerMsgDto nodeHandlerMsgDto = new NodeHandlerMsgDto(apiId, instanceId, nextId);
                     nodeExecPublish.publicMessageByAsync(nodeHandlerMsgDto);
                 }
             }
-            if (nextNodeList.isEmpty()) {
-                // 整个API都执行结束
-                ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
-                apiPublish.publicMessageByAsync(ApiHandlerMsgDto.ok(apiId, instanceId));
-            }
+        }
+        if (nextNodeList.isEmpty()) {
+            // 整个API都执行结束
+            ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
+            apiPublish.publicMessageByAsync(ApiHandlerMsgDto.ok(apiId, instanceId));
         }
     }
-
-    private TaskNode getTaskNodeById(String nodeId) {
-        List<TaskNode> execNodeList = DataBus.getTaskNodeList(apiId);
-        TaskNode taskNode = execNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().orElse(null);
-        return taskNode;
-    }
-
 
     public ExecNode getExecNodeById(String nodeId) {
         List<ExecNode> execNodeList = DataBus.getExecNodeList(instanceId);
