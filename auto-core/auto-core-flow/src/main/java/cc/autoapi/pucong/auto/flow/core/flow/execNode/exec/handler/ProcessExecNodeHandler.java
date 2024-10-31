@@ -58,7 +58,7 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         if (isIgnore) {
             List<ExecNode> parentNodeList = getParentNodeList(apiId, instanceId, nodeId);
             for (ExecNode parentNode : parentNodeList) {
-                if (!parentNode.getIsIgnore()) {
+                if (!parentNode.getIsIgnore() && !parentNode.getNodeType().equals(NodeTypeEnum.SWITCH.getKey())) {
                     isIgnore = false;
                     break;
                 }
