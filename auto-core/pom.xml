@@ -17,6 +17,7 @@
     <modules>
         <module>auto-core-flow</module>
         <module>auto-core-root</module>
+        <module>auto-core-qlexpress</module>
     </modules>
 
     <developers>
