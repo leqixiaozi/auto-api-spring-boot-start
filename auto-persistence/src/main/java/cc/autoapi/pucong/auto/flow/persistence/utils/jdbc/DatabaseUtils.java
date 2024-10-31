@@ -44,7 +44,7 @@ public class DatabaseUtils {
             if (total == 0) {
                 listIPage.setRecords(new ArrayList<>());
             } else {
-                List<T> list = execQueryPageSql(pageSize, pageNum, params, sql, type);
+                List<T> list = execQueryPageSql(pageNum, pageSize, params, sql, type);
                 // 查询分页数据
                 listIPage.setRecords(list);
             }
@@ -90,7 +90,7 @@ public class DatabaseUtils {
     }
 
     private static String buildPgPaginationSql(String originalSql, long offset, long size) {
-        return String.format("%s limit %s offset %s", originalSql, offset, size);
+        return String.format("%s limit %s offset %s", originalSql, size, offset);
     }
 
     private static String buildOraclePaginationSql(String originalSql, long offset, long limit) {
@@ -342,7 +342,7 @@ public class DatabaseUtils {
             end = System.currentTimeMillis();
         } catch (Exception e) {
             log.error("[execSql Exception] --> "
-                    + "the exception message is:" + e.getMessage(), e);
+                      + "the exception message is:" + e.getMessage(), e);
             end = System.currentTimeMillis();
         } finally {
             AutoFlowJdbcUtil.closePreparedStatement(pst);
