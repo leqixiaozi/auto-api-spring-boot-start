@@ -39,13 +39,13 @@ public class ExecNode implements Serializable {
     /**
      * 是否忽略、跳过执行
      */
-    private Boolean isIgnore;
+    private volatile Boolean isIgnore;
 
     private List<ExecParamIn> paramInList;
 
     private List<ExecParamOut> paramOutList;
 
-    private NodeExecResult nodeExecResult;
+    private volatile NodeExecResult nodeExecResult;
 
     public ExecNode(TaskNode taskNode) {
         this.uuid = taskNode.getUuid();

@@ -9,10 +9,10 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecAp
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecLogPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecNodePublish;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * @description:
@@ -124,7 +124,7 @@ public class DataBus {
     public static void addExecNodeList(String key, ExecNode execNode) {
         List<ExecNode> execNodeList = execNodeListSlots.get(key);
         if (execNodeList == null) {
-            execNodeList = new ArrayList<>();
+            execNodeList = new CopyOnWriteArrayList<>();
             setExecNodeList(key, execNodeList);
         }
         execNodeList.add(execNode);

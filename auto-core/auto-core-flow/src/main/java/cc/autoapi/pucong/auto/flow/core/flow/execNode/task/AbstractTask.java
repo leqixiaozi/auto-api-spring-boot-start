@@ -240,7 +240,7 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
                 }
             }
         }
-        if (nextNodeList.isEmpty()) {
+        if (nextNodeList.isEmpty() && !isIgnore) {
             // 整个API都执行结束
             ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.ok(apiId, instanceId));

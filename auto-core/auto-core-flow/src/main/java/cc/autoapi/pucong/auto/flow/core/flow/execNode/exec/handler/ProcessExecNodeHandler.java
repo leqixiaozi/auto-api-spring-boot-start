@@ -121,10 +121,10 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         List<ExecNode> execNodeList = DataBus.getExecNodeList(instanceId);
         List<TaskNodeRelation> taskNodeRelationList = DataBus.getTaskNodeRelationList(apiId);
         List<String> execNodeIds = taskNodeRelationList.stream().filter(relation -> relation.getNodeToId().equals(nodeId)).map(relation -> relation.getNodeFromId()).collect(Collectors.toList());
-        execNodeIds.forEach(id -> {
+        for (String id : execNodeIds) {
             ExecNode execNode = execNodeList.stream().filter(node -> node.getUuid().equals(id)).findFirst().get();
             brotherNodeList.add(execNode);
-        });
+        }
         return brotherNodeList;
     }
 }

@@ -4,13 +4,13 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDt
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamOut;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriberAbstract;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.MsgTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONWriter;
 
 import java.util.List;
 
@@ -59,8 +59,7 @@ public class ProcessExecApiHandler extends ISubscriberAbstract<ApiHandlerMsgDto>
         JSONObject jsonObject = new JSONObject();
         List<ExecNode> execNodeList = DataBus.getExecNodeList(instanceId);
         for (ExecNode execNode : execNodeList) {
-            NodeExecResult nodeExecResult = execNode.getNodeExecResult();
-            if (nodeExecResult.getRunStatus() != RunStatusEnum.执行成功) {
+            if (execNode.getNodeExecResult().getRunStatus() != RunStatusEnum.执行成功) {
                 continue;
             }
             List<ExecParamOut> execParamOutList = execNode.getParamOutList();
