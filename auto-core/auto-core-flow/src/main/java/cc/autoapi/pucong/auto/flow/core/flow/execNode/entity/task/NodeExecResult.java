@@ -24,6 +24,10 @@ public class NodeExecResult implements Serializable {
         this.runStatus = runStatus;
     }
 
+    public static NodeExecResult ready() {
+        return new NodeExecResult(RunStatusEnum.未执行);
+    }
+
     public static NodeExecResult ok() {
         return new NodeExecResult(RunStatusEnum.执行成功);
     }

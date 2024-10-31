@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -53,6 +54,7 @@ public class ExecNode implements Serializable {
         this.nodeTag = taskNode.getNodeTag();
         this.nodeType = taskNode.getNodeType();
         this.nodeScript = taskNode.getNodeScript();
+        this.nodeExecResult = NodeExecResult.ready();
         if (taskNode.getTaskNodeParamInList() != null) {
             List<TaskNodeParamIn> taskNodeParamInList1 = taskNode.getTaskNodeParamInList();
             List<ExecParamIn> results = new ArrayList<>();
@@ -85,5 +87,18 @@ public class ExecNode implements Serializable {
             return execParamIn.getDateValue();
         }
         return null;
+    }
+
+    public void setNodeExecResultIgnore() {
+        nodeExecResult.setRunStatus(RunStatusEnum.已跳过);
+    }
+
+    public void setNodeExecResultOk() {
+        nodeExecResult.setRunStatus(RunStatusEnum.执行成功);
+    }
+
+    public void setNodeExecResultError(String logContent) {
+        nodeExecResult.setErrorLog(logContent);
+        nodeExecResult.setRunStatus(RunStatusEnum.执行成功);
     }
 }

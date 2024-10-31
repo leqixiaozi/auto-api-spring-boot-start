@@ -81,7 +81,7 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
         // 没有忽略执行
         if (isIgnore) {
             // 设置节点状态
-            execNode.setNodeExecResult(NodeExecResult.ignore());
+            execNode.setNodeExecResultIgnore();
         } else {
             // 设置并校验参数值
             checkAndSetParamsValue();
@@ -92,7 +92,7 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             // 后置执行
             afterHandle();
             // 设置节点状态
-            execNode.setNodeExecResult(NodeExecResult.ok());
+            execNode.setNodeExecResultOk();
         }
         // 执行下一节点
         publish2NextNode();
@@ -311,10 +311,10 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
         List<TaskNode> execNodeList = DataBus.getTaskNodeList(apiId);
         List<TaskNodeRelation> taskNodeRelationList = DataBus.getTaskNodeRelationList(apiId);
         List<String> execNodeIds = taskNodeRelationList.stream().filter(relation -> relation.getNodeToId().equals(nodeId)).map(relation -> relation.getNodeFromId()).collect(Collectors.toList());
-        execNodeIds.forEach(id -> {
+        for (String id : execNodeIds) {
             TaskNode brotherNode = execNodeList.stream().filter(node -> node.getUuid().equals(id)).findFirst().get();
             brotherNodeList.add(brotherNode);
-        });
+        }
         return brotherNodeList;
     }
 

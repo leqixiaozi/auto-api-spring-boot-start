@@ -4,7 +4,6 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDt
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.log.LogNodeHandlerMsgDto;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriberAbstract;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
@@ -104,7 +103,7 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
             nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId));
             nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, LogLevelTypeEnum.ERROR, logContent));
-            execNode.setNodeExecResult(NodeExecResult.error(logContent));
+            execNode.setNodeExecResultError(logContent);
         }
     }
 
