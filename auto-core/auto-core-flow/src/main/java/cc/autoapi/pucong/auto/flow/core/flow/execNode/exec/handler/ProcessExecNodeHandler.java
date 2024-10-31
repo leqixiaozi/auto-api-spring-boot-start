@@ -99,7 +99,7 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         } catch (Exception e) {
             String stackTrace = ExceptionUtils.getStackTrace(e);
             String logContent = String.format("节点执行失败,api实例id：%s，节点名称:%s,\r error: %s", instanceId, execNode.getNodeName(), stackTrace);
-            log.error(String.format("节点执行失败,api实例id：%s，节点id:%s", instanceId, execNode.getUuid()), e);
+            log.error(logContent, e);
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
             nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId));

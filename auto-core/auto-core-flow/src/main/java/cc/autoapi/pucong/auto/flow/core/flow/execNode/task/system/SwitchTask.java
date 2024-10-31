@@ -2,7 +2,6 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
-
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
@@ -52,6 +51,19 @@ public class SwitchTask extends AbstractTask {
             }
             if (nextNodeName.equals(taskNode.getNodeTag())) {
                 nextNodes.add(taskNode);
+            }
+        }
+        // 不存则查询默认节点
+        if (nextNodes.isEmpty()) {
+            for (TaskNode taskNode : nextNodeList) {
+                TaskNodeRelation relation = taskNodeRelationList.stream().filter(taskNodeRelation -> taskNodeRelation.getRelationType() == 0 && taskNodeRelation.getNodeFromId().equals(getExecNode().getUuid()) && taskNodeRelation.getNodeToId().equals(taskNode.getUuid())).findFirst().orElse(null);
+                // 不存在执行关系则跳过
+                if (relation == null) {
+                    continue;
+                }
+                if ("default".equals(taskNode.getNodeTag())) {
+                    nextNodes.add(taskNode);
+                }
             }
         }
         return nextNodes;
