@@ -42,7 +42,8 @@ public class TestRunTask {
         DefaultContext<String, Object> context = new DefaultContext<String, Object>();
         runner.addFunction("then", new ThenOperator());
         runner.addFunctionOfClassMethod("node", TestRunTask.class.getName(), "runTask", new String[]{"String"}, null);
-        Object r = runner.execute("then(node(\"a\"), node(\"b\"), node(\"c\"))", context, null, false, false);
+//        Object r = runner.execute("then(node(\"a\"), node(\"b\"), node(\"c\"))", context, null, false, false);
+        Object r = runner.execute("node(\"a\")", context, null, false, false);
         System.out.println(r);
     }
 }
