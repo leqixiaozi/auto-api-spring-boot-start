@@ -151,7 +151,7 @@ public class ApiInfoServiceImpl implements ApiInfoService {
             return false;
         }
         StringBuffer sqlBf = new StringBuffer();
-        sqlBf.append("delete from auto_flow_api_info where id in (");
+        sqlBf.append("delete from auto_flow_api_info where uuid in (");
         for (int i = 0; i < ids.size(); i++) {
             sqlBf.append("?,");
         }
