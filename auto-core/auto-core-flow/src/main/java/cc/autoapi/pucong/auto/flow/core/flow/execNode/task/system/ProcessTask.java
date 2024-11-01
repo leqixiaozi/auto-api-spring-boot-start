@@ -2,9 +2,6 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
-
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.ProcessExecStart;
@@ -12,6 +9,8 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.ParamPositionEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -72,7 +71,13 @@ public class ProcessTask extends AbstractTask {
     }
 
     public Future<ApiExecResult> processExec(String processId) {
-        List<ExecParamIn> paramInList = getExecNode().getParamInList();
+        List<TaskNode> taskNodeList = DataBus.getTaskNodeList(processId);
+        ExecNode execNode = getExecNode();
+        if (taskNodeList == null || taskNodeList.size() == 0) {
+            String nodeName = execNode.getNodeName();
+            throw new RuntimeException("该子流程的服务未发布，节点名称：" + nodeName);
+        }
+        List<ExecParamIn> paramInList = execNode.getParamInList();
         Map<String, Object> queryMap = new HashMap<>(16);
         Map<String, String> headerMap = new HashMap<>(16);
         Map<String, Object> bodyMap = new HashMap<>(16);
