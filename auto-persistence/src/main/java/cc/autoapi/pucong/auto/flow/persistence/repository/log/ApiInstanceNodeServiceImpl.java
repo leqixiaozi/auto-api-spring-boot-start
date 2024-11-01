@@ -29,27 +29,25 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
     @Override
     public void updateNodeStatus(String apiId, String instanceId, String nodeId, RunStatusEnum runStatus, Date createTime) {
         ApiInstanceNodePo apiInstanceNodePo = null;
-        synchronized (this) {
-            apiInstanceNodePo = getOne(instanceId, nodeId);
-            if (apiInstanceNodePo == null) {
-                List<TaskNode> taskNodeList = DataBus.getTaskNodeList(apiId);
-                TaskNode po = taskNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().orElse(null);
-                if (po == null) {
-                    throw new RuntimeException("未找到该节点信息");
-                }
-                apiInstanceNodePo = new ApiInstanceNodePo();
-                apiInstanceNodePo.setUuid(UUID.uuid());
-                apiInstanceNodePo.setApiId(apiId);
-                apiInstanceNodePo.setApiNodeId(po.getUuid());
-                apiInstanceNodePo.setApiInstanceId(instanceId);
-                apiInstanceNodePo.setNodeName(po.getNodeName());
-                apiInstanceNodePo.setNodeScript(po.getNodeScript());
-                apiInstanceNodePo.setNodeTag(po.getNodeTag());
-                apiInstanceNodePo.setProcessInstanceId(po.getProcessId());
-                apiInstanceNodePo.setExeStatus(3);
-                apiInstanceNodePo.setCreateTime(createTime);
-                save(apiInstanceNodePo);
+        apiInstanceNodePo = getOne(instanceId, nodeId);
+        if (apiInstanceNodePo == null) {
+            List<TaskNode> taskNodeList = DataBus.getTaskNodeList(apiId);
+            TaskNode po = taskNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().orElse(null);
+            if (po == null) {
+                throw new RuntimeException("未找到该节点信息");
             }
+            apiInstanceNodePo = new ApiInstanceNodePo();
+            apiInstanceNodePo.setUuid(UUID.uuid());
+            apiInstanceNodePo.setApiId(apiId);
+            apiInstanceNodePo.setApiNodeId(po.getUuid());
+            apiInstanceNodePo.setApiInstanceId(instanceId);
+            apiInstanceNodePo.setNodeName(po.getNodeName());
+            apiInstanceNodePo.setNodeScript(po.getNodeScript());
+            apiInstanceNodePo.setNodeTag(po.getNodeTag());
+            apiInstanceNodePo.setProcessInstanceId(po.getProcessId());
+            apiInstanceNodePo.setExeStatus(3);
+            apiInstanceNodePo.setCreateTime(createTime);
+            save(apiInstanceNodePo);
         }
         if (runStatus != null) {
             if (runStatus == RunStatusEnum.执行中) {

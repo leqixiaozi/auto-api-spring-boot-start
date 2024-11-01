@@ -6,11 +6,13 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriberAbstra
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.LogLevelTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.MsgTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
-import cc.autoapi.pucong.auto.flow.core.root.utils.ThreadPoolUtils;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
-import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 /**
  * @description:
@@ -26,6 +28,8 @@ public class ApiNodeLogHandler extends ISubscriberAbstract<LogNodeHandlerMsgDto>
     @Resource
     private LogManager logManager;
 
+    private final Lock lock = new ReentrantLock(true);
+
     @Override
     public String getMessageType() {
         return MsgTypeEnum.LOG_MSG.getType();
@@ -34,9 +38,13 @@ public class ApiNodeLogHandler extends ISubscriberAbstract<LogNodeHandlerMsgDto>
     @Override
     public void receiveMessage(LogNodeHandlerMsgDto message) {
         RunStatusEnum runStatus = message.getRunStatus();
-        ThreadPoolUtils.executor(() -> {
+        // 使用公平锁
+        try {
+            lock.lock();
             apiInstanceNodeService.updateNodeStatus(message.getApiId(), message.getInstanceId(), message.getNodeId(), runStatus, message.getCreateTime());
-        });
+        } finally {
+            lock.unlock();
+        }
         if (runStatus != null) {
             if (runStatus == RunStatusEnum.执行中) {
                 logManager.appendLog(LogLevelTypeEnum.INFO, message.getInstanceId(), message.getNodeId(), "开始执行");
