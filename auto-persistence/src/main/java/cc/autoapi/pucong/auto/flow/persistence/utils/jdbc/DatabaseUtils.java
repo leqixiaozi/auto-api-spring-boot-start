@@ -222,7 +222,8 @@ public class DatabaseUtils {
         DbType dbType = getDbType(connection.getMetaData().getURL());
         // 执行SQL获得结果集
         try {
-            log.info("执行sql: " + sql);
+            log.debug("执行sql: " + sql);
+            log.debug("执行参数: " + JSON.toJSONString(params));
             // 调用SQL
             pst = connection.prepareStatement(sql);
             // 参数赋值
@@ -314,6 +315,8 @@ public class DatabaseUtils {
         long end;
         PreparedStatement pst = null;
         try {
+            log.debug("执行sql: " + sql);
+            log.debug("执行参数: " + JSON.toJSONString(params));
             pst = con.prepareStatement(sql);
             // 参数赋值
             if (params != null) {
