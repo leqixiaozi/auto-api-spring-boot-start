@@ -3,7 +3,7 @@ package cc.autoapi.pucong.auto.flow.persistence.repository.api;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.script.DefaultAiScript;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.Kimi8kAiHandlerSend;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.text.DefaultAiText;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeParamsVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeRelationVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeVo;
@@ -108,5 +108,13 @@ public class ApiNodeServiceImpl implements ApiNodeService {
             list.add(new TaskNodeRelation(apiNodeRelationPo.getRelationType(), apiNodeRelationPo.getNodeFromId(), apiNodeRelationPo.getNodeToId()));
         }
         return list;
+    }
+
+    @Override
+    public String getTextByAi(String desc, String content) {
+        DefaultAiText defaultAiText = new DefaultAiText();
+        defaultAiText.initAiTool(aiSendSendTool);
+        String s = defaultAiText.getText(desc, content);
+        return s;
     }
 }

@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.provider.api.controller;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
+import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiNodeTextAiDto;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiNodeManager;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiNodePreDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiNodeScriptAiDto;
@@ -62,5 +63,17 @@ public class ApiNodeController extends AutoFlowBaseController implements AutoFlo
     public Res<String> getScriptByAi(@Validated @RequestBody ApiNodeScriptAiDto dto) {
         String script = apiNodeManager.getScriptByAi(dto);
         return Res.ok(script);
+    }
+
+    /**
+     * 根据ai生成文本内容
+     *
+     * @param dto
+     * @return
+     */
+    @PostMapping("/getTextByAi")
+    public Res<String> getTextByAi(@Validated @RequestBody ApiNodeTextAiDto dto) {
+        String text = apiNodeManager.getTextByAi(dto);
+        return Res.ok(text);
     }
 }

@@ -23,4 +23,6 @@ public interface ApiNodeService {
     List<TaskNode> getTaskNodeList(List<ApiNodeVo> addNodeList, List<ApiNodeParamsVo> apiNodeParamsVoList);
 
     List<TaskNodeRelation> getTaskNodeRelationList(List<ApiNodeRelationVo> addRelateList);
+
+    String getTextByAi(String desc, String content);
 }

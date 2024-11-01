@@ -6,6 +6,7 @@ public enum AiTypeEnum {
     生成python脚本(2),
     flow全部自动设计(3),
     flow局部自动设计(4),
+    生成text内容(5),
     ;
 
     private Integer value;

@@ -19,6 +19,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeParamsService;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiNodePreDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiNodeScriptAiDto;
+import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiNodeTextAiDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.qo.ApiNodeQo;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiNodeParamsInVo;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiNodeParamsOutVo;
@@ -299,5 +300,9 @@ public class ApiNodeManager {
             }
         }
         return preNodeRelations;
+    }
+
+    public String getTextByAi(ApiNodeTextAiDto dto) {
+        return apiNodeService.getTextByAi(dto.getDesc(), dto.getContent());
     }
 }
