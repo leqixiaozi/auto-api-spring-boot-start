@@ -40,17 +40,17 @@ public class HttpTask extends AbstractExtendTask {
         paramsIns.add(contentType);
         NodeParamIn bodyParams = new NodeParamIn()
                 .setParamCode("bodyParams")
-                .setDateType(DataTypeEnum.OBJECT)
+                .setDateType(DataTypeEnum.MAP)
                 .setNeedValue(false);
         paramsIns.add(bodyParams);
         NodeParamIn headerParams = new NodeParamIn()
                 .setParamCode("headerParams")
-                .setDateType(DataTypeEnum.OBJECT)
+                .setDateType(DataTypeEnum.MAP)
                 .setNeedValue(false);
         paramsIns.add(headerParams);
         NodeParamIn queryParams = new NodeParamIn()
                 .setParamCode("queryParams")
-                .setDateType(DataTypeEnum.OBJECT)
+                .setDateType(DataTypeEnum.MAP)
                 .setNeedValue(false);
         paramsIns.add(queryParams);
 
@@ -58,7 +58,7 @@ public class HttpTask extends AbstractExtendTask {
         NodeParamOut data = new NodeParamOut()
                 .setParamCode("data")
                 .setDesc("返回值")
-                .setDateType(DataTypeEnum.OBJECT);
+                .setDateType(DataTypeEnum.STRING);
         paramsOuts.add(data);
         NodeParamOut status = new NodeParamOut()
                 .setParamCode("status")

@@ -1,13 +1,15 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.utils;
 
 
-import com.alibaba.fastjson2.JSON;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
+import com.alibaba.fastjson2.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @description:
@@ -24,9 +26,9 @@ public class DataValueUtils {
         try {
             if (dateType == DataTypeEnum.STRING || dateType == DataTypeEnum.TXT) {
                 if (dateValue instanceof String ||
-                    dateValue instanceof Integer ||
-                    dateValue instanceof Boolean ||
-                    dateValue instanceof Long) {
+                        dateValue instanceof Integer ||
+                        dateValue instanceof Boolean ||
+                        dateValue instanceof Long) {
                     return dateValue.toString();
                 } else {
                     return JSON.toJSONString(dateValue);
@@ -76,8 +78,19 @@ public class DataValueUtils {
                     boolValue = false;
                 }
                 return boolValue;
-            } else if (dateType == DataTypeEnum.FILE) {
-                return dateValue.toString();
+            } else if (dateType == DataTypeEnum.MAP) {
+                HashMap map = new HashMap();
+                if (dateValue instanceof String) {
+                    try {
+                        map = JSON.parseObject(dateValue, HashMap.class);
+                    } catch (Exception e) {
+                        String string = dateValue.toString();
+                        map.put("value", string);
+                    }
+                } else if (dateValue instanceof Map) {
+                    map = new HashMap((Map) dateValue);
+                }
+                return map;
             }
         } catch (Exception e) {
             log.error("数据类型转换异常", e);

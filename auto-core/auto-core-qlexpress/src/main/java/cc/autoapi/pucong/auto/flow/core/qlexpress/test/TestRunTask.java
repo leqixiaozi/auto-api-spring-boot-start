@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.test;
 
+import cc.autoapi.pucong.auto.flow.core.qlexpress.entity.EntityQlepressObj;
 import com.ql.util.express.DefaultContext;
 import com.ql.util.express.ExpressRunner;
 import com.ql.util.express.Operator;
@@ -9,8 +10,10 @@ import java.util.List;
 
 public class TestRunTask {
 
-    public static void runTask(String code) {
-        System.out.println("执行任务：" + code);
+    public static EntityQlepressObj runTask(String id) {
+        EntityQlepressObj entityQlepressObj = new EntityQlepressObj();
+        entityQlepressObj.setUuid(id);
+        return entityQlepressObj;
     }
 
     /**

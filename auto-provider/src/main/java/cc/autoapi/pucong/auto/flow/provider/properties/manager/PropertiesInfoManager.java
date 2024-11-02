@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.properties.manager;
 
 
+import cc.autoapi.pucong.auto.flow.core.root.utils.AESEncryptUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
 import cc.autoapi.pucong.auto.flow.persistence.po.properties.PropertiesInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
@@ -12,12 +13,12 @@ import cc.autoapi.pucong.auto.flow.provider.properties.entity.dto.PropertiesInfo
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.qo.PropertiesInfoQo;
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.vo.PropertiesInfoTreeVo;
 import cc.autoapi.pucong.auto.flow.provider.properties.entity.vo.PropertiesInfoVo;
-import javax.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -61,6 +62,11 @@ public class PropertiesInfoManager {
         String id = UUID.uuid();
         propertiesInfo.setUuid(id);
         propertiesInfo.setCreateTime(new Date());
+        if (dto.getNeedEncryption() == 1) {
+            String propertiesValue = propertiesInfo.getPropertiesValue();
+            // 加密
+            propertiesInfo.setPropertiesValue(AESEncryptUtil.encrypt(propertiesValue));
+        }
         Boolean i = propertiesInfoService.save(propertiesInfo);
         propertiesInfoService.putCache(propertiesInfo);
         return id;
@@ -73,8 +79,14 @@ public class PropertiesInfoManager {
         if (count > 0) {
             throw new RuntimeException("编码重复");
         }
+        PropertiesInfoPo byId = propertiesInfoService.getById(id);
         PropertiesInfoPo propertiesInfoUpdate = PropertiesInfoConvert.INSTANCE.dto2po(dto);
         propertiesInfoUpdate.setUuid(id);
+        if (dto.getNeedEncryption() == 1 && !byId.getPropertiesValue().equals(dto.getPropertiesValue())) {
+            String propertiesValue = propertiesInfoUpdate.getPropertiesValue();
+            // 加密
+            propertiesInfoUpdate.setPropertiesValue(AESEncryptUtil.encrypt(propertiesValue));
+        }
         Boolean i = propertiesInfoService.updateById(propertiesInfoUpdate);
         propertiesInfoService.putCache(propertiesInfoUpdate);
         return i;

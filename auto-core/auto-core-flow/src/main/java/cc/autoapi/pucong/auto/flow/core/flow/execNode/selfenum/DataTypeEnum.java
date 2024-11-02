@@ -9,7 +9,8 @@ public enum DataTypeEnum {
     BOOLEAN(3, "Boolean"),
     DATE(4, "Date"),
     LIST(5, "List"),
-    FILE(6, "Object"),
+    MAP(6, "map"),
+    // 任意类型的数据
     OBJECT(7, "Object");
 
     private Integer type;

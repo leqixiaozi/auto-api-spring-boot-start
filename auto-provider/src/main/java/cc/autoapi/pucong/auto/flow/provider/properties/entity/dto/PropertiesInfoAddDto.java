@@ -21,11 +21,16 @@ public class PropertiesInfoAddDto implements Serializable {
 
     @NotBlank
     private String propertiesCode;
+
     /**
      * 属性类型 0数字 1字符串 2布尔 3时间
      */
     @NotNull
     private Integer propertiesType;
+
+    // 是否需要加密存储
+    @NotNull
+    private Integer needEncryption;
 
     @NotBlank
     private String propertiesValue;

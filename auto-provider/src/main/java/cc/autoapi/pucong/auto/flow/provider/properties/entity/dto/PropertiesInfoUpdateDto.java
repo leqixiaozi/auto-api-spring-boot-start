@@ -28,6 +28,10 @@ public class PropertiesInfoUpdateDto implements Serializable {
     @NotBlank
     private String propertiesValue;
 
+    // 是否需要加密存储
+    @NotNull
+    private Integer needEncryption;
+
     private String propertiesDesc;
 
 }

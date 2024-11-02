@@ -40,6 +40,8 @@ public class PropertiesInfoPo implements Serializable {
      */
     private String propertiesValue;
 
+    private Integer needEncryption;
+
     /**
      * 描述
      */

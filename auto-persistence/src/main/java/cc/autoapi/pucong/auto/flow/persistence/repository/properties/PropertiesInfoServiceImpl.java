@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.persistence.repository.properties;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
+import cc.autoapi.pucong.auto.flow.core.root.utils.AESEncryptUtil;
 import cc.autoapi.pucong.auto.flow.persistence.po.properties.PropertiesInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -34,6 +35,9 @@ public class PropertiesInfoServiceImpl implements PropertiesInfoService {
         propertiesVo.setPropertiesCode(po.getPropertiesCode());
         propertiesVo.setPropertiesType(po.getPropertiesType());
         propertiesVo.setPropertiesValue(po.getPropertiesValue());
+        if (po.getNeedEncryption() == 1) {
+            propertiesVo.setPropertiesValue(AESEncryptUtil.decrypt(po.getPropertiesValue()));
+        }
         DataBus.setProperty(propertiesVo.getPropertiesCode(), propertiesVo);
     }
 
