@@ -16,6 +16,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -42,13 +43,16 @@ public class ApiExecManager {
     @Resource
     private ApiInstanceNodeService apiInstanceNodeService;
 
+    @Value("${server.servlet.context-path}")
+    private String systemPath;
+
     public Object serviceExec(HttpServletRequest request, String apiToken,
                               Map<String, String> headerMap,
                               Map<String, Object> bodyMap,
                               Map<String, Object> queryMap) {
         String requestURI = request.getRequestURI();
-        String accessUrl = requestURI.replaceAll("/auto-api/api/exec/apiExec/", "")
-                .replaceAll("/auto-api/api/exec/apiExecStream/", "");
+        String accessUrl = requestURI.replaceAll(systemPath + "/api/exec/apiExec/", "")
+                .replaceAll(systemPath + "/api/exec/apiExecStream/", "");
         // 获取访问方式
         String method = request.getMethod();
         ApiTypeEnum requestMethod = ApiTypeEnum.POST;
