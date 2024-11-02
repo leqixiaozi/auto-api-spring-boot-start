@@ -125,7 +125,7 @@ public class ApiInfoManager {
         ApiInfoVo apiInfoVo = ApiInfoConvert.INSTANCE.po2vo(apiInfo);
         String apiCode = apiInfoVo.getApiCode();
         if (StringUtils.isNotBlank(apiCode)) {
-            String url = "/auto-api/api/exec/apiExec";
+            String url = "/api/exec/apiExec";
             if (apiCode.startsWith("/")) {
                 url += apiCode;
             } else {
