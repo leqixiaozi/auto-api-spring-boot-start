@@ -5,14 +5,17 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.ThreadPoolUtils;
 import cc.autoapi.pucong.auto.flow.persistence.bo.log.LogInsertDto;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
-import javax.annotation.Resource;
+import cn.hutool.core.date.DateUnit;
+import cn.hutool.core.date.DateUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
@@ -43,12 +46,18 @@ public class LogManager {
 
     public void initLogDeal() {
         ThreadPoolUtils.executor(() -> {
+            // 记录上次执行数据库插入时间
+            Date lastExecTime = new Date();
             while (true) {
                 try {
-                    // 插入到api日志表
-                    append2DbApi();
-                    // 插入到node日志表
-                    append2DbNode();
+                    // 如果时间差大于3s，则执行一次
+                    if (DateUtil.between(lastExecTime, new Date(), DateUnit.SECOND) > 3) {
+                        // 插入到api日志表
+                        append2DbApi();
+                        // 插入到node日志表
+                        append2DbNode();
+                        lastExecTime = new Date();
+                    }
                     // 插入到缓存队列
                     LogInsertDto insertDto = logQueueList.poll(1L, TimeUnit.SECONDS);
                     if (insertDto != null) {
@@ -77,7 +86,7 @@ public class LogManager {
                         }
                     }
                     // 延迟500ms
-                    Thread.sleep(2000);
+                    Thread.sleep(500);
                 } catch (Exception var12) {
                     log.error("sleep error", var12);
                 }
@@ -87,7 +96,9 @@ public class LogManager {
 
     private void append2DbApi() {
         Set<String> keys = apiLogHashMap.keySet();
-        for (String key : keys) {
+        Iterator<String> iterator = keys.iterator();
+        while (iterator.hasNext()) {
+            String key = iterator.next();
             LogInsertDto insertDto = apiLogHashMap.get(key);
             if (insertDto != null) {
                 String apiInstanceId = insertDto.getApiInstanceId();
@@ -95,14 +106,16 @@ public class LogManager {
                 if (StringUtils.isNoneBlank(apiInstanceId)) {
                     apiInstanceService.appendApiLog(apiInstanceId, logContent);
                 }
-                apiLogHashMap.remove(key);
+                iterator.remove();
             }
         }
     }
 
     private void append2DbNode() {
         Set<String> keys = nodeLogHashMap.keySet();
-        for (String key : keys) {
+        Iterator<String> iterator = keys.iterator();
+        while (iterator.hasNext()) {
+            String key = iterator.next();
             LogInsertDto insertDto = nodeLogHashMap.get(key);
             if (insertDto != null) {
                 String apiInstanceId = insertDto.getApiInstanceId();
@@ -111,7 +124,7 @@ public class LogManager {
                 if (StringUtils.isNoneBlank(apiInstanceId) && StringUtils.isNoneBlank(apiNodeInstanceId)) {
                     apiInstanceNodeService.appendApiNodeLog(apiInstanceId, apiNodeInstanceId, logContent);
                 }
-                nodeLogHashMap.remove(key);
+                iterator.remove();
             }
         }
     }
