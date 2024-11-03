@@ -90,7 +90,7 @@ public class PropertiesInfoServiceImpl implements PropertiesInfoService {
 
     @Override
     public Boolean save(PropertiesInfoPo propertiesInfo) {
-        DatabaseUtils.saveAuto("auto_flow_properties_info_node", propertiesInfo);
+        DatabaseUtils.saveAuto("auto_flow_properties_info", propertiesInfo);
         return true;
     }
 
