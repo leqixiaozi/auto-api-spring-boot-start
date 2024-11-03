@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.utils;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -79,18 +80,21 @@ public class DataValueUtils {
                 }
                 return boolValue;
             } else if (dateType == DataTypeEnum.MAP) {
-                HashMap map = new HashMap();
+                JSONObject jsonObject = new JSONObject();
                 if (dateValue instanceof String) {
+                    String string = dateValue.toString();
                     try {
-                        map = JSON.parseObject(dateValue, HashMap.class);
+                        jsonObject = JSON.parseObject(string);
                     } catch (Exception e) {
-                        String string = dateValue.toString();
-                        map.put("value", string);
+                        jsonObject.put("value", string);
                     }
+                } else if (dateValue instanceof JSONObject) {
+                    jsonObject = (JSONObject) dateValue;
                 } else if (dateValue instanceof Map) {
-                    map = new HashMap((Map) dateValue);
+                    Map map = (Map) dateValue;
+                    jsonObject = JSONObject.parseObject(JSON.toJSONString(map));
                 }
-                return map;
+                return jsonObject;
             }
         } catch (Exception e) {
             log.error("数据类型转换异常", e);
