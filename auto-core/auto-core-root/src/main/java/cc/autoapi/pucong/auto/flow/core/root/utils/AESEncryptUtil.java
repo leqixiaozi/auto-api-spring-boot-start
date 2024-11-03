@@ -152,7 +152,7 @@ public class AESEncryptUtil {
     }
 
     public static void main(String[] args) {
-        String password = "123456";
+        String password = "23233";
         //加密
         System.out.println("加密前：" + password);
         String encryptResult = encrypt(password);

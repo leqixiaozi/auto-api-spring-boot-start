@@ -27,6 +27,8 @@ public class PropertiesInfoVo implements Serializable {
 
     private String propertiesValue;
 
+    private Integer needEncryption;
+
     private String propertiesDesc;
 
     private Date createTime;
