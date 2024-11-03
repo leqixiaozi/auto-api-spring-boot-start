@@ -83,19 +83,19 @@ public class HttpTask extends AbstractExtendTask {
         Object dateValueQuery = queryParamsParam.getDateValue();
         String queryParams = "";
         if (dateValueQuery != null) {
-            queryParams = dateValueQuery.toString();
+            queryParams = ((JSONObject) dateValueQuery).toJSONString();
         }
 
         Object dateValueHeader = headerParamsParam.getDateValue();
         String headerParams = "";
         if (dateValueHeader != null) {
-            headerParams = dateValueHeader.toString();
+            headerParams = ((JSONObject) dateValueHeader).toJSONString();
         }
 
         Object dateValueBody = bodyParamsParam.getDateValue();
         String bodyParams = "";
         if (dateValueBody != null) {
-            bodyParams = dateValueBody.toString();
+            bodyParams = ((JSONObject) dateValueBody).toJSONString();
         }
 
         Map<String, String> headerMap = getMap2(headerParams);
