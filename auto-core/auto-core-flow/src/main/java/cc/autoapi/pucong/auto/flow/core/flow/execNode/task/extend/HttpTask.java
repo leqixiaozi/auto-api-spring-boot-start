@@ -6,6 +6,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import com.alibaba.fastjson2.JSONObject;
@@ -83,19 +84,22 @@ public class HttpTask extends AbstractExtendTask {
         Object dateValueQuery = queryParamsParam.getDateValue();
         String queryParams = "";
         if (dateValueQuery != null) {
-            queryParams = ((JSONObject) dateValueQuery).toJSONString();
+            JSONObject jsonObject = (JSONObject) DataValueUtils.transDataType("queryParams", DataTypeEnum.MAP, dateValueQuery);
+            queryParams = jsonObject.toJSONString();
         }
 
         Object dateValueHeader = headerParamsParam.getDateValue();
         String headerParams = "";
         if (dateValueHeader != null) {
-            headerParams = ((JSONObject) dateValueHeader).toJSONString();
+            JSONObject jsonObject = (JSONObject) DataValueUtils.transDataType("headerParams", DataTypeEnum.MAP, dateValueHeader);
+            headerParams = jsonObject.toJSONString();
         }
 
         Object dateValueBody = bodyParamsParam.getDateValue();
         String bodyParams = "";
         if (dateValueBody != null) {
-            bodyParams = ((JSONObject) dateValueBody).toJSONString();
+            JSONObject jsonObject = (JSONObject) DataValueUtils.transDataType("bodyParams", DataTypeEnum.MAP, dateValueBody);
+            bodyParams = jsonObject.toJSONString();
         }
 
         Map<String, String> headerMap = getMap2(headerParams);
