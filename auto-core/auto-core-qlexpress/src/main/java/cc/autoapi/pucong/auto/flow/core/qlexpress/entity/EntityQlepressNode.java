@@ -1,11 +1,12 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.QlDataTypeEnum;
+import cn.hutool.core.lang.UUID;
 
 /**
  * 实体属性
  */
-public class EntityQlepressObj extends EntityQlepressBase{
+public class EntityQlepressNode extends EntityQlepressBase {
 
     private String name;
 
@@ -44,5 +45,10 @@ public class EntityQlepressObj extends EntityQlepressBase{
 
     public void setType(QlDataTypeEnum type) {
         this.type = type;
+    }
+
+    public EntityQlepressNode(String name) {
+        super.setUuid(UUID.fastUUID().toString());
+        this.name = name;
     }
 }
