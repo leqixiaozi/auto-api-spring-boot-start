@@ -82,7 +82,7 @@ public class PropertiesInfoManager {
         PropertiesInfoPo byId = propertiesInfoService.getById(id);
         PropertiesInfoPo propertiesInfoUpdate = PropertiesInfoConvert.INSTANCE.dto2po(dto);
         propertiesInfoUpdate.setUuid(id);
-        if (dto.getNeedEncryption() == 1 && !byId.getPropertiesValue().equals(dto.getPropertiesValue())) {
+        if ((dto.getNeedEncryption() == 1 && !byId.getPropertiesValue().equals(dto.getPropertiesValue())) || (byId.getNeedEncryption() == 0 && dto.getNeedEncryption() == 1)) {
             String propertiesValue = propertiesInfoUpdate.getPropertiesValue();
             // 加密
             propertiesInfoUpdate.setPropertiesValue(AESEncryptUtil.encrypt(propertiesValue));
