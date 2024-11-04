@@ -33,11 +33,10 @@ public class ApiExecController extends AutoFlowBaseController implements AutoFlo
 
     @RequestMapping("/apiExec/**")
     public Object serviceExec(HttpServletRequest request,
-                              @RequestHeader(name = "apiToken", required = false) String apiToken,
                               @RequestHeader(required = false) Map<String, String> headerMap,
                               @RequestBody(required = false) Map<String, Object> bodyMap,
                               @RequestParam(required = false) Map<String, Object> queryMap) {
-        Object json = apiExecManager.serviceExec(request, apiToken, headerMap, bodyMap, queryMap);
+        Object json = apiExecManager.serviceExec(request, headerMap, bodyMap, queryMap);
         if (json instanceof IStreamSubscriber) {
             StringBuffer stringBuffer = new StringBuffer();
             IStreamSubscriber iSubscriber = (IStreamSubscriber) json;
@@ -66,12 +65,11 @@ public class ApiExecController extends AutoFlowBaseController implements AutoFlo
 
     @RequestMapping("/apiExecStream/**")
     public void serviceExecStream(HttpServletRequest request,
-                                  @RequestHeader(name = "apiToken", required = false) String apiToken,
                                   @RequestHeader(required = false) Map<String, String> headerMap,
                                   @RequestBody(required = false) Map<String, Object> bodyMap,
                                   @RequestParam(required = false) Map<String, Object> queryMap,
                                   HttpServletResponse response) {
-        Object json = apiExecManager.serviceExec(request, apiToken, headerMap, bodyMap, queryMap);
+        Object json = apiExecManager.serviceExec(request, headerMap, bodyMap, queryMap);
         if (json instanceof ISubscriber) {
             response.setContentType("text/event-stream");
             response.setCharacterEncoding("UTF-8");
