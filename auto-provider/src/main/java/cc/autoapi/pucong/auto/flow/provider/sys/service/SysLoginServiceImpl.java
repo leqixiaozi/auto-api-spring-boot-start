@@ -3,8 +3,6 @@ package cc.autoapi.pucong.auto.flow.provider.sys.service;
 import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import cc.autoapi.pucong.auto.flow.core.root.utils.SystemConstant;
-import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
-import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.CheckResult;
 import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.Claims;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
 import cc.autoapi.pucong.auto.flow.persistence.utils.JwtUtils;
@@ -12,7 +10,6 @@ import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.UserLoginVo;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -28,30 +25,13 @@ public class SysLoginServiceImpl implements SysLoginService {
     private AutoFlowAuthInterceptor autoFlowAuthInterceptor;
 
     @Override
-    public Boolean isLogin() {
-        String user_token = JwtUtils.getToken();
-        if (StringUtils.isNotBlank(user_token)) {
-            // 校验token
-            CheckResult checkResult = JwtUtils.verifyToken(user_token);
-            if (checkResult.isSuccess()) {
-                // 获取用户信息
-                UserJwt loginUser = checkResult.getClaims().getUserJwt();
-                if (loginUser == null) {
-                    return false;
-                }
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
+    public Boolean isLogin(HttpServletRequest request) {
+        return autoFlowAuthInterceptor.isLogin(request);
     }
 
     @Override
-    public UserJwt getLoginUser() {
-        UserJwt loginUser = UserRequest.getLoginUser();
-        return loginUser;
+    public UserJwt getLoginUser(HttpServletRequest request) {
+        return autoFlowAuthInterceptor.getLoginUser(request);
     }
 
     @Override
@@ -79,11 +59,8 @@ public class SysLoginServiceImpl implements SysLoginService {
     }
 
     @Override
-    public SysReturnUrl loginOut() {
-        UserJwt loginUser = UserRequest.getLoginUser();
-        // 清理头部的token
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
-        request.removeAttribute(SystemConstant.JWT_TOKEN);
+    public SysReturnUrl loginOut(HttpServletRequest request) {
+        autoFlowAuthInterceptor.loginOut(request);
         // 设置返回信息
         SysReturnUrl url = new SysReturnUrl();
         url.setLssoUrl(SystemConstant.SYS_LOGIN_PATH);

@@ -20,7 +20,7 @@ import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.FileUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
-import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
+import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiParamsPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;

@@ -10,6 +10,7 @@ import cc.autoapi.pucong.auto.flow.provider.sys.service.SysLoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 
 
@@ -26,14 +27,14 @@ public class SysLoginController extends AutoFlowBaseController implements AutoFl
     private SysLoginService sysLoginService;
 
     @GetMapping("/isLogin")
-    public Res<Boolean> isLogin() {
-        Boolean aBoolean = sysLoginService.isLogin();
+    public Res<Boolean> isLogin(HttpServletRequest request) {
+        Boolean aBoolean = sysLoginService.isLogin(request);
         return Res.ok(aBoolean);
     }
 
     @GetMapping("/getLoginUser")
-    public Res<UserJwt> getLoginUser() {
-        UserJwt userJwt = sysLoginService.getLoginUser();
+    public Res<UserJwt> getLoginUser(HttpServletRequest request) {
+        UserJwt userJwt = sysLoginService.getLoginUser(request);
         return Res.ok(userJwt);
     }
 
@@ -44,8 +45,8 @@ public class SysLoginController extends AutoFlowBaseController implements AutoFl
     }
 
     @GetMapping("/loginOut")
-    public Res<SysReturnUrl> loginOut() {
-        SysReturnUrl sysReturnUrl = sysLoginService.loginOut();
+    public Res<SysReturnUrl> loginOut(HttpServletRequest request) {
+        SysReturnUrl sysReturnUrl = sysLoginService.loginOut(request);
         return Res.ok(sysReturnUrl);
     }
 }

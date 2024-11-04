@@ -9,7 +9,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.JythonUtils;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
-import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
+import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.po.node.NodeInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;

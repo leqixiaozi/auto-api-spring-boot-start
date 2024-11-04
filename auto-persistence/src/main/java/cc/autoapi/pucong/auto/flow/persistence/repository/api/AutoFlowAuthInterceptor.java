@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.persistence.repository.api;
 
 
+import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
 
 import javax.servlet.http.HttpServletRequest;
@@ -21,6 +22,27 @@ public interface AutoFlowAuthInterceptor {
      * @return
      */
     Boolean checkLogin(String userName, String password);
+
+    /**
+     * 校验当前是否已经登录
+     * @param request
+     * @return
+     */
+    Boolean isLogin(HttpServletRequest request);
+
+    /**
+     * 获取当前登录用户
+     * @param request
+     * @return
+     */
+    UserJwt getLoginUser(HttpServletRequest request);
+
+    /**
+     * 退出登录
+     * @param request
+     * @return
+     */
+    void loginOut(HttpServletRequest request);
 
     /**
      * 查询服务列表时，过滤数据

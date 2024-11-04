@@ -2,8 +2,7 @@ package cc.autoapi.pucong.auto.flow.provider.group.service;
 
 
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
-import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
-import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
+import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
