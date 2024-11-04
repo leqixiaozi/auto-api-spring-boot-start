@@ -25,6 +25,7 @@ public interface AutoFlowAuthInterceptor {
 
     /**
      * 校验当前是否已经登录
+     *
      * @param request
      * @return
      */
@@ -32,6 +33,7 @@ public interface AutoFlowAuthInterceptor {
 
     /**
      * 获取当前登录用户
+     *
      * @param request
      * @return
      */
@@ -39,6 +41,7 @@ public interface AutoFlowAuthInterceptor {
 
     /**
      * 退出登录
+     *
      * @param request
      * @return
      */
@@ -50,7 +53,9 @@ public interface AutoFlowAuthInterceptor {
      * @param apiInfos
      * @return
      */
-    List<ApiInfoPo> fitterApiList(List<ApiInfoPo> apiInfos);
+    default List<ApiInfoPo> fitterApiList(List<ApiInfoPo> apiInfos){
+        return apiInfos;
+    }
 
     /**
      * 执行时，校验权限
@@ -59,5 +64,7 @@ public interface AutoFlowAuthInterceptor {
      * @param apiInfoPo
      * @return
      */
-    Boolean checkExecPermission(HttpServletRequest request, ApiInfoPo apiInfoPo);
+    default Boolean checkExecPermission(HttpServletRequest request, ApiInfoPo apiInfoPo){
+        return true;
+    }
 }

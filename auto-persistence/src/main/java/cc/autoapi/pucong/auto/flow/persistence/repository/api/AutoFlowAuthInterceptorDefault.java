@@ -5,12 +5,10 @@ import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.SystemConstant;
 import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.CheckResult;
-import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.utils.JwtUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.List;
 
 /**
  * @description:
@@ -76,15 +74,5 @@ public class AutoFlowAuthInterceptorDefault implements AutoFlowAuthInterceptor {
     @Override
     public void loginOut(HttpServletRequest request) {
         request.removeAttribute(SystemConstant.JWT_TOKEN);
-    }
-
-    @Override
-    public List<ApiInfoPo> fitterApiList(List<ApiInfoPo> apiInfos) {
-        return apiInfos;
-    }
-
-    @Override
-    public Boolean checkExecPermission(HttpServletRequest request, ApiInfoPo apiInfoPo) {
-        return true;
     }
 }
