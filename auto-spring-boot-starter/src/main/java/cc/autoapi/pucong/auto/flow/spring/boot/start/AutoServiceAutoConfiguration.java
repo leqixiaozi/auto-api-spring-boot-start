@@ -4,8 +4,8 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSend
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.Kimi32kAiHandlerSend;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignProperties;
-import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowExecFitter;
-import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowExecFitterDefault;
+import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
+import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptorDefault;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -71,8 +71,8 @@ public class AutoServiceAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    public AutoFlowExecFitter createAutoFlowExecFitter() {
-        return new AutoFlowExecFitterDefault();
+    public AutoFlowAuthInterceptor createAutoFlowExecFitter() {
+        return new AutoFlowAuthInterceptorDefault(properties.getSecurityConfig().getUsername(), properties.getSecurityConfig().getPassword());
     }
 
 }

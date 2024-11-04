@@ -27,6 +27,7 @@ import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiParamsService;
+import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.ApiInfoConvert;
@@ -47,6 +48,7 @@ import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -87,9 +89,14 @@ public class ApiInfoManager {
     @Resource
     private ApiInstanceNodeService apiInstanceNodeService;
 
+    @Autowired
+    private AutoFlowAuthInterceptor autoFlowAuthInterceptor;
+
     public List<ApiTreeVo> getList(ApiInfoQo qo) {
         //接口名称
         List<ApiInfoPo> apiInfos = apiInfoService.list(qo.getApiName(), qo.getGroupId(), CommonBoolenEnum.getItemByValue(qo.getApiStatus()));
+        // 过滤数据
+        apiInfos = autoFlowAuthInterceptor.fitterApiList(apiInfos);
         List<ApiTreeVo> apiInfoVos = new ArrayList<>();
         // 获取分组信息
         if (apiInfos.size() > 0) {

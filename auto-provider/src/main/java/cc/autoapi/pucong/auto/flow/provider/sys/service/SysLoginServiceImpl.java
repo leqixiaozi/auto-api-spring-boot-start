@@ -2,12 +2,11 @@ package cc.autoapi.pucong.auto.flow.provider.sys.service;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.UserJwt;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
-import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
-import cc.autoapi.pucong.auto.flow.core.root.properties.SecurityConfig;
 import cc.autoapi.pucong.auto.flow.core.root.utils.SystemConstant;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.CheckResult;
 import cc.autoapi.pucong.auto.flow.persistence.bo.jwt.Claims;
+import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
 import cc.autoapi.pucong.auto.flow.persistence.utils.JwtUtils;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.SysReturnUrl;
 import cc.autoapi.pucong.auto.flow.provider.sys.entity.UserLoginVo;
@@ -26,7 +25,7 @@ import javax.servlet.http.HttpServletRequest;
 public class SysLoginServiceImpl implements SysLoginService {
 
     @Autowired
-    private AutoFlowDesignConfiguration autoFlowDesignConfiguration;
+    private AutoFlowAuthInterceptor autoFlowAuthInterceptor;
 
     @Override
     public Boolean isLogin() {
@@ -57,14 +56,10 @@ public class SysLoginServiceImpl implements SysLoginService {
 
     @Override
     public UserJwt login(UserLoginVo userLoginVo) {
-        // 获取账号密码
-        SecurityConfig securityConfig = autoFlowDesignConfiguration.getSecurityConfig();
-        String adminAccount = securityConfig.getUsername();
-        String adminPassword = securityConfig.getPassword();
-
-        if (adminAccount.equals(userLoginVo.getLoginName()) && adminPassword.equals(userLoginVo.getPassword())) {
+        Boolean aBoolean = autoFlowAuthInterceptor.checkLogin(userLoginVo.getLoginName(), userLoginVo.getPassword());
+        if (aBoolean) {
             // 获取token
-            UserJwt userJwt = new UserJwt("1", adminAccount, adminAccount);
+            UserJwt userJwt = new UserJwt("1", userLoginVo.getLoginName(), userLoginVo.getLoginName());
             String token = this.createToken(userJwt);
             userJwt.setToken(token);
             // 设置请求

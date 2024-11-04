@@ -11,7 +11,7 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
-import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowExecFitter;
+import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
 import lombok.extern.slf4j.Slf4j;
@@ -42,7 +42,7 @@ public class ApiExecManager {
     private ApiInstanceService apiInstanceService;
 
     @Resource
-    private AutoFlowExecFitter autoFlowExecFitter;
+    private AutoFlowAuthInterceptor autoFlowAuthInterceptor;
 
     @Resource
     private ApiInstanceNodeService apiInstanceNodeService;
@@ -78,7 +78,7 @@ public class ApiExecManager {
             throw new AutoFlowException("已禁用，无法使用");
         }
         // 校验授权token
-        Boolean hasPermission = autoFlowExecFitter.checkPermission(request, apiInfoPo);
+        Boolean hasPermission = autoFlowAuthInterceptor.checkExecPermission(request, apiInfoPo);
         if (!hasPermission) {
             throw new AutoFlowException("无权限使用，请联系管理员");
         }
