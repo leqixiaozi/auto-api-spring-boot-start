@@ -30,4 +30,4 @@ AOP分为前置执行和后置执行，比如登录校验需要在执行前执�
 
 拦截规则分为正则匹配、包含匹配、不包含匹配，一般正则匹配用的多点。
 
-![aop拦截规则](/guild/project/projectAopRulePo.png)
+![aop拦截规则](/guild/project/projectAopRule.png)
