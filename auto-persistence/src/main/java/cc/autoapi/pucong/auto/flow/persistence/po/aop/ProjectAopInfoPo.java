@@ -13,7 +13,7 @@ import java.util.Date;
  * @create 2023-11-21
  */
 @Data
-public class ProjectAopInfo implements Serializable {
+public class ProjectAopInfoPo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -22,9 +22,9 @@ public class ProjectAopInfo implements Serializable {
     private String aopName;
 
     /**
-     * 设计json数据
+     * api id
      */
-    private String designJson;
+    private String apiId;
 
     private String aopDesc;
     /**

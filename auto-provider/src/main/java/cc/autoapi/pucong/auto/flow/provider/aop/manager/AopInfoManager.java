@@ -6,8 +6,8 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.FileUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ThreadPoolUtils;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ZipUtil;
-import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopInfo;
-import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopRule;
+import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopInfoPo;
+import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopRulePo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.ProjectAopRuleBeanConvert;
@@ -16,6 +16,7 @@ import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopFitterApiVo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopInfoVo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopRuleExecVo;
 import cc.autoapi.pucong.auto.flow.provider.api.utils.ApiDesignUtils;
+import cc.autoapi.pucong.auto.flow.provider.group.service.GroupInfoService;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
@@ -51,7 +52,7 @@ public class AopInfoManager {
     private NodeInfoService nodeInfoService;
 
     @Autowired
-    private GroupInfoMapper groupInfoMapper;
+    private GroupInfoService groupInfoService;
 
     @Autowired
     private ProjectAopRuleBeanConvert projectAopRuleBeanConvert;
@@ -64,8 +65,8 @@ public class AopInfoManager {
 
 
     public ProjectAopInfoVo getProjectAopInfoById(String id) {
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(id);
-        ProjectAopInfoVo projectAopInfoVo = projectAopInfoBeanConvert.do2vo(projectAopInfo);
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(id);
+        ProjectAopInfoVo projectAopInfoVo = projectAopInfoBeanConvert.do2vo(projectAopInfoPo);
         return projectAopInfoVo;
     }
 
@@ -73,9 +74,9 @@ public class AopInfoManager {
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int insertProjectAopInfo(ProjectAopInfoInsertDto dto) {
         // 项目下code唯一
-        LambdaQueryWrapper<ProjectAopInfo> params = new LambdaQueryWrapper<>();
-        params.eq(ProjectAopInfo::getProjectId, dto.getProjectId());
-        params.eq(ProjectAopInfo::getAopCode, dto.getAopCode());
+        LambdaQueryWrapper<ProjectAopInfoPo> params = new LambdaQueryWrapper<>();
+        params.eq(ProjectAopInfoPo::getProjectId, dto.getProjectId());
+        params.eq(ProjectAopInfoPo::getAopCode, dto.getAopCode());
         Long i1 = projectAopInfoMapper.selectCount(params);
         if (i1 > 0) {
             throw new BusinessException("该编码已存在");
@@ -88,25 +89,25 @@ public class AopInfoManager {
         if (i2 > 0) {
             throw new BusinessException("该编码在api中已存在");
         }
-        ProjectAopInfo projectAopInfo = projectAopInfoBeanConvert.dto2do(dto);
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoBeanConvert.dto2do(dto);
         String uuid = UUID.uuid();
-        projectAopInfo.setUuid(uuid);
-        projectAopInfo.setAopStatus(0);
-        projectAopInfo.setCreateBy(UserRequest.getLoginUser().getUuid());
-        projectAopInfo.setCreateTime(new Date());
-        int i = projectAopInfoMapper.insert(projectAopInfo);
+        projectAopInfoPo.setUuid(uuid);
+        projectAopInfoPo.setAopStatus(0);
+        projectAopInfoPo.setCreateBy(UserRequest.getLoginUser().getUuid());
+        projectAopInfoPo.setCreateTime(new Date());
+        int i = projectAopInfoMapper.insert(projectAopInfoPo);
         return i;
     }
 
 
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int updateProjectAopInfoById(String id, ProjectAopInfoUpdateDto dto) {
-        ProjectAopInfo projectAopInfoUpdate = projectAopInfoBeanConvert.dto2do(dto);
-        projectAopInfoUpdate.setUuid(id);
-        int i = projectAopInfoMapper.updateById(projectAopInfoUpdate);
+        ProjectAopInfoPo projectAopInfoPoUpdate = projectAopInfoBeanConvert.dto2do(dto);
+        projectAopInfoPoUpdate.setUuid(id);
+        int i = projectAopInfoMapper.updateById(projectAopInfoPoUpdate);
 
-        LambdaQueryWrapper<ProjectAopRule> delete = new LambdaQueryWrapper<>();
-        delete.eq(ProjectAopRule::getAopId, id);
+        LambdaQueryWrapper<ProjectAopRulePo> delete = new LambdaQueryWrapper<>();
+        delete.eq(ProjectAopRulePo::getAopId, id);
         projectAopRuleMapper.delete(delete);
         return i;
     }
@@ -116,22 +117,22 @@ public class AopInfoManager {
     public int batchDeleteProjectAopInfoByIds(List<String> ids) {
         int i = projectAopInfoMapper.deleteBatchIds(ids);
         // 删除匹配规则
-        LambdaQueryWrapper<ProjectAopRule> params = new LambdaQueryWrapper<>();
-        params.in(ProjectAopRule::getAopId, ids);
+        LambdaQueryWrapper<ProjectAopRulePo> params = new LambdaQueryWrapper<>();
+        params.in(ProjectAopRulePo::getAopId, ids);
         projectAopRuleMapper.delete(params);
         return i;
     }
 
 
     public String getProjectAopDesignByAopId(String aopId) {
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        return projectAopInfo.getDesignJson();
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        return projectAopInfoPo.getDesignJson();
     }
 
 
     public int updateProjectAopDesignInfoById(String id, ProjectAopDesignUpdateDto dto) {
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(id);
-        ProjectAopInfo update = new ProjectAopInfo();
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(id);
+        ProjectAopInfoPo update = new ProjectAopInfoPo();
         update.setUuid(id);
         update.setDesignJson(dto.getApiJson());
         int i = projectAopInfoMapper.updateById(update);
@@ -141,17 +142,17 @@ public class AopInfoManager {
         apiIds.add(id);
 
         LambdaQueryWrapper<ProjectApiNode> deleteNodeParams = new LambdaQueryWrapper<>();
-        deleteNodeParams.eq(ProjectApiNode::getProjectId, projectAopInfo.getProjectId());
+        deleteNodeParams.eq(ProjectApiNode::getProjectId, projectAopInfoPo.getProjectId());
         deleteNodeParams.in(ProjectApiNode::getApiId, apiIds);
         projectApiNodeMapper.delete(deleteNodeParams);
 
         LambdaQueryWrapper<ProjectApiNodeRelation> deleteNodeRelationParams = new LambdaQueryWrapper<>();
-        deleteNodeRelationParams.eq(ProjectApiNodeRelation::getProjectId, projectAopInfo.getProjectId());
+        deleteNodeRelationParams.eq(ProjectApiNodeRelation::getProjectId, projectAopInfoPo.getProjectId());
         deleteNodeRelationParams.in(ProjectApiNodeRelation::getApiId, apiIds);
         projectApiNodeRelationMapper.delete(deleteNodeRelationParams);
 
         LambdaQueryWrapper<ProjectApiNodeParams> deleteProjectApiNodeParams = new LambdaQueryWrapper<>();
-        deleteProjectApiNodeParams.eq(ProjectApiNodeParams::getProjectId, projectAopInfo.getProjectId());
+        deleteProjectApiNodeParams.eq(ProjectApiNodeParams::getProjectId, projectAopInfoPo.getProjectId());
         deleteProjectApiNodeParams.in(ProjectApiNodeParams::getApiId, apiIds);
         projectApiNodeParamsMapper.delete(deleteProjectApiNodeParams);
 
@@ -160,7 +161,7 @@ public class AopInfoManager {
         List<ProjectApiNodeParams> addNodeParamsList = new ArrayList<>();
         UserJwt loginUser = UserRequest.getLoginUser();
         // 获取数据
-        ApiDesignUtils.dealJson2List(dto.getApiJson(), projectAopInfo.getProjectId(), projectAopInfo.getUuid(), loginUser.getUuid(), addRelateList, addNodeList, addNodeParamsList);
+        ApiDesignUtils.dealJson2List(dto.getApiJson(), projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid(), loginUser.getUuid(), addRelateList, addNodeList, addNodeParamsList);
         // 保存数据
         if (addNodeList.size() > 0) {
             projectApiNodeService.saveBatch(addNodeList);
@@ -173,9 +174,9 @@ public class AopInfoManager {
         }
         // 重新发布
         ThreadPoolUtils.executor(() -> {
-            ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfo.getProjectId());
-            if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfo.getAopStatus() == 1) {
-                projectServersService.restartAop(projectAopInfo.getProjectId(), projectAopInfo.getUuid());
+            ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
+            if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfoPo.getAopStatus() == 1) {
+                projectServersService.restartAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
             }
         });
         return 1;
@@ -183,18 +184,18 @@ public class AopInfoManager {
 
 
     public int startProjectAopByAopId(String aopId) {
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfo != null) {
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        if (projectAopInfoPo != null) {
             // 修改状态为启用
-            ProjectAopInfo update = new ProjectAopInfo();
+            ProjectAopInfoPo update = new ProjectAopInfoPo();
             update.setUuid(aopId);
             update.setAopStatus(1);
             projectAopInfoMapper.updateById(update);
             // 重新发布
             ThreadPoolUtils.executor(() -> {
-                ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfo.getProjectId());
-                if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfo.getAopStatus() == 1) {
-                    projectServersService.restartAop(projectAopInfo.getProjectId(), projectAopInfo.getUuid());
+                ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
+                if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfoPo.getAopStatus() == 1) {
+                    projectServersService.restartAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
                 }
             });
         }
@@ -203,18 +204,18 @@ public class AopInfoManager {
 
 
     public int stopProjectAopByAopId(String aopId) {
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfo != null) {
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        if (projectAopInfoPo != null) {
             // 修改状态为停止
-            ProjectAopInfo update = new ProjectAopInfo();
+            ProjectAopInfoPo update = new ProjectAopInfoPo();
             update.setUuid(aopId);
             update.setAopStatus(0);
             projectAopInfoMapper.updateById(update);
             // 删除aop
             ThreadPoolUtils.executor(() -> {
-                ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfo.getProjectId());
-                if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfo.getAopStatus() == 1) {
-                    projectServersService.deleteAop(projectAopInfo.getProjectId(), projectAopInfo.getUuid());
+                ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
+                if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfoPo.getAopStatus() == 1) {
+                    projectServersService.deleteAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
                 }
             });
         }
@@ -244,16 +245,16 @@ public class AopInfoManager {
 
     public void exportProjectAopByAopId(HttpServletResponse response, String aopId) {
         JSONObject vo = new JSONObject();
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfo == null) {
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        if (projectAopInfoPo == null) {
             throw new BusinessException("传入参数错误");
         }
-        vo.put("aopInfo", projectAopInfo);
+        vo.put("aopInfo", projectAopInfoPo);
 
-        LambdaQueryWrapper<ProjectAopRule> paramsProjectAopRule = new LambdaQueryWrapper<>();
-        paramsProjectAopRule.eq(ProjectAopRule::getAopId, aopId);
-        List<ProjectAopRule> projectAopRules = projectAopRuleMapper.selectList(paramsProjectAopRule);
-        vo.put("aopRules", projectAopRules);
+        LambdaQueryWrapper<ProjectAopRulePo> paramsProjectAopRule = new LambdaQueryWrapper<>();
+        paramsProjectAopRule.eq(ProjectAopRulePo::getAopId, aopId);
+        List<ProjectAopRulePo> projectAopRulePos = projectAopRuleMapper.selectList(paramsProjectAopRule);
+        vo.put("aopRules", projectAopRulePos);
 
         List<String> groupIds = new ArrayList<>();
         LambdaQueryWrapper<ProjectApiNode> params = new LambdaQueryWrapper<>();
@@ -272,7 +273,7 @@ public class AopInfoManager {
         List<SysIcon> sysIcons = sysIconMapper.selectBatchIds(nodeIcoIds);
         vo.put("sysIcons", sysIcons);
 
-        List<GroupInfo> groupInfos = groupInfoMapper.selectBatchIds(groupIds);
+        List<GroupInfo> groupInfos = groupInfoService.selectBatchIds(groupIds);
         vo.put("groupInfos", groupInfos);
 
         // 查询输入输出参数
@@ -308,7 +309,7 @@ public class AopInfoManager {
         filePathList.add(filePath);
         String zipFile = ZipUtil.toZip(filePathList);
         // 导出
-        FileUtil.downLoadFile(zipFile, "aop_" + projectAopInfo.getAopName() + ".zip", response);
+        FileUtil.downLoadFile(zipFile, "aop_" + projectAopInfoPo.getAopName() + ".zip", response);
         // 删除缓存文件
         filePathList.add(zipFile);
         for (String s : filePathList) {
@@ -319,20 +320,20 @@ public class AopInfoManager {
 
     public List<ProjectAopFitterApiVo> getFitterApiListByAopId(String aopId) {
         List<ProjectAopFitterApiVo> resules = new ArrayList<>();
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfo == null) {
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        if (projectAopInfoPo == null) {
             throw new BusinessException("传入参数错误");
         }
-        ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfo.getProjectId());
+        ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
         // 查询规则
-        LambdaQueryWrapper<ProjectAopRule> ruleParams = new LambdaQueryWrapper<>();
-        ruleParams.eq(ProjectAopRule::getProjectId, projectAopInfo.getProjectId());
-        ruleParams.eq(ProjectAopRule::getAopId, aopId);
-        List<ProjectAopRule> projectAopRules = projectAopRuleMapper.selectList(ruleParams);
-        List<ProjectAopRuleExecVo> ruleExecs = projectAopRuleBeanConvert.do2execVos(projectAopRules);
+        LambdaQueryWrapper<ProjectAopRulePo> ruleParams = new LambdaQueryWrapper<>();
+        ruleParams.eq(ProjectAopRulePo::getProjectId, projectAopInfoPo.getProjectId());
+        ruleParams.eq(ProjectAopRulePo::getAopId, aopId);
+        List<ProjectAopRulePo> projectAopRulePos = projectAopRuleMapper.selectList(ruleParams);
+        List<ProjectAopRuleExecVo> ruleExecs = projectAopRuleBeanConvert.do2execVos(projectAopRulePos);
 
         LambdaQueryWrapper<ProjectApiInfo> paramsApi = new LambdaQueryWrapper<>();
-        paramsApi.eq(ProjectApiInfo::getProjectId, projectAopInfo.getProjectId());
+        paramsApi.eq(ProjectApiInfo::getProjectId, projectAopInfoPo.getProjectId());
         paramsApi.orderByAsc(ProjectApiInfo::getSortIndex);
         List<ProjectApiInfo> projectApiInfos = projectApiInfoMapper.selectList(paramsApi);
 
@@ -364,7 +365,7 @@ public class AopInfoManager {
             paramsGroup.eq(GroupInfo::getGroupType, 2);
             paramsGroup.in(GroupInfo::getUuid, apiGroupIds);
             paramsGroup.orderByAsc(GroupInfo::getSortIndex);
-            List<GroupInfo> groupInfos = groupInfoMapper.selectList(paramsGroup);
+            List<GroupInfo> groupInfos = groupInfoService.selectList(paramsGroup);
             for (GroupInfo groupInfo : groupInfos) {
                 ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
                 vo.setUuid(groupInfo.getUuid());
@@ -383,8 +384,8 @@ public class AopInfoManager {
         String aopId = dto.getAopId();
         UserJwt loginUser = UserRequest.getLoginUser();
         Map<String, String> map = new HashMap<>();
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        String apiJson = projectAopInfo.getDesignJson();
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        String apiJson = projectAopInfoPo.getDesignJson();
 
         List<String> jsonIdList = ApiDesignUtils.getJsonIdList(apiJson);
         jsonIdList = new ArrayList<>(new HashSet<>(jsonIdList));
@@ -396,33 +397,33 @@ public class AopInfoManager {
             apiJson = apiJson.replaceAll(s, newId);
         }
         String uuid = UUID.uuid();
-        projectAopInfo.setUuid(uuid);
-        projectAopInfo.setProjectId(projectId);
-        projectAopInfo.setAopName(projectAopInfo.getAopName() + " 副本");
-        projectAopInfo.setAopCode(projectAopInfo.getAopCode() + "repeat");
-        projectAopInfo.setCreateTime(new Date());
-        projectAopInfo.setCreateBy(loginUser.getUuid());
-        projectAopInfo.setAopStatus(0);
-        projectAopInfo.setDesignJson(apiJson);
+        projectAopInfoPo.setUuid(uuid);
+        projectAopInfoPo.setProjectId(projectId);
+        projectAopInfoPo.setAopName(projectAopInfoPo.getAopName() + " 副本");
+        projectAopInfoPo.setAopCode(projectAopInfoPo.getAopCode() + "repeat");
+        projectAopInfoPo.setCreateTime(new Date());
+        projectAopInfoPo.setCreateBy(loginUser.getUuid());
+        projectAopInfoPo.setAopStatus(0);
+        projectAopInfoPo.setDesignJson(apiJson);
         // 查询aop规则
-        LambdaQueryWrapper<ProjectAopRule> ruleParams = new LambdaQueryWrapper<>();
-        ruleParams.eq(ProjectAopRule::getProjectId, projectAopInfo.getProjectId());
-        ruleParams.eq(ProjectAopRule::getAopId, aopId);
-        List<ProjectAopRule> projectAopRules = projectAopRuleMapper.selectList(ruleParams);
-        for (ProjectAopRule projectAopRule : projectAopRules) {
-            projectAopRule.setUuid(UUID.uuid());
-            projectAopRule.setProjectId(projectId);
-            projectAopRule.setAopId(projectAopInfo.getUuid());
+        LambdaQueryWrapper<ProjectAopRulePo> ruleParams = new LambdaQueryWrapper<>();
+        ruleParams.eq(ProjectAopRulePo::getProjectId, projectAopInfoPo.getProjectId());
+        ruleParams.eq(ProjectAopRulePo::getAopId, aopId);
+        List<ProjectAopRulePo> projectAopRulePos = projectAopRuleMapper.selectList(ruleParams);
+        for (ProjectAopRulePo projectAopRulePo : projectAopRulePos) {
+            projectAopRulePo.setUuid(UUID.uuid());
+            projectAopRulePo.setProjectId(projectId);
+            projectAopRulePo.setAopId(projectAopInfoPo.getUuid());
         }
         List<ProjectApiNodeRelation> addRelateList = new ArrayList<>();
         List<ProjectApiNode> addNodeList = new ArrayList<>();
         List<ProjectApiNodeParams> addNodeParamsList = new ArrayList<>();
         // 获取数据
-        ApiDesignUtils.dealJson2List(apiJson, projectId, projectAopInfo.getUuid(), loginUser.getUuid(), addRelateList, addNodeList, addNodeParamsList);
+        ApiDesignUtils.dealJson2List(apiJson, projectId, projectAopInfoPo.getUuid(), loginUser.getUuid(), addRelateList, addNodeList, addNodeParamsList);
         // 保存数据
-        projectAopInfoMapper.insert(projectAopInfo);
-        if (projectAopRules.size() > 0) {
-            projectAopRuleService.saveBatch(projectAopRules);
+        projectAopInfoMapper.insert(projectAopInfoPo);
+        if (projectAopRulePos.size() > 0) {
+            projectAopRuleService.saveBatch(projectAopRulePos);
         }
         if (addNodeList.size() > 0) {
             projectApiNodeService.saveBatch(addNodeList);
@@ -433,7 +434,7 @@ public class AopInfoManager {
         if (addNodeParamsList.size() > 0) {
             projectApiNodeParamsService.saveBatch(addNodeParamsList);
         }
-        return projectAopInfo.getUuid();
+        return projectAopInfoPo.getUuid();
     }
 
     public void uploadAopInfo(MultipartFile file, String projectId) {
@@ -463,11 +464,11 @@ public class AopInfoManager {
                 JSONArray nodeParams = jsonObject.getJSONArray("nodeParams");
                 JSONArray nodeJars = jsonObject.getJSONArray("nodeJars");
 
-                ProjectAopInfo aopInfo2 = aopInfo.toJavaObject(ProjectAopInfo.class);
+                ProjectAopInfoPo aopInfo2 = aopInfo.toJavaObject(ProjectAopInfoPo.class);
                 aopInfo2.setAopStatus(0);
                 aopInfo2.setProjectId(projectId);
-                ProjectAopInfo projectAopInfo1 = projectAopInfoMapper.selectById(aopInfo2.getUuid());
-                if (projectAopInfo1 == null) {
+                ProjectAopInfoPo projectAopInfoPo1 = projectAopInfoMapper.selectById(aopInfo2.getUuid());
+                if (projectAopInfoPo1 == null) {
                     projectAopInfoMapper.insert(aopInfo2);
                 } else {
                     projectAopInfoMapper.updateById(aopInfo2);
@@ -475,9 +476,9 @@ public class AopInfoManager {
 
                 for (Object aopRule : aopRules) {
                     JSONObject aopRule2 = (JSONObject) aopRule;
-                    ProjectAopRule aopRule3 = aopRule2.toJavaObject(ProjectAopRule.class);
+                    ProjectAopRulePo aopRule3 = aopRule2.toJavaObject(ProjectAopRulePo.class);
                     aopRule3.setProjectId(projectId);
-                    ProjectAopRule aopRule1 = projectAopRuleMapper.selectById(aopRule3.getUuid());
+                    ProjectAopRulePo aopRule1 = projectAopRuleMapper.selectById(aopRule3.getUuid());
                     if (aopRule1 == null) {
                         projectAopRuleMapper.insert(aopRule3);
                     } else {
@@ -506,11 +507,11 @@ public class AopInfoManager {
                 for (Object groupInfo : groupInfos) {
                     JSONObject groupInfo2 = (JSONObject) groupInfo;
                     GroupInfo groupInfo3 = groupInfo2.toJavaObject(GroupInfo.class);
-                    GroupInfo groupInfo1 = groupInfoMapper.selectById(groupInfo3.getUuid());
+                    GroupInfo groupInfo1 = groupInfoService.selectById(groupInfo3.getUuid());
                     if (groupInfo1 == null) {
-                        groupInfoMapper.insert(groupInfo3);
+                        groupInfoService.insert(groupInfo3);
                     } else {
-                        groupInfoMapper.updateById(groupInfo3);
+                        groupInfoService.updateById(groupInfo3);
                     }
                 }
 
@@ -577,8 +578,8 @@ public class AopInfoManager {
 
 
     public String getProjectAopDesignEl(String aopId) {
-        ProjectAopInfo projectAopInfo = projectAopInfoMapper.selectById(aopId);
-        String projectId = projectAopInfo.getProjectId();
+        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
+        String projectId = projectAopInfoPo.getProjectId();
 
         LambdaQueryWrapper<ProjectApiNode> projectApiNodeParams = new LambdaQueryWrapper<>();
         projectApiNodeParams.eq(ProjectApiNode::getProjectId, projectId);

@@ -1,12 +1,14 @@
 package cc.autoapi.pucong.auto.flow.provider.aop.entity;
 
-import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopInfo;
+import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopInfoPo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopInfoInsertDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopInfoSelectDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopInfoUpdateDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopExecVo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopInfoVo;
+import cc.autoapi.pucong.auto.flow.provider.api.entity.ApiInfoConvert;
 import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
@@ -17,43 +19,44 @@ import java.util.List;
 */
 @Mapper(componentModel = "spring")
 public interface ProjectAopInfoBeanConvert {
+    ProjectAopInfoBeanConvert INSTANCE = Mappers.getMapper(ProjectAopInfoBeanConvert.class);
 
     /**
      * dto转do
      * @param projectAopInfoDto
      * @return
      */
-    ProjectAopInfo dto2do(ProjectAopInfoUpdateDto projectAopInfoDto);
+    ProjectAopInfoPo dto2do(ProjectAopInfoUpdateDto projectAopInfoDto);
 
     /**
      * dto转do
      * @param projectAopInfoDto
      * @return
      */
-    ProjectAopInfo dto2do(ProjectAopInfoSelectDto projectAopInfoDto);
+    ProjectAopInfoPo dto2do(ProjectAopInfoSelectDto projectAopInfoDto);
 
     /**
      * dto转do
      * @param projectAopInfoDto
      * @return
      */
-    ProjectAopInfo dto2do(ProjectAopInfoInsertDto projectAopInfoDto);
+    ProjectAopInfoPo dto2do(ProjectAopInfoInsertDto projectAopInfoDto);
 
 
     /**
      * do转dto
-     * @param projectAopInfo
+     * @param projectAopInfoPo
      * @return
      */
-    ProjectAopInfoVo do2vo(ProjectAopInfo projectAopInfo);
+    ProjectAopInfoVo do2vo(ProjectAopInfoPo projectAopInfoPo);
 
 
     /**
      * list<do>转list<vo>
-     * @param projectAopInfos
+     * @param projectAopInfoPos
      * @return
      */
-    List<ProjectAopInfoVo> do2vos(List<ProjectAopInfo> projectAopInfos);
+    List<ProjectAopInfoVo> do2vos(List<ProjectAopInfoPo> projectAopInfoPos);
 
-    ProjectAopExecVo dto2ExecVo(ProjectAopInfo projectAopInfo);
+    ProjectAopExecVo dto2ExecVo(ProjectAopInfoPo projectAopInfoPo);
 }

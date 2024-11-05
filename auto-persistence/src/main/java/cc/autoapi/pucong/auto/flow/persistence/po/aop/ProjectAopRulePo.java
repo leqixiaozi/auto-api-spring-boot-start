@@ -13,7 +13,7 @@ import java.util.Date;
  * @create 2023-11-21
  */
 @Data
-public class ProjectAopRule implements Serializable {
+public class ProjectAopRulePo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

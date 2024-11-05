@@ -1,20 +1,20 @@
 package cc.autoapi.pucong.auto.flow.provider.aop.manager;
 
 
-import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
-import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopRule;
+import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopRulePo;
+import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.ProjectAopRuleBeanConvert;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleInsertDto;
-import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleSelectDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleUpdateDto;
+import cc.autoapi.pucong.auto.flow.provider.aop.entity.qo.ProjectAopRuleQo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopRuleVo;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -32,45 +32,55 @@ public class AopRuleManager {
     @Autowired
     private ProjectAopRuleBeanConvert projectAopRuleBeanConvert;
 
-    public List<ProjectAopRuleVo> getProjectAopRuleList(ProjectAopRuleSelectDto dto) {
-        LambdaQueryWrapper<ProjectAopRule> params = new LambdaQueryWrapper<>();
-        //项目id
-        params.eq(StringUtils.isNotBlank(dto.getProjectId()), ProjectAopRule::getProjectId, dto.getProjectId())
-                //aop id
-                .eq(StringUtils.isNotBlank(dto.getAopId()), ProjectAopRule::getAopId, dto.getAopId());
-
-        params.orderByAsc(ProjectAopRule::getSortIndex);
-        List<ProjectAopRule> projectAopRules = projectAopRuleMapper.selectList(params);
-        List<ProjectAopRuleVo> projectAopRuleVos = projectAopRuleBeanConvert.do2vos(projectAopRules);
+    public List<ProjectAopRuleVo> getProjectAopRuleList(ProjectAopRuleQo dto) {
+        List<Object> params = new ArrayList<>();
+        params.add(dto.getAopId());
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("select * from auto_flow_aop_rule where 1=1 and aop_id = ? order by create_time asc");
+        List<ProjectAopRuleVo> projectAopRuleVos = DatabaseUtils.execQueryListSql(params, sqlBf.toString(), ProjectAopRuleVo.class);
         return projectAopRuleVos;
     }
 
     public ProjectAopRuleVo getProjectAopRuleById(String id) {
-        ProjectAopRule projectAopRule = projectAopRuleMapper.selectById(id);
-        ProjectAopRuleVo projectAopRuleVo = projectAopRuleBeanConvert.do2vo(projectAopRule);
+        List<Object> params = new ArrayList<>();
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("select * from auto_flow_aop_rule where 1=1 and uuid = ?");
+        params.add(id);
+        ProjectAopRuleVo projectAopRuleVo = DatabaseUtils.execQueryOneSql(params, sqlBf.toString(), ProjectAopRuleVo.class);
         return projectAopRuleVo;
     }
 
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int insertProjectAopRule(ProjectAopRuleInsertDto dto) {
-        ProjectAopRule projectAopRule = projectAopRuleBeanConvert.dto2do(dto);
-        String uuid = UUID.uuid();
-        projectAopRule.setUuid(uuid);
-        int i = projectAopRuleMapper.insert(projectAopRule);
+        ProjectAopRulePo aopRulePo = ProjectAopRuleBeanConvert.INSTANCE.dto2do(dto);
+        Integer i = DatabaseUtils.saveAuto("auto_flow_aop_rule", aopRulePo);
         return i;
     }
 
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int updateProjectAopRuleById(String id, ProjectAopRuleUpdateDto dto) {
-        ProjectAopRule projectAopRuleUpdate = projectAopRuleBeanConvert.dto2do(dto);
-        projectAopRuleUpdate.setUuid(id);
-        int i = projectAopRuleMapper.updateById(projectAopRuleUpdate);
+        ProjectAopRulePo aopRulePo = ProjectAopRuleBeanConvert.INSTANCE.dto2do(dto);
+        aopRulePo.setUuid(id);
+        Integer i = DatabaseUtils.updateAutoById("auto_flow_aop_rule", aopRulePo);
         return i;
     }
 
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int batchDeleteProjectAopRuleByIds(List<String> ids) {
-        int i = projectAopRuleMapper.deleteBatchIds(ids);
-        return i;
+        if (ids == null || ids.size() < 1) {
+            return 0;
+        }
+        StringBuffer sqlBf = new StringBuffer();
+        sqlBf.append("delete from auto_flow_aop_rule where uuid in (");
+        for (int i = 0; i < ids.size(); i++) {
+            sqlBf.append("?,");
+        }
+        sqlBf.deleteCharAt(sqlBf.length() - 1);
+        sqlBf.append(")");
+        List<Object> params = new ArrayList<>();
+        params.addAll(ids);
+
+        DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
+        return ids.size();
     }
 }
