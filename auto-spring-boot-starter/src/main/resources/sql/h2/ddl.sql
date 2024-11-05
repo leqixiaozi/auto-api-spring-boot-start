@@ -195,3 +195,41 @@ comment on column auto_flow_properties_info."properties_value" is '属性值';
 comment on column auto_flow_properties_info."create_time" is '创建时间';
 comment on column auto_flow_properties_info."properties_desc" is '描述';
 comment on table auto_flow_properties_info is '全局参数信息';
+
+create table if not exists auto_flow_aop_info (
+    "uuid" varchar(64) not null,
+    "aop_name" varchar(500) not null,
+    "design_json" text,
+    "aop_desc" text,
+    "aop_position" int2 not null,
+    "aop_status" int2 not null,
+    "sort_index" int2 not null,
+    "create_by" varchar(64) not null,
+    "create_time" timestamp(6) not null,
+    primary key ("uuid")
+);
+comment on column auto_flow_aop_info."uuid" is '主键';
+comment on column auto_flow_aop_info."aop_name" is 'aop名称';
+comment on column auto_flow_aop_info."aop_desc" is '描述';
+comment on column auto_flow_aop_info."aop_position" is '类型 0前置执行 1后置执行';
+comment on column auto_flow_aop_info."aop_status" is '状态 0禁用 1启用';
+comment on column auto_flow_aop_info."sort_index" is '排序号';
+comment on column auto_flow_aop_info."design_json" is '设计json数据';
+comment on column auto_flow_aop_info."create_by" is '创建人';
+comment on column auto_flow_aop_info."create_time" is '创建时间';
+comment on table auto_flow_aop_info is '服务aop信息';
+
+create table if not exists auto_flow_aop_rule (
+    "uuid" varchar(64) not null,
+    "aop_id" varchar(64) not null,
+    "aop_type" int2 not null,
+    "aop_value" text not null,
+    "create_time" timestamp(6) not null,
+    primary key ("uuid")
+);
+comment on column auto_flow_aop_rule."uuid" is '主键';
+comment on column auto_flow_aop_rule."aop_id" is 'aop id';
+comment on column auto_flow_aop_rule."aop_type" is '类型 0:url正则匹配，1:选定匹配，2:排除匹配';
+comment on column auto_flow_aop_rule."aop_value" is '匹配值';
+comment on column auto_flow_aop_rule."create_time" is '创建时间';
+comment on table auto_flow_aop_rule is '服务aop 关联规则信息';
