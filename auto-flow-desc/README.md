@@ -1,5 +1,5 @@
 
-# auto-api 拱匠
+# auto-flow 拱匠
 ![logo2.png](src%2F.vuepress%2Fpublic%2Flogo2.png)
 
 [访问官网](https://autoapi.cc)
@@ -17,17 +17,15 @@
 ```
 ## 特征
 
-- 基于liteFlow规则引擎，可视化编排业务
+- 规则引擎，可视化编排服务
 - 永久免费使用
 - 支持http接口开发
 - 支持定时任务开发
 - 支持websocket接口开发
-- 根据模版导出可编辑源码和可执行程序
 - 组件化，可扩展组件
 - 插件化，自定义组件
 - 完整的执行记录和日志文件
 - 面向切面编程（AOP）
-- 集成了流行的 ORM 框架，使用装饰器声明式事务管理
 
 ## Docs Demo
 
