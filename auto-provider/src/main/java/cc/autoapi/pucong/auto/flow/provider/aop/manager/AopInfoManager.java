@@ -141,13 +141,14 @@ public class AopInfoManager {
     }
 
     public int startProjectAopByAopId(String aopId) {
-        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfoPo != null) {
+        ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
+        if (projectAopInfoById != null) {
             // 修改状态为启用
-            ProjectAopInfoPo update = new ProjectAopInfoPo();
-            update.setUuid(aopId);
-            update.setAopStatus(1);
-            projectAopInfoMapper.updateById(update);
+            StringBuffer sqlBf = new StringBuffer();
+            sqlBf.append("update auto_flow_aop_rule  set aop_status = 1 where uuid = ? ");
+            List<Object> params = new ArrayList<>();
+            params.add(aopId);
+            DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
             // 重新发布
             ThreadPoolUtils.executor(() -> {
                 ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
@@ -161,18 +162,19 @@ public class AopInfoManager {
 
 
     public int stopProjectAopByAopId(String aopId) {
-        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfoPo != null) {
-            // 修改状态为停止
-            ProjectAopInfoPo update = new ProjectAopInfoPo();
-            update.setUuid(aopId);
-            update.setAopStatus(0);
-            projectAopInfoMapper.updateById(update);
-            // 删除aop
+        ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
+        if (projectAopInfoById != null) {
+            // 修改状态为禁用
+            StringBuffer sqlBf = new StringBuffer();
+            sqlBf.append("update auto_flow_aop_rule  set aop_status = 0 where uuid = ? ");
+            List<Object> params = new ArrayList<>();
+            params.add(aopId);
+            DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
+            // 重新发布
             ThreadPoolUtils.executor(() -> {
                 ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
                 if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfoPo.getAopStatus() == 1) {
-                    projectServersService.deleteAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
+                    projectServersService.restartAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
                 }
             });
         }
