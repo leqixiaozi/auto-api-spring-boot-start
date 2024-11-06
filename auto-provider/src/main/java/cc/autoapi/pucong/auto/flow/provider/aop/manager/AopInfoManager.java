@@ -163,7 +163,7 @@ public class AopInfoManager {
             // 重新发布
             ThreadPoolUtils.executor(() -> {
                 // 获取aop的可执行信息
-                List<ApiInfoPo> fitterApiListByAopId = getFitterApiListByAopId(aopId);
+                List<ApiInfoPo> fitterApiListByAopId = getFitterApiListByAopId(aopId, projectAopInfoById.getApiId());
                 for (ApiInfoPo apiInfoPo : fitterApiListByAopId) {
                     List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(apiInfoPo.getUuid());
                     if (taskAopList == null) {
@@ -209,9 +209,13 @@ public class AopInfoManager {
     }
 
     public List<ProjectAopFitterApiVo> getFitterApiTreeByAopId(String aopId) {
+        ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
+        if (projectAopInfoById == null) {
+            throw new AutoFlowException("传入参数错误");
+        }
         List<ProjectAopFitterApiVo> resules = new ArrayList<>();
         // 查询匹配的api
-        List<ApiInfoPo> list = getFitterApiListByAopId(aopId);
+        List<ApiInfoPo> list = getFitterApiListByAopId(aopId, projectAopInfoById.getApiId());
         for (ApiInfoPo apiInfoPo : list) {
             ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
             vo.setUuid(apiInfoPo.getUuid());
@@ -236,7 +240,7 @@ public class AopInfoManager {
         return resules;
     }
 
-    public List<ApiInfoPo> getFitterApiListByAopId(String aopId) {
+    public List<ApiInfoPo> getFitterApiListByAopId(String aopId, String execApiId) {
         List<ApiInfoPo> resules = new ArrayList<>();
         ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
         if (projectAopInfoById == null) {
@@ -249,6 +253,9 @@ public class AopInfoManager {
         List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
 
         for (ApiInfoPo apiInfoPo : list) {
+            if (execApiId.equals(apiInfoPo.getUuid())) {
+                continue;
+            }
             Boolean success = false;
             String urlKey = apiInfoPo.getApiCode();
             for (ProjectAopRuleExecVo rule : ruleExecs) {
