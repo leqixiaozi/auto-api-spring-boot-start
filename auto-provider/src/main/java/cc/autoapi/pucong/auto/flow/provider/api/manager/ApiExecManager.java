@@ -1,7 +1,9 @@
 package cc.autoapi.pucong.auto.flow.provider.api.manager;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.aop.TaskAopInfoVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.ProcessExecStart;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
@@ -20,7 +22,9 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * @author pucong
@@ -84,6 +88,8 @@ public class ApiExecManager {
         }
         // 创建实例信息
         String instanceId = UUID.uuid();
+        // aop 前置执行
+        doAopBeforeExec(apiInfoPo.getUuid());
         // 开始执行
         ProcessExecStart processExecStart = new ProcessExecStart(apiInfoPo.getUuid(), instanceId, queryMap, headerMap, bodyMap);
         ApiExecResult result = null;
@@ -100,6 +106,19 @@ public class ApiExecManager {
         } else if (runStatus == RunStatusEnum.执行失败) {
             throw new AutoFlowException(result.getErrorLog());
         }
+        // aop 后置执行
+        doAopAfterExec(apiInfoPo.getUuid());
         return null;
+    }
+
+    private void doAopAfterExec(String uuid) {
+        List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(uuid);
+        Stream<TaskAopInfoVo> taskAopInfoVoStream = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 1);
+
+    }
+
+    private void doAopBeforeExec(String uuid) {
+        List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(uuid);
+        Stream<TaskAopInfoVo> taskAopInfoVoStream = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 0);
     }
 }
