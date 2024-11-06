@@ -1,21 +1,27 @@
 package cc.autoapi.pucong.auto.flow.provider.aop.manager;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.aop.TaskAopInfoVo;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
+import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ThreadPoolUtils;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
 import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopInfoPo;
-import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopRulePo;
-import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;
+import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
+import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
+import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.ProjectAopInfoBeanConvert;
+import cc.autoapi.pucong.auto.flow.provider.aop.entity.ProjectAopRuleBeanConvert;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopInfoInsertDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopInfoSelectDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopInfoUpdateDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopFitterApiVo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopInfoVo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopRuleExecVo;
-import cc.autoapi.pucong.auto.flow.provider.api.utils.ApiDesignUtils;
+import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopRuleVo;
 import cc.autoapi.pucong.auto.flow.provider.group.service.GroupInfoService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -24,9 +30,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 
@@ -42,11 +50,13 @@ import java.util.stream.Collectors;
 public class AopInfoManager {
 
     @Autowired
-    private NodeInfoService nodeInfoService;
+    private AopRuleManager aopRuleManager;
 
     @Autowired
     private GroupInfoService groupInfoService;
 
+    @Resource
+    private ApiInfoService apiInfoService;
 
     public List<ProjectAopInfoVo> getProjectAopInfoList(ProjectAopInfoSelectDto dto) {
         List<Object> params = new ArrayList<>();
@@ -75,7 +85,8 @@ public class AopInfoManager {
         StringBuffer sqlBf = new StringBuffer();
         sqlBf.append("select * from auto_flow_aop_info where 1=1 and uuid = ?");
         params.add(id);
-        ProjectAopInfoVo aopInfoVo = DatabaseUtils.execQueryOneSql(params, sqlBf.toString(), ProjectAopInfoVo.class);
+        ProjectAopInfoPo aopInfoPo = DatabaseUtils.execQueryOneSql(params, sqlBf.toString(), ProjectAopInfoPo.class);
+        ProjectAopInfoVo aopInfoVo = ProjectAopInfoBeanConvert.INSTANCE.do2vo(aopInfoPo);
         return aopInfoVo;
     }
 
@@ -151,9 +162,23 @@ public class AopInfoManager {
             DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
             // 重新发布
             ThreadPoolUtils.executor(() -> {
-                ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
-                if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfoPo.getAopStatus() == 1) {
-                    projectServersService.restartAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
+                // 获取aop的可执行信息
+                List<ApiInfoPo> fitterApiListByAopId = getFitterApiListByAopId(aopId);
+                for (ApiInfoPo apiInfoPo : fitterApiListByAopId) {
+                    List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(apiInfoPo.getUuid());
+                    if (taskAopList == null) {
+                        taskAopList = new ArrayList<>();
+                    }
+                    List<TaskAopInfoVo> collect = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getUuid().equals(aopId)).collect(Collectors.toList());
+                    if (collect.size() == 0) {
+                        TaskAopInfoVo aopInfoVo = new TaskAopInfoVo();
+                        aopInfoVo.setUuid(projectAopInfoById.getUuid());
+                        aopInfoVo.setApiId(projectAopInfoById.getApiId());
+                        aopInfoVo.setAopPosition(projectAopInfoById.getAopPosition());
+                        aopInfoVo.setAopName(projectAopInfoById.getAopName());
+                        taskAopList.add(aopInfoVo);
+                    }
+                    DataBus.setTaskAopList(apiInfoPo.getUuid(), taskAopList);
                 }
             });
         }
@@ -172,38 +197,32 @@ public class AopInfoManager {
             DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
             // 重新发布
             ThreadPoolUtils.executor(() -> {
-                ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
-                if (projectInfo.getProjectStatus() == ProjectStatusEnum.已启动 && projectAopInfoPo.getAopStatus() == 1) {
-                    projectServersService.restartAop(projectAopInfoPo.getProjectId(), projectAopInfoPo.getUuid());
+                Set<String> allTaskAopKeyList = DataBus.getAllTaskAopKeyList();
+                for (String s : allTaskAopKeyList) {
+                    List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(s);
+                    List<TaskAopInfoVo> collect = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getUuid().equals(aopId)).collect(Collectors.toList());
+                    taskAopList.removeAll(collect);
                 }
             });
         }
         return 0;
     }
 
-
-    public List<ProjectAopFitterApiVo> getFitterApiListByAopId(String aopId) {
+    public List<ProjectAopFitterApiVo> getFitterApiTreeByAopId(String aopId) {
         List<ProjectAopFitterApiVo> resules = new ArrayList<>();
-        ProjectAopInfoPo projectAopInfoPo = projectAopInfoMapper.selectById(aopId);
-        if (projectAopInfoPo == null) {
-            throw new BusinessException("传入参数错误");
+        ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
+        if (projectAopInfoById == null) {
+            throw new AutoFlowException("传入参数错误");
         }
-        ProjectInfo projectInfo = projectInfoMapper.selectById(projectAopInfoPo.getProjectId());
         // 查询规则
-        LambdaQueryWrapper<ProjectAopRulePo> ruleParams = new LambdaQueryWrapper<>();
-        ruleParams.eq(ProjectAopRulePo::getProjectId, projectAopInfoPo.getProjectId());
-        ruleParams.eq(ProjectAopRulePo::getAopId, aopId);
-        List<ProjectAopRulePo> projectAopRulePos = projectAopRuleMapper.selectList(ruleParams);
-        List<ProjectAopRuleExecVo> ruleExecs = projectAopRuleBeanConvert.do2execVos(projectAopRulePos);
+        List<ProjectAopRuleVo> projectAopRuleList = aopRuleManager.getProjectAopRuleList(aopId);
+        List<ProjectAopRuleExecVo> ruleExecs = ProjectAopRuleBeanConvert.INSTANCE.vo2execVos(projectAopRuleList);
 
-        LambdaQueryWrapper<ProjectApiInfo> paramsApi = new LambdaQueryWrapper<>();
-        paramsApi.eq(ProjectApiInfo::getProjectId, projectAopInfoPo.getProjectId());
-        paramsApi.orderByAsc(ProjectApiInfo::getSortIndex);
-        List<ProjectApiInfo> projectApiInfos = projectApiInfoMapper.selectList(paramsApi);
+        List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
 
-        for (ProjectApiInfo projectApiInfo : projectApiInfos) {
+        for (ApiInfoPo apiInfoPo : list) {
             Boolean success = false;
-            String urlKey = ApiDesignUtils.getUrlKey(projectInfo.getProjectCode(), projectApiInfo.getApiCode());
+            String urlKey = apiInfoPo.getApiCode();
             for (ProjectAopRuleExecVo rule : ruleExecs) {
                 success = rule.checkRule(urlKey);
                 if (!success) {
@@ -212,25 +231,18 @@ public class AopInfoManager {
             }
             if (success) {
                 ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
-                vo.setUuid(projectApiInfo.getUuid());
-                vo.setNodeName(projectApiInfo.getApiName());
+                vo.setUuid(apiInfoPo.getUuid());
+                vo.setNodeName(apiInfoPo.getApiName());
                 vo.setNodeType(1);
-                vo.setUrlKey(urlKey);
-                vo.setApiType(projectApiInfo.getApiType());
-                vo.setParentId(projectApiInfo.getGroupId());
-                vo.setServiceType(projectApiInfo.getServiceType());
+                vo.setParentId(apiInfoPo.getGroupId());
                 resules.add(vo);
             }
         }
         // 查询所属分组
         if (resules.size() > 0) {
-            List<String> apiGroupIds = resules.stream().map(ProjectAopFitterApiVo::getParentId).collect(Collectors.toList());
-            LambdaQueryWrapper<GroupInfo> paramsGroup = new LambdaQueryWrapper<>();
-            paramsGroup.eq(GroupInfo::getGroupType, 2);
-            paramsGroup.in(GroupInfo::getUuid, apiGroupIds);
-            paramsGroup.orderByAsc(GroupInfo::getSortIndex);
-            List<GroupInfo> groupInfos = groupInfoService.selectList(paramsGroup);
-            for (GroupInfo groupInfo : groupInfos) {
+            List<String> groupIds = resules.stream().map(ProjectAopFitterApiVo::getParentId).collect(Collectors.toList());
+            List<GroupInfoPo> groupInfos = groupInfoService.listByIds(groupIds);
+            for (GroupInfoPo groupInfo : groupInfos) {
                 ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
                 vo.setUuid(groupInfo.getUuid());
                 vo.setNodeName(groupInfo.getName());
@@ -242,4 +254,31 @@ public class AopInfoManager {
         return resules;
     }
 
+    public List<ApiInfoPo> getFitterApiListByAopId(String aopId) {
+        List<ApiInfoPo> resules = new ArrayList<>();
+        ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
+        if (projectAopInfoById == null) {
+            throw new AutoFlowException("传入参数错误");
+        }
+        // 查询规则
+        List<ProjectAopRuleVo> projectAopRuleList = aopRuleManager.getProjectAopRuleList(aopId);
+        List<ProjectAopRuleExecVo> ruleExecs = ProjectAopRuleBeanConvert.INSTANCE.vo2execVos(projectAopRuleList);
+
+        List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
+
+        for (ApiInfoPo apiInfoPo : list) {
+            Boolean success = false;
+            String urlKey = apiInfoPo.getApiCode();
+            for (ProjectAopRuleExecVo rule : ruleExecs) {
+                success = rule.checkRule(urlKey);
+                if (!success) {
+                    break;
+                }
+            }
+            if (success) {
+                resules.add(apiInfoPo);
+            }
+        }
+        return resules;
+    }
 }

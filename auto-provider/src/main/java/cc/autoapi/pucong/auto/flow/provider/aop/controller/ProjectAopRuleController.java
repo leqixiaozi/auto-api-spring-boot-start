@@ -3,8 +3,8 @@ package cc.autoapi.pucong.auto.flow.provider.aop.controller;
 import cc.autoapi.pucong.auto.flow.core.root.entity.BatchDeleteIdDto;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleInsertDto;
-import cc.autoapi.pucong.auto.flow.provider.aop.entity.qo.ProjectAopRuleQo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleUpdateDto;
+import cc.autoapi.pucong.auto.flow.provider.aop.entity.qo.ProjectAopRuleQo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopRuleVo;
 import cc.autoapi.pucong.auto.flow.provider.aop.manager.AopRuleManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +27,7 @@ public class ProjectAopRuleController {
 
     @GetMapping("/getProjectAopRuleList")
     public Res<List<ProjectAopRuleVo>> getProjectAopRuleList(ProjectAopRuleQo projectAopRuleQo) {
-        List<ProjectAopRuleVo> projectAopRuleList = aopRuleManager.getProjectAopRuleList(projectAopRuleQo);
+        List<ProjectAopRuleVo> projectAopRuleList = aopRuleManager.getProjectAopRuleList(projectAopRuleQo.getAopId());
         return Res.ok(projectAopRuleList);
     }
 

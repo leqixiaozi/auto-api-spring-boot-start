@@ -32,9 +32,9 @@ public class AopRuleManager {
     @Autowired
     private ProjectAopRuleBeanConvert projectAopRuleBeanConvert;
 
-    public List<ProjectAopRuleVo> getProjectAopRuleList(ProjectAopRuleQo dto) {
+    public List<ProjectAopRuleVo> getProjectAopRuleList(String aopId) {
         List<Object> params = new ArrayList<>();
-        params.add(dto.getAopId());
+        params.add(aopId);
         StringBuffer sqlBf = new StringBuffer();
         sqlBf.append("select * from auto_flow_aop_rule where 1=1 and aop_id = ? order by create_time asc");
         List<ProjectAopRuleVo> projectAopRuleVos = DatabaseUtils.execQueryListSql(params, sqlBf.toString(), ProjectAopRuleVo.class);

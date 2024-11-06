@@ -32,30 +32,7 @@ public interface ProjectAopRuleBeanConvert {
      * @param projectAopRuleDto
      * @return
      */
-    ProjectAopRulePo dto2do(ProjectAopRuleQo projectAopRuleDto);
-
-    /**
-     * dto转do
-     * @param projectAopRuleDto
-     * @return
-     */
     ProjectAopRulePo dto2do(ProjectAopRuleInsertDto projectAopRuleDto);
 
-
-    /**
-     * do转dto
-     * @param projectAopRulePo
-     * @return
-     */
-    ProjectAopRuleVo do2vo(ProjectAopRulePo projectAopRulePo);
-
-
-    /**
-     * list<do>转list<vo>
-     * @param projectAopRulePos
-     * @return
-     */
-    List<ProjectAopRuleVo> do2vos(List<ProjectAopRulePo> projectAopRulePos);
-
-    List<ProjectAopRuleExecVo> do2execVos(List<ProjectAopRulePo> projectAopRulePos);
+    List<ProjectAopRuleExecVo> vo2execVos(List<ProjectAopRuleVo> projectAopRuleList);
 }

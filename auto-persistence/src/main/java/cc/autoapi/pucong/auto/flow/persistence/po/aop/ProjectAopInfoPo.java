@@ -36,8 +36,6 @@ public class ProjectAopInfoPo implements Serializable {
      */
     private Integer aopStatus;
 
-    private Integer sortIndex;
-
     private String createBy;
 
     private Date createTime;

@@ -68,9 +68,9 @@ public class ProjectAopInfoController {
      * @param aopId
      * @return
      */
-    @GetMapping("/getFitterApiListByAopId/{aopId}")
-    public Res<List<ProjectAopFitterApiVo>> getFitterApiListByAopId(@PathVariable("aopId") String aopId) {
-        List<ProjectAopFitterApiVo> vos = aopInfoManager.getFitterApiListByAopId(aopId);
+    @GetMapping("/getFitterApiTreeByAopId/{aopId}")
+    public Res<List<ProjectAopFitterApiVo>> getFitterApiTreeByAopId(@PathVariable("aopId") String aopId) {
+        List<ProjectAopFitterApiVo> vos = aopInfoManager.getFitterApiTreeByAopId(aopId);
         return Res.ok(vos);
     }
 

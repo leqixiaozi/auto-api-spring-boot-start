@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.exec;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.aop.TaskAopInfoVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
@@ -11,6 +12,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecNo
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -26,6 +28,7 @@ public class DataBus {
     private static ConcurrentHashMap<String, Map<String, Object>> bodyParamMapSlots = new ConcurrentHashMap<>();
     private static ConcurrentHashMap<String, PropertiesVo> propertySlots = new ConcurrentHashMap<>();
     private static ConcurrentHashMap<String, List<TaskNode>> taskNodeListSlots = new ConcurrentHashMap<>();
+    private static ConcurrentHashMap<String, List<TaskAopInfoVo>> taskAopListSlots = new ConcurrentHashMap<>();
     private static ConcurrentHashMap<String, List<ExecNode>> execNodeListSlots = new ConcurrentHashMap<>();
     private static ConcurrentHashMap<String, List<TaskNodeRelation>> taskNodeRelationListSlots = new ConcurrentHashMap<>();
     private static ConcurrentHashMap<String, List<TaskNodeParamOut>> taskNodeParamsOutListSlots = new ConcurrentHashMap<>();
@@ -58,6 +61,10 @@ public class DataBus {
         taskNodeListSlots.remove(key);
     }
 
+    public static void removeTaskAopList(String key) {
+        taskAopListSlots.remove(key);
+    }
+
     public static void removeTaskNodeParamsOutList(String key) {
         taskNodeParamsOutListSlots.remove(key);
     }
@@ -85,6 +92,12 @@ public class DataBus {
 
     public static List<TaskNode> getTaskNodeList(String key) {
         return taskNodeListSlots.get(key);
+    }
+    public static List<TaskAopInfoVo> getTaskAopList(String key) {
+        return taskAopListSlots.get(key);
+    }
+    public static Set<String> getAllTaskAopKeyList() {
+        return taskAopListSlots.keySet();
     }
 
 
@@ -132,6 +145,9 @@ public class DataBus {
 
     public static void setTaskNodeList(String key, List<TaskNode> taskNodeList) {
         taskNodeListSlots.put(key, taskNodeList);
+    }
+    public static void setTaskAopList(String key, List<TaskAopInfoVo> taskAopInfoVos) {
+        taskAopListSlots.put(key, taskAopInfoVos);
     }
 
     public static void setTaskNodeRelationList(String key, List<TaskNodeRelation> taskNodeRelationList) {
