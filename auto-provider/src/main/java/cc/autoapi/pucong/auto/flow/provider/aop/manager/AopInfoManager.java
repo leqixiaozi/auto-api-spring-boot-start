@@ -210,37 +210,19 @@ public class AopInfoManager {
 
     public List<ProjectAopFitterApiVo> getFitterApiTreeByAopId(String aopId) {
         List<ProjectAopFitterApiVo> resules = new ArrayList<>();
-        ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
-        if (projectAopInfoById == null) {
-            throw new AutoFlowException("传入参数错误");
-        }
-        // 查询规则
-        List<ProjectAopRuleVo> projectAopRuleList = aopRuleManager.getProjectAopRuleList(aopId);
-        List<ProjectAopRuleExecVo> ruleExecs = ProjectAopRuleBeanConvert.INSTANCE.vo2execVos(projectAopRuleList);
-
-        List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
-
+        // 查询匹配的api
+        List<ApiInfoPo> list = getFitterApiListByAopId(aopId);
         for (ApiInfoPo apiInfoPo : list) {
-            Boolean success = false;
-            String urlKey = apiInfoPo.getApiCode();
-            for (ProjectAopRuleExecVo rule : ruleExecs) {
-                success = rule.checkRule(urlKey);
-                if (!success) {
-                    break;
-                }
-            }
-            if (success) {
-                ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
-                vo.setUuid(apiInfoPo.getUuid());
-                vo.setNodeName(apiInfoPo.getApiName());
-                vo.setNodeType(1);
-                vo.setParentId(apiInfoPo.getGroupId());
-                resules.add(vo);
-            }
+            ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
+            vo.setUuid(apiInfoPo.getUuid());
+            vo.setNodeName(apiInfoPo.getApiName());
+            vo.setNodeType(1);
+            vo.setParentId(apiInfoPo.getGroupId());
+            resules.add(vo);
         }
         // 查询所属分组
         if (resules.size() > 0) {
-            List<String> groupIds = resules.stream().map(ProjectAopFitterApiVo::getParentId).collect(Collectors.toList());
+            List<String> groupIds = list.stream().map(ApiInfoPo::getGroupId).collect(Collectors.toList());
             List<GroupInfoPo> groupInfos = groupInfoService.listByIds(groupIds);
             for (GroupInfoPo groupInfo : groupInfos) {
                 ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
