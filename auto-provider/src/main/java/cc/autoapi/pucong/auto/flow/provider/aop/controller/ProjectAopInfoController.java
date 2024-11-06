@@ -38,33 +38,15 @@ public class ProjectAopInfoController {
         return Res.ok(vo);
     }
 
-    @GetMapping("/getProjectOpenDesignByAopId/{aopId}")
-    public Res<String> getProjectOpenDesignByAopId(@PathVariable("aopId") String aopId) {
-        String str = aopInfoManager.getProjectAopDesignByAopId(aopId);
-        return Res.ok(str);
-    }
-
     @PostMapping("/insertProjectAopInfo")
     public Res<Integer> insertProjectAopInfo(@Validated @RequestBody ProjectAopInfoInsertDto dto) {
         int i = aopInfoManager.insertProjectAopInfo(dto);
         return Res.ok(i);
     }
 
-    @PostMapping("/insertProjectAopInfoByAopId")
-    public Res<String> insertProjectAopInfoByAopId(@Validated @RequestBody ProjectAopInfoInsertByAopDto dto) {
-        String id = aopInfoManager.insertProjectAopInfoByAopId(dto);
-        return Res.ok(id);
-    }
-
     @PutMapping("/updateProjectAopInfoById/{id}")
     public Res<Integer> updateProjectAopInfoById(@PathVariable("id") String id, @Validated @RequestBody ProjectAopInfoUpdateDto dto) {
         int i = aopInfoManager.updateProjectAopInfoById(id, dto);
-        return Res.ok(i);
-    }
-
-    @PostMapping("/updateProjectAopDesignInfoById/{id}")
-    public Res<Integer> updateProjectAopDesignInfoById(@PathVariable("id") String id, @RequestBody ProjectAopDesignUpdateDto dto) {
-        int i = aopInfoManager.updateProjectAopDesignInfoById(id, dto);
         return Res.ok(i);
     }
 
@@ -78,18 +60,6 @@ public class ProjectAopInfoController {
     public Res<Integer> stopProjectAopById(@PathVariable("aopId") String aopId) {
         int i = aopInfoManager.stopProjectAopByAopId(aopId);
         return Res.ok(i);
-    }
-
-    @PostMapping("/checkProjectAopByAopId/{aopId}")
-    public Res<Boolean> checkProjectAopByAopId(@PathVariable("aopId") String aopId) {
-        Boolean i = aopInfoManager.checkProjectAopByAopId(aopId);
-        return Res.ok(i);
-    }
-
-    @GetMapping("/exportProjectAopByAopId/{aopId}")
-    public void exportProjectAopByAopId(@PathVariable("aopId") String aopId,
-                                        HttpServletResponse response) {
-        aopInfoManager.exportProjectAopByAopId(response, aopId);
     }
 
     /**
@@ -108,16 +78,5 @@ public class ProjectAopInfoController {
     public Res<Integer> batchDeleteProjectAopInfoByIds(BatchDeleteIdDto dto) {
         int i = aopInfoManager.batchDeleteProjectAopInfoByIds(dto.getIdList());
         return Res.ok(i);
-    }
-
-    /**
-     * 导入aop信息 接受json文件
-     *
-     * @param file
-     * @param projectId
-     */
-    @PostMapping("/uploadAopInfo")
-    public void uploadAopInfo(@RequestParam("file") MultipartFile file, String projectId) {
-        aopInfoManager.uploadAopInfo(file, projectId);
     }
 }
