@@ -18,7 +18,7 @@ public class ProjectAopRuleVo implements Serializable {
 
     private String aopId;
     /**
-     * 类型 0:url正则匹配，1:选定匹配，2:排除匹配
+     * 类型 0:url正则匹配，1:包含，2:不包含
      */
     private Integer aopType;
 

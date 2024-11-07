@@ -227,7 +227,7 @@ create table if not exists auto_flow_aop_rule (
 );
 comment on column auto_flow_aop_rule."uuid" is '主键';
 comment on column auto_flow_aop_rule."aop_id" is 'aop id';
-comment on column auto_flow_aop_rule."aop_type" is '类型 0:url正则匹配，1:选定匹配，2:排除匹配';
+comment on column auto_flow_aop_rule."aop_type" is '类型 0:url正则匹配，1:包含，2:不包含';
 comment on column auto_flow_aop_rule."aop_value" is '匹配值';
 comment on column auto_flow_aop_rule."create_time" is '创建时间';
 comment on table auto_flow_aop_rule is '服务aop 关联规则信息';

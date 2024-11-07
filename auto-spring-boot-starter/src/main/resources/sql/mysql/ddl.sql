@@ -148,7 +148,7 @@ create table if not exists auto_flow_aop_info (
 create table if not exists auto_flow_aop_rule (
     uuid varchar(64) not null comment '主键',
     aop_id varchar(64) not null comment 'aop id',
-    aop_type smallint not null comment '类型 0:url正则匹配，1:选定匹配，2:排除匹配',
+    aop_type smallint not null comment '类型 0:url正则匹配，1:包含，2:不包含',
     aop_value text not null comment '匹配值',
     create_time timestamp(6) not null comment '创建时间',
     CONSTRAINT auto_flow_aop_rule_pkey PRIMARY KEY (uuid)
