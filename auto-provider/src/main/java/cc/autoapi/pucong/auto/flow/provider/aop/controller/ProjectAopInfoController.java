@@ -1,6 +1,8 @@
 package cc.autoapi.pucong.auto.flow.provider.aop.controller;
 
 import cc.autoapi.pucong.auto.flow.core.root.entity.BatchDeleteIdDto;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowBaseController;
+import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowExceptionHandler;
 import cc.autoapi.pucong.auto.flow.core.root.utils.Res;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.*;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopFitterApiVo;
@@ -21,7 +23,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/aopInfo")
-public class ProjectAopInfoController {
+public class ProjectAopInfoController extends AutoFlowBaseController implements AutoFlowExceptionHandler {
 
     @Autowired
     private AopInfoManager aopInfoManager;
