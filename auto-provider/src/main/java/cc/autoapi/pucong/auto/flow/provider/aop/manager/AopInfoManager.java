@@ -140,7 +140,7 @@ public class AopInfoManager {
         for (int i = 0; i < ids.size(); i++) {
             sqlBf.append("?,");
         }
-        sqlBf2.deleteCharAt(sqlBf.length() - 1);
+        sqlBf2.deleteCharAt(sqlBf2.length() - 1);
         sqlBf2.append(")");
         List<Object> params2 = new ArrayList<>();
         params2.addAll(ids);
