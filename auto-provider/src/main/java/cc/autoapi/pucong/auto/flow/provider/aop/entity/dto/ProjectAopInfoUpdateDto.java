@@ -19,6 +19,9 @@ public class ProjectAopInfoUpdateDto implements Serializable {
     @NotBlank
     private String aopName;
 
+    @NotBlank
+    private String apiId;
+
     private String aopDesc;
 
     @NotNull

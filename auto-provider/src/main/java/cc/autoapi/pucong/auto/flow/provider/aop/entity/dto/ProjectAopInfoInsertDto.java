@@ -19,11 +19,11 @@ public class ProjectAopInfoInsertDto implements Serializable {
     @NotBlank
     private String aopName;
 
+    @NotBlank
+    private String apiId;
+
     private String aopDesc;
 
     @NotNull
     private Integer aopPosition;
-
-    @NotNull
-    private Integer sortIndex;
 }
