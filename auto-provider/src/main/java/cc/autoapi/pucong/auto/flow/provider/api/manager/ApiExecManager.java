@@ -120,7 +120,7 @@ public class ApiExecManager {
         if (taskAopList == null) {
             return;
         }
-        List<TaskAopInfoVo> taskAopInfoVos = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 0).collect(Collectors.toList());
+        List<TaskAopInfoVo> taskAopInfoVos = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 1).collect(Collectors.toList());
         for (TaskAopInfoVo taskAopInfoVo : taskAopInfoVos) {
             /**
              * 执行
@@ -146,7 +146,7 @@ public class ApiExecManager {
         if (taskAopList == null) {
             return;
         }
-        List<TaskAopInfoVo> taskAopInfoVos = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 1).collect(Collectors.toList());
+        List<TaskAopInfoVo> taskAopInfoVos = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 0).collect(Collectors.toList());
         for (TaskAopInfoVo taskAopInfoVo : taskAopInfoVos) {
             /**
              * 执行
