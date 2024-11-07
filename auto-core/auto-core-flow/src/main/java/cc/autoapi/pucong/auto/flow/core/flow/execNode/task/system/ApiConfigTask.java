@@ -52,7 +52,7 @@ public class ApiConfigTask extends AbstractTask {
             if (value == null && needValue) {
                 throw new RuntimeException("API必填参数为空：" + paramCode);
             }
-            if (value != null && value instanceof String && StringUtils.isBlank(value.toString())) {
+            if (value != null && needValue && value instanceof String && StringUtils.isBlank(value.toString())) {
                 throw new RuntimeException("API必填参数为空：" + paramCode);
             }
             execParamIn.setDateValue(value);
