@@ -16,6 +16,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 /**
  * @author pucong
@@ -89,7 +90,7 @@ public class ApiExecManager {
         // 创建实例信息
         String instanceId = UUID.uuid();
         // aop 前置执行
-        doAopBeforeExec(apiInfoPo.getUuid());
+        doAopBeforeExec(apiInfoPo.getUuid(), queryMap, headerMap, bodyMap);
         // 开始执行
         ProcessExecStart processExecStart = new ProcessExecStart(apiInfoPo.getUuid(), instanceId, queryMap, headerMap, bodyMap);
         ApiExecResult result = null;
@@ -107,18 +108,72 @@ public class ApiExecManager {
             throw new AutoFlowException(result.getErrorLog());
         }
         // aop 后置执行
-        doAopAfterExec(apiInfoPo.getUuid());
+        doAopAfterExec(apiInfoPo.getUuid(), queryMap, headerMap, bodyMap);
         return null;
     }
 
-    private void doAopAfterExec(String uuid) {
+    private void doAopAfterExec(String uuid,
+                                Map<String, Object> queryMap,
+                                Map<String, String> headerMap,
+                                Map<String, Object> bodyMap) {
         List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(uuid);
-        Stream<TaskAopInfoVo> taskAopInfoVoStream = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 1);
-
+        if (taskAopList == null) {
+            return;
+        }
+        List<TaskAopInfoVo> taskAopInfoVos = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 1).collect(Collectors.toList());
+        for (TaskAopInfoVo taskAopInfoVo : taskAopInfoVos) {
+            /**
+             * 执行
+             */
+            // 创建实例信息
+            String instanceId = UUID.uuid();
+            ProcessExecStart processExecStart = new ProcessExecStart(taskAopInfoVo.getApiId(), instanceId, queryMap, headerMap, bodyMap);
+            ApiExecResult result = null;
+            try {
+                result = processExecStart.start();
+            } catch (Exception e) {
+                log.error("执行服务异常: ", e);
+                throw new AutoFlowException("执行失败,", e.getMessage());
+            }
+            // 执行失败获取状态为false，则不继续执行
+            RunStatusEnum runStatus = result.getRunStatus();
+            if (runStatus == RunStatusEnum.执行成功) {
+                Object data = result.getData();
+                if (data instanceof JSONObject) {
+                    JSONObject data1 = (JSONObject) data;
+                    Boolean status = data1.getBoolean("status");
+                    if (status != null && !status) {
+                        throw new AutoFlowException("aop中断执行," + taskAopInfoVo.getAopName());
+                    }
+                }
+            } else if (runStatus == RunStatusEnum.执行失败) {
+                throw new AutoFlowException(result.getErrorLog());
+            }
+        }
     }
 
-    private void doAopBeforeExec(String uuid) {
+    private void doAopBeforeExec(String uuid,
+                                 Map<String, Object> queryMap,
+                                 Map<String, String> headerMap,
+                                 Map<String, Object> bodyMap) {
         List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(uuid);
-        Stream<TaskAopInfoVo> taskAopInfoVoStream = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 0);
+        if (taskAopList == null) {
+            return;
+        }
+        List<TaskAopInfoVo> taskAopInfoVos = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getAopPosition() == 0).collect(Collectors.toList());
+        for (TaskAopInfoVo taskAopInfoVo : taskAopInfoVos) {
+            /**
+             * 执行
+             */
+            // 创建实例信息
+            String instanceId = UUID.uuid();
+            ProcessExecStart processExecStart = new ProcessExecStart(taskAopInfoVo.getApiId(), instanceId, queryMap, headerMap, bodyMap);
+            try {
+                processExecStart.start();
+            } catch (Exception e) {
+                log.error("执行服务异常: ", e);
+                throw new AutoFlowException("执行失败,", e.getMessage());
+            }
+        }
     }
 }
