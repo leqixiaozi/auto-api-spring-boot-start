@@ -113,12 +113,6 @@ public class AopInfoManager {
         ProjectAopInfoPo projectAopInfoPoUpdate = ProjectAopInfoBeanConvert.INSTANCE.dto2do(dto);
         projectAopInfoPoUpdate.setUuid(id);
         Integer i = DatabaseUtils.updateAutoById("auto_flow_aop_info", projectAopInfoPoUpdate);
-
-        StringBuffer sqlBf = new StringBuffer();
-        sqlBf.append("delete from auto_flow_aop_rule where aop_id = ? ");
-        List<Object> params = new ArrayList<>();
-        params.add(id);
-        DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
         return i;
     }
 
