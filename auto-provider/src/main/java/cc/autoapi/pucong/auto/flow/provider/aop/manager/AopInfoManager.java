@@ -156,7 +156,7 @@ public class AopInfoManager {
         if (projectAopInfoById != null) {
             // 修改状态为启用
             StringBuffer sqlBf = new StringBuffer();
-            sqlBf.append("update auto_flow_aop_rule  set aop_status = 1 where uuid = ? ");
+            sqlBf.append("update auto_flow_aop_info set aop_status = 1 where uuid = ? ");
             List<Object> params = new ArrayList<>();
             params.add(aopId);
             DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
@@ -191,7 +191,7 @@ public class AopInfoManager {
         if (projectAopInfoById != null) {
             // 修改状态为禁用
             StringBuffer sqlBf = new StringBuffer();
-            sqlBf.append("update auto_flow_aop_rule  set aop_status = 0 where uuid = ? ");
+            sqlBf.append("update auto_flow_aop_info set aop_status = 0 where uuid = ? ");
             List<Object> params = new ArrayList<>();
             params.add(aopId);
             DatabaseUtils.execSql(params, sqlBf.toString(), Integer.class);
