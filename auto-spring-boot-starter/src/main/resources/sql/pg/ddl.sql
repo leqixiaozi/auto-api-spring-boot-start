@@ -203,7 +203,6 @@ create table if not exists auto_flow_aop_info (
     "aop_desc" text,
     "aop_position" int2 not null,
     "aop_status" int2 not null,
-    "sort_index" int2 not null,
     "create_by" varchar(64) not null,
     "create_time" timestamp(6) not null,
     primary key ("uuid")
@@ -213,7 +212,6 @@ comment on column auto_flow_aop_info."aop_name" is 'aop名称';
 comment on column auto_flow_aop_info."aop_desc" is '描述';
 comment on column auto_flow_aop_info."aop_position" is '类型 0前置执行 1后置执行';
 comment on column auto_flow_aop_info."aop_status" is '状态 0禁用 1启用';
-comment on column auto_flow_aop_info."sort_index" is '排序号';
 comment on column auto_flow_aop_info."api_id" is '执行的服务id';
 comment on column auto_flow_aop_info."create_by" is '创建人';
 comment on column auto_flow_aop_info."create_time" is '创建时间';

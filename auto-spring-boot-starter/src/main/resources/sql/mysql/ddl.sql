@@ -136,11 +136,10 @@ CREATE TABLE auto_flow_properties_info (
 create table if not exists auto_flow_aop_info (
     uuid varchar(64) not null COMMENT '主键',
     aop_name varchar(500) not null COMMENT 'aop名称',
-    design_json text COMMENT '描述',
+    api_id varchar(63) COMMENT '执行的服务id',
     aop_desc text COMMENT '类型 0前置执行 1后置执行',
     aop_position smallint not null COMMENT '状态 0禁用 1启用',
     aop_status smallint not null COMMENT '排序号',
-    sort_index smallint not null COMMENT '设计json数据',
     create_by varchar(64) not null COMMENT '创建人',
     create_time timestamp(6) not null COMMENT '创建时间',
     CONSTRAINT auto_flow_aop_info_pkey PRIMARY KEY (uuid)
