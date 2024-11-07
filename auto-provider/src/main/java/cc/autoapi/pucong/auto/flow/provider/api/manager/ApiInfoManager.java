@@ -20,7 +20,6 @@ import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.FileUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
-import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.api.ApiParamsPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
@@ -30,6 +29,7 @@ import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiParamsService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.AutoFlowAuthInterceptor;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceNodeService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
+import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.ApiInfoConvert;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiInfoAddDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiInfoTestExecDto;
@@ -219,8 +219,8 @@ public class ApiInfoManager {
             NodeTypeEnum nodeType = NodeTypeEnum.getItemByValue(taskNode.getNodeType());
             if (nodeType != null) {
                 if (nodeType == NodeTypeEnum.JAVA_SCRIPT ||
-                    nodeType == NodeTypeEnum.JS_SCRIPT ||
-                    nodeType == NodeTypeEnum.PYTHON_SCRIPT) {
+                        nodeType == NodeTypeEnum.JS_SCRIPT ||
+                        nodeType == NodeTypeEnum.PYTHON_SCRIPT) {
                     String nodeScript = taskNode.getNodeScript();
                     if (StringUtils.isBlank(nodeScript)) {
                         throw new AutoFlowException(String.format("脚本内容不能为空，节点名称：%s", taskNode.getNodeName()));
@@ -494,7 +494,7 @@ public class ApiInfoManager {
                     bodyMap.put(paramCode, dateValue1);
                     break;
                 case HEADER:
-                    headerMap.put(paramCode, dateValue1.toString());
+                    headerMap.put(paramCode, dateValue1 == null ? null : dateValue1.toString());
                     break;
                 default:
                     throw new RuntimeException("传入参数位置错误");
