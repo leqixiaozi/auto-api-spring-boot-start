@@ -220,6 +220,9 @@ public class AopInfoManager {
             ProjectAopFitterApiVo vo = new ProjectAopFitterApiVo();
             vo.setUuid(apiInfoPo.getUuid());
             vo.setNodeName(apiInfoPo.getApiName());
+            vo.setApiCode(apiInfoPo.getApiCode());
+            vo.setApiDesc(apiInfoPo.getApiDesc());
+            vo.setApiType(apiInfoPo.getApiType());
             vo.setNodeType(1);
             vo.setParentId(apiInfoPo.getGroupId());
             resules.add(vo);

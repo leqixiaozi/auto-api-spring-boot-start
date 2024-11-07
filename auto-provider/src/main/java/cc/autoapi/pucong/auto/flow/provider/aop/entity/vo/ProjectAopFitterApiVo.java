@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.provider.aop.entity.vo;
 
+import cc.autoapi.pucong.auto.flow.core.root.selfenum.ApiTypeEnum;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -20,9 +21,25 @@ public class ProjectAopFitterApiVo implements Serializable {
 
     private String nodeName;
 
-    private String parentId;
     /**
-     * 类型 0分类 1项目api
+     * 编码
+     */
+    private String apiCode;
+
+    /**
+     * 描述
+     */
+    private String apiDesc;
+
+    private String parentId;
+
+    /**
+     * 类型 0post 1get 2delete 3put
+     */
+    private ApiTypeEnum apiType;
+
+    /**
+     * 类型 0分类 1api
      */
     private Integer nodeType;
 }
