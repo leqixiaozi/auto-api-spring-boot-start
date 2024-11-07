@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.aop.manager;
 
 
+import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
 import cc.autoapi.pucong.auto.flow.persistence.po.aop.ProjectAopRulePo;
 import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.ProjectAopRuleBeanConvert;
@@ -53,6 +54,7 @@ public class AopRuleManager {
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int insertProjectAopRule(ProjectAopRuleInsertDto dto) {
         ProjectAopRulePo aopRulePo = ProjectAopRuleBeanConvert.INSTANCE.dto2do(dto);
+        aopRulePo.setUuid(UUID.uuid());
         aopRulePo.setCreateTime(new Date());
         Integer i = DatabaseUtils.saveAuto("auto_flow_aop_rule", aopRulePo);
         return i;
