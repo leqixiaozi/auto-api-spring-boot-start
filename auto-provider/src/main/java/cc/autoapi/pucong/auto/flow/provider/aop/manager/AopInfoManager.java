@@ -242,16 +242,21 @@ public class AopInfoManager {
     }
 
     public List<ApiInfoPo> getFitterApiListByAopId(String aopId, String execApiId) {
-        List<ApiInfoPo> resules = new ArrayList<>();
         ProjectAopInfoVo projectAopInfoById = getProjectAopInfoById(aopId);
         if (projectAopInfoById == null) {
             throw new AutoFlowException("传入参数错误");
         }
+        List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
+
+        List<ApiInfoPo> resules = getFitterApiListByAopId(aopId, execApiId, list);
+        return resules;
+    }
+
+    public List<ApiInfoPo> getFitterApiListByAopId(String aopId, String execApiId, List<ApiInfoPo> list) {
+        List<ApiInfoPo> resules = new ArrayList<>();
         // 查询规则
         List<ProjectAopRuleVo> projectAopRuleList = aopRuleManager.getProjectAopRuleList(aopId);
         List<ProjectAopRuleExecVo> ruleExecs = ProjectAopRuleBeanConvert.INSTANCE.vo2execVos(projectAopRuleList);
-
-        List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
 
         for (ApiInfoPo apiInfoPo : list) {
             if (execApiId.equals(apiInfoPo.getUuid())) {
@@ -270,5 +275,33 @@ public class AopInfoManager {
             }
         }
         return resules;
+    }
+
+    public void initPublishAop() {
+        ProjectAopInfoSelectDto dto = new ProjectAopInfoSelectDto();
+        dto.setAopStatus(1);
+        List<ProjectAopInfoVo> projectAopInfoList = getProjectAopInfoList(dto);
+        List<ApiInfoPo> list = apiInfoService.list(null, null, CommonBoolenEnum.是);
+
+        for (ProjectAopInfoVo aopInfoVo : projectAopInfoList) {
+            // 获取aop的可执行信息
+            List<ApiInfoPo> fitterApiListByAopId = getFitterApiListByAopId(aopInfoVo.getUuid(), aopInfoVo.getApiId(), list);
+            for (ApiInfoPo apiInfoPo : fitterApiListByAopId) {
+                List<TaskAopInfoVo> taskAopList = DataBus.getTaskAopList(apiInfoPo.getUuid());
+                if (taskAopList == null) {
+                    taskAopList = new ArrayList<>();
+                }
+                List<TaskAopInfoVo> collect = taskAopList.stream().filter(taskAopInfoVo -> taskAopInfoVo.getUuid().equals(aopInfoVo.getUuid())).collect(Collectors.toList());
+                if (collect.size() == 0) {
+                    TaskAopInfoVo taskAopInfoVo = new TaskAopInfoVo();
+                    taskAopInfoVo.setUuid(aopInfoVo.getUuid());
+                    taskAopInfoVo.setApiId(aopInfoVo.getApiId());
+                    taskAopInfoVo.setAopPosition(aopInfoVo.getAopPosition());
+                    taskAopInfoVo.setAopName(aopInfoVo.getAopName());
+                    taskAopList.add(taskAopInfoVo);
+                }
+                DataBus.setTaskAopList(apiInfoPo.getUuid(), taskAopList);
+            }
+        }
     }
 }

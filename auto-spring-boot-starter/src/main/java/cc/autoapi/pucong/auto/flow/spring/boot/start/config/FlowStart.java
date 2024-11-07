@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend.HttpTask;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.properties.PropertiesInfoService;
+import cc.autoapi.pucong.auto.flow.provider.aop.manager.AopInfoManager;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiHandler;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiNodeLogHandler;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
@@ -30,6 +31,9 @@ public class FlowStart implements ApplicationRunner, DisposableBean {
     private ApiInfoService apiInfoService;
 
     @Resource
+    private AopInfoManager aopInfoManager;
+
+    @Resource
     private ApiHandler apiHandler;
 
     @Resource
@@ -45,6 +49,7 @@ public class FlowStart implements ApplicationRunner, DisposableBean {
     public void run(ApplicationArguments args) throws Exception {
         // 初始化发布接口
         apiInfoService.initPublishApi();
+        aopInfoManager.initPublishAop();
         // 初始化执行处理器
         AutoFlow autoFlow = new AutoFlow();
         autoFlow.registry(apiHandler);
