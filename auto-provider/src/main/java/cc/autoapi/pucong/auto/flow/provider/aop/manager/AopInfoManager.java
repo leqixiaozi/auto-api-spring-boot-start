@@ -138,7 +138,7 @@ public class AopInfoManager {
         StringBuffer sqlBf2 = new StringBuffer();
         sqlBf2.append("delete from auto_flow_aop_rule where aop_id in (");
         for (int i = 0; i < ids.size(); i++) {
-            sqlBf.append("?,");
+            sqlBf2.append("?,");
         }
         sqlBf2.deleteCharAt(sqlBf2.length() - 1);
         sqlBf2.append(")");
