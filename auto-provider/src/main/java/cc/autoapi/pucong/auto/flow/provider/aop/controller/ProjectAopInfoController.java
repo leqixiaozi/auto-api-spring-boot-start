@@ -20,7 +20,7 @@ import java.util.List;
  * @create 2023-11-21
  */
 @RestController
-@RequestMapping("/business/project/projectAopInfo")
+@RequestMapping("/aopInfo")
 public class ProjectAopInfoController {
 
     @Autowired

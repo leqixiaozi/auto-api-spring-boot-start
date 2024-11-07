@@ -19,7 +19,7 @@ import java.util.List;
  * @create 2023-11-21
  */
 @RestController
-@RequestMapping("/business/project/projectAopRule")
+@RequestMapping("/aop/rule")
 public class ProjectAopRuleController {
 
     @Autowired
