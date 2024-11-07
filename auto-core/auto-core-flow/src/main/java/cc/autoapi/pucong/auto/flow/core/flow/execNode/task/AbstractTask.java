@@ -170,7 +170,7 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             if (dateValue == null && needValue) {
                 throw new RuntimeException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
             }
-            if (dateValue != null && dateValue instanceof String && StringUtils.isBlank(dateValue.toString())) {
+            if (dateValue != null && needValue && dateValue instanceof String && StringUtils.isBlank(dateValue.toString())) {
                 throw new RuntimeException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
             }
             // 转换数据类型
