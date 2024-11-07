@@ -26,6 +26,8 @@ public class ProjectAopInfoVo implements Serializable {
      */
     private String apiId;
 
+    private String apiName;
+
     private Integer aopPosition;
 
     private Integer aopStatus;

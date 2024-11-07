@@ -86,7 +86,11 @@ public class AopInfoManager {
         sqlBf.append("select * from auto_flow_aop_info where 1=1 and uuid = ?");
         params.add(id);
         ProjectAopInfoPo aopInfoPo = DatabaseUtils.execQueryOneSql(params, sqlBf.toString(), ProjectAopInfoPo.class);
+
+        // 查询api信息
+        ApiInfoPo byId = apiInfoService.getById(aopInfoPo.getApiId());
         ProjectAopInfoVo aopInfoVo = ProjectAopInfoBeanConvert.INSTANCE.do2vo(aopInfoPo);
+        aopInfoVo.setApiName(byId.getApiName());
         return aopInfoVo;
     }
 
