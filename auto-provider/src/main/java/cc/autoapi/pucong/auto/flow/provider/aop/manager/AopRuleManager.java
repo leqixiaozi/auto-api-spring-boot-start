@@ -6,7 +6,6 @@ import cc.autoapi.pucong.auto.flow.persistence.utils.jdbc.DatabaseUtils;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.ProjectAopRuleBeanConvert;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleInsertDto;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.dto.ProjectAopRuleUpdateDto;
-import cc.autoapi.pucong.auto.flow.provider.aop.entity.qo.ProjectAopRuleQo;
 import cc.autoapi.pucong.auto.flow.provider.aop.entity.vo.ProjectAopRuleVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +14,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 
@@ -53,6 +53,7 @@ public class AopRuleManager {
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     public int insertProjectAopRule(ProjectAopRuleInsertDto dto) {
         ProjectAopRulePo aopRulePo = ProjectAopRuleBeanConvert.INSTANCE.dto2do(dto);
+        aopRulePo.setCreateTime(new Date());
         Integer i = DatabaseUtils.saveAuto("auto_flow_aop_rule", aopRulePo);
         return i;
     }
