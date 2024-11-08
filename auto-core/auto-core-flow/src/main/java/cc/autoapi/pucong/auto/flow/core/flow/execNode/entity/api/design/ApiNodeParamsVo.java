@@ -51,6 +51,8 @@ public class ApiNodeParamsVo implements Serializable {
 
     private Boolean returnValue;
 
+    private Boolean isBreakParams;
+
     /**
      * 是否必填
      */

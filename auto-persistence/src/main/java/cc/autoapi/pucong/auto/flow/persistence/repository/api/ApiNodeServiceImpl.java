@@ -51,6 +51,7 @@ public class ApiNodeServiceImpl implements ApiNodeService {
             taskNodeParamOut.setParamCode(apiNodeParamsPo.getParamCode());
             taskNodeParamOut.setDateType(DataTypeEnum.getItemByValue(apiNodeParamsPo.getDateType()));
             taskNodeParamOut.setReturnValue(apiNodeParamsPo.getReturnValue());
+            taskNodeParamOut.setIsBreakParams(apiNodeParamsPo.getIsBreakParams());
             taskNodeParamOutList.add(taskNodeParamOut);
         }
         return taskNodeParamOutList;

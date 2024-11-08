@@ -33,4 +33,9 @@ public class TaskNodeParamOut implements Serializable {
      * 是否是流程返回值
      */
     private Boolean returnValue;
+
+    /**
+     * 是否循环结束
+     */
+    private Boolean isBreakParams;
 }

@@ -38,16 +38,17 @@ public class ExecParamOut implements Serializable {
      */
     private Boolean returnValue;
 
-    public ExecParamOut(NodeParamOut nodeParamOut) {
-        this.paramCode = nodeParamOut.getParamCode();
-        this.dateType = nodeParamOut.getDateType();
-    }
-    
+    /**
+     * 是否循环结束
+     */
+    private Boolean isBreakParams;
+
     public ExecParamOut(TaskNodeParamOut taskNodeParamOut) {
         this.uuid = taskNodeParamOut.getUuid();
         this.apiNodeId = taskNodeParamOut.getApiNodeId();
         this.paramCode = taskNodeParamOut.getParamCode();
         this.dateType = taskNodeParamOut.getDateType();
         this.returnValue = taskNodeParamOut.getReturnValue();
+        this.isBreakParams = taskNodeParamOut.getIsBreakParams();
     }
 }

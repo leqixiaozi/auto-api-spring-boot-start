@@ -1,16 +1,16 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -27,6 +27,7 @@ public class ForTask extends ProcessTask {
     private List<NodeParamIn> paramsIns;
     private List<NodeParamOut> paramsOuts;
     private Object forDataList;
+    private String paramsNameBreak;
 
     List<Object> forExecResultList = new ArrayList<>();
 
@@ -89,6 +90,14 @@ public class ForTask extends ProcessTask {
         } else {
             throw new RuntimeException("不支持的循环类型");
         }
+        // 获取中断参数
+        List<ExecParamOut> paramOutList = execNode.getParamOutList();
+        for (ExecParamOut execParamOut : paramOutList) {
+            Boolean breakParams = execParamOut.getIsBreakParams();
+            if (breakParams != null && breakParams) {
+                paramsNameBreak = execParamOut.getParamCode();
+            }
+        }
         forDeal();
     }
 
@@ -122,7 +131,10 @@ public class ForTask extends ProcessTask {
                     futureList.add(submit);
                 } else {
                     // 同步执行
-                    syncDealResult(submit);
+                    Boolean b = syncDealResult(submit);
+                    if (b) {
+                        break;
+                    }
                 }
             }
         } else if (forDataList instanceof JSONObject || forDataList instanceof Map) {
@@ -135,7 +147,10 @@ public class ForTask extends ProcessTask {
                     futureList.add(submit);
                 } else {
                     // 同步执行
-                    syncDealResult(submit);
+                    Boolean b = syncDealResult(submit);
+                    if (b) {
+                        break;
+                    }
                 }
             }
         } else if (forDataList instanceof String) {
@@ -149,7 +164,10 @@ public class ForTask extends ProcessTask {
                     futureList.add(submit);
                 } else {
                     // 同步执行
-                    syncDealResult(submit);
+                    Boolean b = syncDealResult(submit);
+                    if (b) {
+                        break;
+                    }
                 }
             }
         } else if (forDataList instanceof Integer) {
@@ -161,7 +179,10 @@ public class ForTask extends ProcessTask {
                     futureList.add(submit);
                 } else {
                     // 同步执行
-                    syncDealResult(submit);
+                    Boolean b = syncDealResult(submit);
+                    if (b) {
+                        break;
+                    }
                 }
             }
         } else {
@@ -169,15 +190,20 @@ public class ForTask extends ProcessTask {
         }
         // 需要等待所有子节点执行完成
         if (forAsync) {
+            Boolean b = false;
             for (Future<ApiExecResult> future : futureList) {
-                syncDealResult(future);
+                b = syncDealResult(future);
+                if (b) {
+                    // 尝试中断任务
+                    future.cancel(true);
+                }
             }
         }
         // 设置返回值
         setParamOutValue("result", forExecResultList);
     }
 
-    private void syncDealResult(Future<ApiExecResult> submit) {
+    private Boolean syncDealResult(Future<ApiExecResult> submit) {
         ApiExecResult result = null;
         try {
             result = submit.get(30, TimeUnit.SECONDS);
@@ -188,12 +214,37 @@ public class ForTask extends ProcessTask {
         RunStatusEnum runStatus = result.getRunStatus();
         if (runStatus == RunStatusEnum.执行成功) {
             Object data = result.getData();
-            Object parse = JSON.toJSON(data);
-
-            forExecResultList.add(parse);
+            if (data instanceof JSONObject) {
+                JSONObject parse = (JSONObject) data;
+                forExecResultList.add(parse);
+                if (paramsNameBreak != null) {
+                    Object o = parse.get(paramsNameBreak);
+                    if (o != null) {
+                        if (o instanceof Boolean && (Boolean) o) {
+                            return true;
+                        } else if (o instanceof Integer && (Integer) o > 0) {
+                            return true;
+                        } else if (o instanceof String) {
+                            String string = o.toString();
+                            if (string.equals("true")) {
+                                return true;
+                            } else {
+                                try {
+                                    int parseInt = Integer.parseInt(string);
+                                    if (parseInt > 0) {
+                                        return true;
+                                    }
+                                } catch (Exception e) {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         } else if (runStatus == RunStatusEnum.执行失败) {
             throw new RuntimeException(result.getErrorLog());
         }
+        return false;
     }
 
     /**

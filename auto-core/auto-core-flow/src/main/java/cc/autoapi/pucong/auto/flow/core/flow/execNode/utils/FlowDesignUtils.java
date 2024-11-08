@@ -129,12 +129,14 @@ public class FlowDesignUtils {
                         Boolean needValue = jsonObject.getBooleanValue("needValue");
                         String desc2 = jsonObject.getString("desc");
                         Boolean returnValue = jsonObject.getBooleanValue("returnValue");
+                        Boolean isBreakParams = jsonObject.getBooleanValue("isBreakParams");
                         ApiNodeParamsVo in = new ApiNodeParamsVo();
                         in.setApiNodeId(apiNode.getUuid());
                         in.setParamCode(paramCode);
                         in.setDateType(dateType);
                         in.setParamType(1);
                         in.setReturnValue(returnValue);
+                        in.setIsBreakParams(isBreakParams);
                         in.setNeedValue(needValue);
                         in.setParamDesc(desc2);
                         apiNodeParamsVoList.add(in);
