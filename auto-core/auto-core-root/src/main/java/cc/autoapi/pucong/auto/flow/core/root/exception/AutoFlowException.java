@@ -1,7 +1,5 @@
 package cc.autoapi.pucong.auto.flow.core.root.exception;
 
-import com.alibaba.fastjson2.JSON;
-
 /**
  * 自定义异常类
  */
@@ -23,7 +21,7 @@ public class AutoFlowException extends RuntimeException {
     }
 
     private static String getBusinessExceptionMessage(String code, String... args) {
-        return "code:" + code + ",args:" + JSON.toJSONString(args);
+        return code + "," + String.join(",", args);
     }
 
     public String getCode() {
