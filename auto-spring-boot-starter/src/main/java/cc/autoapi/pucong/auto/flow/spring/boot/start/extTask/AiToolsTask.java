@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSend
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend.AbstractExtendTask;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import com.alibaba.fastjson2.JSON;
@@ -115,10 +116,17 @@ public class AiToolsTask extends AbstractExtendTask {
         List<TaskNode> execNodeList = DataBus.getTaskNodeList(apiId);
         Map<String, TaskNode> execParamInHashMap = execNodeList.stream().collect(Collectors.toMap(TaskNode::getUuid, s -> s));
         for (String id : nextNodeIdList) {
-            TaskNode execNode1 = execParamInHashMap.get(id);
-            if (execNode1 != null) {
-                if (toolCallName.equals(execNode1.getNodeName())) {
+            TaskNode taskNode = execParamInHashMap.get(id);
+            if (taskNode != null) {
+                if (toolCallName.equals(taskNode.getNodeName())) {
+                    ExecNode execNode1 = new ExecNode(taskNode);
+                    if (NodeTypeEnum.FOR.getKey().equals(taskNode.getNodeType())) {
+                        execNode1 = new ExecNodeFor(taskNode);
+                    } else if (NodeTypeEnum.PROCESS.getKey().equals(taskNode.getNodeType())) {
+                        execNode1 = new ExecNodeProcess(taskNode);
+                    }
                     // 执行
+
                     // 获取结果
                 }
             }
