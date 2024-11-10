@@ -9,6 +9,7 @@ import cc.autoapi.pucong.auto.flow.provider.aop.manager.AopInfoManager;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiHandler;
 import cc.autoapi.pucong.auto.flow.provider.api.manager.ApiNodeLogHandler;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
+import cc.autoapi.pucong.auto.flow.spring.boot.start.extTask.AiToolsTask;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.boot.ApplicationArguments;
@@ -56,6 +57,7 @@ public class FlowStart implements ApplicationRunner, DisposableBean {
         autoFlow.registry(apiNodeLogHandler);
 
         TaskFactory.registerTask("HttpTask", HttpTask.class);
+        TaskFactory.registerTask("aiToolsTask", AiToolsTask.class);
         propertiesInfoService.initCache();
         // 初始化日志处理
         logManager.initLogDeal();
