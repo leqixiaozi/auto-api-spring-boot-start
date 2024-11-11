@@ -2,13 +2,13 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.StreamPublisher;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowThreadPoolUtils;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.StreamPublisher;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -84,7 +84,7 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
     }
 
     @Override
-    public String sendToAi( String question) {
+    public String sendToAi(String question) {
         String url = "https://gptgateway.transsion.com/api/azure/openai/chatCompletion";
 
         Map<String, Object> queryMap = new HashMap<>(16);
@@ -169,6 +169,10 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
         String res = response.body();
         if (status == 200) {
             JSONObject jsonObject = JSONObject.parseObject(res);
+            String resStatus = jsonObject.getString("status");
+            if (!"200".equals(resStatus)) {
+                throw new RuntimeException(jsonObject.getString("message"));
+            }
             JSONObject jsonObject1 = jsonObject.getJSONObject("data").getJSONArray("choices").getJSONObject(0).getJSONObject("message");
             return jsonObject1;
         }
@@ -176,7 +180,7 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
     }
 
     @Override
-    public IStreamSubscriber sendToAiStream( String question) {
+    public IStreamSubscriber sendToAiStream(String question) {
         String urlPath = "https://gptgateway.transsion.com/api/azure/openai/chatCompletion";
 
         Map<String, Object> queryMap = new HashMap<>(16);
