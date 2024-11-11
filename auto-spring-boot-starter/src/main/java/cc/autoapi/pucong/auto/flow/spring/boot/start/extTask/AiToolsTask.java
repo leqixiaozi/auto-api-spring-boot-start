@@ -205,7 +205,7 @@ public class AiToolsTask extends AbstractExtendTask {
                 JSONObject parameters = new JSONObject();
                 // 输入参数
                 parameters.put("type", "object");
-                JSONArray properties = new JSONArray();
+                JSONObject properties = new JSONObject();
                 JSONArray required = new JSONArray();
                 List<TaskNodeParamIn> taskNodeParamInList = execNode1.getTaskNodeParamInList();
                 for (TaskNodeParamIn taskNodeParamIn : taskNodeParamInList) {
@@ -216,12 +216,10 @@ public class AiToolsTask extends AbstractExtendTask {
                     if (needValue) {
                         required.add(paramCode);
                     }
-                    JSONObject property = new JSONObject();
                     JSONObject propertyValue = new JSONObject();
                     propertyValue.put("type", getToolsDataType(dateType));
                     propertyValue.put("description", paramDesc);
-                    property.put(paramCode, propertyValue);
-                    properties.add(property);
+                    properties.put(paramCode, propertyValue);
                 }
                 parameters.put("required", required);
                 parameters.put("properties", properties);
