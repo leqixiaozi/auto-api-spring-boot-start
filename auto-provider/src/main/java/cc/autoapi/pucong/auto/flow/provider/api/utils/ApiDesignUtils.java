@@ -44,7 +44,7 @@ public class ApiDesignUtils {
             JSONObject cellJson = (JSONObject) cell;
             String shape = cellJson.getString("shape");
             String id = cellJson.getString("id");
-            if (shape.equals("custom-vue-node") || shape.equals("custom-check-node")) {
+            if (shape.equals("custom-vue-node") || shape.equals("custom-check-node")|| shape.equals("custom-tools-node")) {
                 JSONObject data = cellJson.getJSONObject("data");
                 String parentId = cellJson.getString("parent");
                 String processId = data.getString("processId");
@@ -152,7 +152,7 @@ public class ApiDesignUtils {
                 }
                 list.add(sourceId);
                 list.add(targetId);
-            } else if (shape.equals("custom-vue-node") || shape.equals("custom-group-node") || shape.equals("custom-check-node")) {
+            } else if (shape.equals("custom-vue-node") || shape.equals("custom-tools-node") || shape.equals("custom-check-node")) {
                 JSONObject data = cellJson.getJSONObject("data");
                 JSONArray paramsIns = data.getJSONArray("paramsIns");
 

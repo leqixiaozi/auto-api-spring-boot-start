@@ -73,7 +73,7 @@ public class FlowDesignUtils {
                 nodeRelation.setNodeFromId(sourceCellId);
                 nodeRelation.setNodeToId(targetCellId);
                 addRelateList.add(nodeRelation);
-            } else if (shape.equals("custom-vue-node") || shape.equals("custom-check-node")) {
+            } else if (shape.equals("custom-vue-node") || shape.equals("custom-check-node") || shape.equals("custom-tools-node")) {
                 JSONObject data = cellJson.getJSONObject("data");
                 String processId = data.getString("processId");
                 Integer forDataType = data.getInteger("forDataType");
@@ -178,7 +178,7 @@ public class FlowDesignUtils {
                 }
                 list.add(sourceId);
                 list.add(targetId);
-            } else if (shape.equals("custom-vue-node") || shape.equals("custom-group-node") || shape.equals("custom-check-node")) {
+            } else if (shape.equals("custom-vue-node") || shape.equals("custom-tools-node") || shape.equals("custom-check-node")) {
                 JSONObject data = cellJson.getJSONObject("data");
                 JSONArray paramsIns = data.getJSONArray("paramsIns");
 
