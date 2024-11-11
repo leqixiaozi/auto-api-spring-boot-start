@@ -98,7 +98,7 @@ public class AiToolsTask extends AbstractExtendTask {
             JSONObject jsonObject1 = sendSendTool.sendToolsToAi(messages);
             return userTool(sendSendTool, jsonObject1);
         } else {
-            return "";
+            return jsonObject.getString("content");
         }
     }
 
