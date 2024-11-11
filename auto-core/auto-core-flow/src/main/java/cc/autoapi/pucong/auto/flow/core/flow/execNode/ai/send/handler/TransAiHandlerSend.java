@@ -144,6 +144,7 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
         Map<String, Object> bodyMap = new HashMap<>(16);
         bodyMap.put("messages", msgArrays);
         bodyMap.put("temperature", 0.2);
+        bodyMap.put("toolChoice", "auto");
 
         if (getTools() != null) {
             bodyMap.put("tools", getTools());
