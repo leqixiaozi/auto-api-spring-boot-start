@@ -83,8 +83,6 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             // 设置节点状态
             execNode.setNodeExecResultIgnore();
         } else {
-            // 设置并校验参数值
-            checkAndSetParamsValue();
             // 前置执行
             preHandle();
             // 执行

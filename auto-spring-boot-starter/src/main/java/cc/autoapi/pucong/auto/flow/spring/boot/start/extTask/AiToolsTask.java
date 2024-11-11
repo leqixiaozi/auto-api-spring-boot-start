@@ -2,21 +2,32 @@ package cc.autoapi.pucong.auto.flow.spring.boot.start.extTask;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDto;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.log.LogNodeHandlerMsgDto;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecLogPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.LogLevelTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend.AbstractExtendTask;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+@Slf4j
 public class AiToolsTask extends AbstractExtendTask {
 
     private List<NodeParamIn> paramsIns;
@@ -83,7 +94,7 @@ public class AiToolsTask extends AbstractExtendTask {
                 JSONObject toolCallJson = (JSONObject) toolCall;
                 String id = toolCallJson.getString("id");
                 String toolCallName = toolCallJson.getJSONObject("function").getString("name");
-                JSONArray toolCallArguments = toolCallJson.getJSONObject("function").getJSONArray("arguments");
+                JSONObject toolCallArguments = toolCallJson.getJSONObject("function").getJSONObject("arguments");
                 // 执行工具
                 JSONObject toolsResult = runResult(toolCallName, toolCallArguments);
                 // 设置结果
@@ -102,7 +113,10 @@ public class AiToolsTask extends AbstractExtendTask {
         }
     }
 
-    private JSONObject runResult(String toolCallName, JSONArray toolCallArguments) {
+    private JSONObject runResult(String toolCallName, JSONObject toolCallArguments) {
+        ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
+        ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
+        String instanceId = getInstanceId();
         JSONObject result = new JSONObject();
         //执行工具组件
         ExecNode execNode = getExecNode();
@@ -125,9 +139,43 @@ public class AiToolsTask extends AbstractExtendTask {
                     } else if (NodeTypeEnum.PROCESS.getKey().equals(taskNode.getNodeType())) {
                         execNode1 = new ExecNodeProcess(taskNode);
                     }
+                    AbstractTask task = TaskFactory.getTask(execNode1.getNodeType());
+                    task.setApiId(apiId);
+                    task.setInstanceId(instanceId);
+                    task.setExecNode(execNode1);
+                    // 设置输入参数
+                    List<ExecParamIn> paramInList = execNode1.getParamInList();
+                    for (ExecParamIn execParamIn : paramInList) {
+                        String paramCode = execParamIn.getParamCode();
+                        DataTypeEnum dateType = execParamIn.getDateType();
+                        // 获取参数值
+                        Object dateValue = toolCallArguments.get(paramCode);
+                        // 转换数据类型
+                        execParamIn.setDateValue(DataValueUtils.transDataType(paramCode, dateType, dateValue));
+                    }
+                    nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, execNode1.getUuid()));
                     // 执行
-
+                    try {
+                        task.run();
+                        // 成功通知
+                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId, false));
+                    } catch (Exception e) {
+                        String stackTrace = ExceptionUtils.getStackTrace(e);
+                        String logContent = String.format("节点执行失败,api实例id：%s，节点名称:%s,\r error: %s", instanceId, execNode.getNodeName(), stackTrace);
+                        log.error(logContent, e);
+                        apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
+                        apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
+                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, execNode1.getUuid()));
+                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode1.getUuid(), LogLevelTypeEnum.ERROR, logContent));
+                        execNode.setNodeExecResultError(logContent);
+                    }
                     // 获取结果
+                    List<ExecParamOut> paramOutList = execNode1.getParamOutList();
+                    for (ExecParamOut execParamOut : paramOutList) {
+                        Object dataValue = execParamOut.getDateValue();
+                        String paramCode = execParamOut.getParamCode();
+                        result.put(paramCode, dataValue);
+                    }
                 }
             }
         }

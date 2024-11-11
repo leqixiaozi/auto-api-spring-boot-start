@@ -65,7 +65,6 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         }
         ProcessExecApiPublish apiPublish = DataBus.getApiPublish();
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
-        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, nodeId));
 
         List<TaskNode> taskNodeList = DataBus.getTaskNodeList(apiId);
         TaskNode taskNode = taskNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().get();
@@ -92,6 +91,12 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         task.setExecNode(execNode);
 
         try {
+            // 设置并校验参数值
+            if (!isIgnore) {
+                task.checkAndSetParamsValue();
+            }
+            // 设置为开始执行状态
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, nodeId));
             task.handle();
             // 成功通知
             nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId, isIgnore));
