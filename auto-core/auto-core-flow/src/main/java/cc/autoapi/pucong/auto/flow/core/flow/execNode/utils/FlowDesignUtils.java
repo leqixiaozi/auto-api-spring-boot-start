@@ -1,10 +1,10 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.utils;
 
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeParamsVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeRelationVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeVo;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
@@ -65,6 +65,8 @@ public class FlowDesignUtils {
                     nodeRelation.setRelationType(3);
                 } else if ("right-port-false".equals(port)) {
                     nodeRelation.setRelationType(4);
+                } else if ("right-port-tool".equals(port)) {
+                    nodeRelation.setRelationType(2);
                 } else {
                     nodeRelation.setRelationType(0);
                 }
