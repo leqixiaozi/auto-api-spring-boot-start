@@ -137,7 +137,8 @@ public class AiToolsTask extends AbstractExtendTask {
         for (String id : nextNodeIdList) {
             TaskNode taskNode = execParamInHashMap.get(id);
             if (taskNode != null) {
-                if (toolCallName.equals(taskNode.getNodeName())) {
+                String nodeName = taskNode.getNodeName();
+                if (toolCallName.equals(getPinYin(nodeName))) {
                     ExecNode execNode1 = new ExecNode(taskNode);
                     if (NodeTypeEnum.FOR.getKey().equals(taskNode.getNodeType())) {
                         execNode1 = new ExecNodeFor(taskNode);
