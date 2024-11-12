@@ -6,7 +6,7 @@
 使用[样例地址](https://gitee.com/pucong/auto-flow-springboot-demo)
 
 ### 系统登录
-![log.png](data%2Fimg%2Flog.png)
+![login.png](data%2Fimg%2Flogin.png)
 登录默认用户名密码：admin/123456
 
 ### 服务管理
