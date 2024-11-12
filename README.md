@@ -5,6 +5,8 @@
 
 使用[样例地址](https://gitee.com/pucong/auto-flow-springboot-demo)
 
+![design.jpg](data%2Fimg%2Fdesign.jpg)
+
 ### 实现方式：
 
 发布订阅+任务工厂+动态脚本
@@ -42,7 +44,7 @@ vue2+x6
 <dependency>
     <groupId>cc.autoapi.pucong.auto.flow</groupId>
     <artifactId>auto-flow-spring-boot-starter</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.7</version>
 </dependency>
 ```
 
