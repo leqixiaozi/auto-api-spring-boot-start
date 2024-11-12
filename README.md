@@ -29,9 +29,11 @@
 
 #### 后端
 
-springboot+mybatis-plus
+springboot+jdbc
 
 JAVA8
+
+支持多种主流数据源，包含mysql、postgresql等等
 
 #### 前端
 vue2+x6
@@ -64,7 +66,7 @@ vue2+x6
 
 application.yml 配置说明
 ```
-#auto flow编排系统配置信息
+#auto flow编排系统配置信息，不配置则使用默认值
 auto-flow:
   ai-config:
     # kimi ai key
