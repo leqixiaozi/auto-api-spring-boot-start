@@ -64,6 +64,9 @@ vue2+x6
 </dependency>
 ```
 
+启动后，点击地址打开访问页面：
+![startPrint.png](data%2Fimg%2FstartPrint.png)
+
 application.yml 配置说明
 ```
 #auto flow编排系统配置信息，不配置则使用默认值
