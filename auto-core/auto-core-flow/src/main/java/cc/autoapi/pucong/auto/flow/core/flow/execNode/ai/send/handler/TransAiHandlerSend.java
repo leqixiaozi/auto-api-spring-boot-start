@@ -171,7 +171,7 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
         String res = response.body();
         if (status == 200) {
             JSONObject jsonObject = JSONObject.parseObject(res);
-            String resStatus = jsonObject.getString("status");
+            String resStatus = jsonObject.getString("code");
             if (!"200".equals(resStatus)) {
                 throw new AutoDesignException(jsonObject.getString("message"));
             }

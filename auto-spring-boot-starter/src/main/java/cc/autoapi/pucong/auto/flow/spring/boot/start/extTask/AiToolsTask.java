@@ -16,11 +16,15 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend.AbstractExtendTask;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
-import cn.hutool.extra.pinyin.PinyinUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
+import net.sourceforge.pinyin4j.PinyinHelper;
+import net.sourceforge.pinyin4j.format.HanyuPinyinCaseType;
+import net.sourceforge.pinyin4j.format.HanyuPinyinOutputFormat;
+import net.sourceforge.pinyin4j.format.HanyuPinyinToneType;
+import net.sourceforge.pinyin4j.format.HanyuPinyinVCharType;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.util.ArrayList;
@@ -233,7 +237,28 @@ public class AiToolsTask extends AbstractExtendTask {
     }
 
     private String getPinYin(String nodeName) {
-        String pinyin = PinyinUtil.getPinyin(nodeName, "");
+        StringBuilder pinyinSbf = new StringBuilder();
+        HanyuPinyinOutputFormat format = new HanyuPinyinOutputFormat();
+        format.setCaseType(HanyuPinyinCaseType.LOWERCASE);
+        format.setToneType(HanyuPinyinToneType.WITHOUT_TONE);
+        format.setVCharType(HanyuPinyinVCharType.WITH_V);
+
+        char[] input = nodeName.trim().toCharArray();
+        try {
+            for (char c : input) {
+                // 如果是汉字，则转换为拼音
+                if (Character.toString(c).matches("[\\u4E00-\\u9FA5]+")) {
+                    String[] temp = PinyinHelper.toHanyuPinyinStringArray(c, format);
+                    pinyinSbf.append(temp[0]);
+                } else {
+                    // 非汉字字符直接添加
+                    pinyinSbf.append(c);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        String pinyin = pinyinSbf.toString().trim();
         int end = pinyin.length() > 100 ? 100 : pinyin.length();
         pinyin = pinyin.substring(0, end);
         return pinyin;
