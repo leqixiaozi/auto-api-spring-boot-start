@@ -19,6 +19,8 @@ public class LogNodeHandlerMsgDto extends PublishMsg implements Serializable {
 
     private String nodeId;
 
+    private String instanceNodeId;
+
     private LogLevelTypeEnum logLevel;
 
     private String logContent;
@@ -31,42 +33,46 @@ public class LogNodeHandlerMsgDto extends PublishMsg implements Serializable {
 
     }
 
-    public static LogNodeHandlerMsgDto log(String apiId, String instanceId, String nodeId, LogLevelTypeEnum logLevel, String logContent) {
+    public static LogNodeHandlerMsgDto log(String apiId, String instanceId, String nodeId, String instanceNodeId, LogLevelTypeEnum logLevel, String logContent) {
         LogNodeHandlerMsgDto msg = new LogNodeHandlerMsgDto();
         msg.setApiId(apiId);
         msg.setInstanceId(instanceId);
         msg.setNodeId(nodeId);
+        msg.setInstanceNodeId(instanceNodeId);
         msg.setLogLevel(logLevel);
         msg.setLogContent(logContent);
         msg.setCreateTime(new Date());
         return msg;
     }
 
-    public static LogNodeHandlerMsgDto start(String apiId, String instanceId, String nodeId) {
+    public static LogNodeHandlerMsgDto start(String apiId, String instanceId, String nodeId, String instanceNodeId) {
         LogNodeHandlerMsgDto msg = new LogNodeHandlerMsgDto();
         msg.setApiId(apiId);
         msg.setRunStatus(RunStatusEnum.执行中);
         msg.setInstanceId(instanceId);
         msg.setNodeId(nodeId);
+        msg.setInstanceNodeId(instanceNodeId);
         msg.setCreateTime(new Date());
         return msg;
     }
 
-    public static LogNodeHandlerMsgDto ok(String apiId, String instanceId, String nodeId, Boolean isIgnore) {
+    public static LogNodeHandlerMsgDto ok(String apiId, String instanceId, String nodeId, String instanceNodeId, Boolean isIgnore) {
         LogNodeHandlerMsgDto msg = new LogNodeHandlerMsgDto();
         msg.setApiId(apiId);
         msg.setRunStatus(isIgnore ? RunStatusEnum.已跳过 : RunStatusEnum.执行成功);
         msg.setInstanceId(instanceId);
         msg.setNodeId(nodeId);
+        msg.setInstanceNodeId(instanceNodeId);
         msg.setCreateTime(new Date());
         return msg;
     }
 
-    public static LogNodeHandlerMsgDto error(String apiId, String instanceId, String nodeId) {
+    public static LogNodeHandlerMsgDto error(String apiId, String instanceId, String nodeId, String instanceNodeId) {
         LogNodeHandlerMsgDto msg = new LogNodeHandlerMsgDto();
         msg.setApiId(apiId);
         msg.setInstanceId(instanceId);
         msg.setNodeId(nodeId);
+        msg.setInstanceNodeId(instanceNodeId);
         msg.setLogLevel(LogLevelTypeEnum.ERROR);
         msg.setRunStatus(RunStatusEnum.执行失败);
         msg.setCreateTime(new Date());

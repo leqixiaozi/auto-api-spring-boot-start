@@ -41,7 +41,7 @@ public class ApiNodeLogHandler extends ISubscriberAbstract<LogNodeHandlerMsgDto>
         // 使用公平锁
         try {
             lock.lock();
-            apiInstanceNodeService.updateNodeStatus(message.getApiId(), message.getInstanceId(), message.getNodeId(), runStatus, message.getCreateTime());
+            apiInstanceNodeService.updateNodeStatus(message.getApiId(), message.getInstanceId(), message.getNodeId(), message.getInstanceNodeId(), runStatus, message.getCreateTime());
         } finally {
             lock.unlock();
         }

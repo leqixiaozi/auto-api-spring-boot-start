@@ -28,7 +28,7 @@ import java.util.List;
 public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
 
     @Override
-    public void updateNodeStatus(String apiId, String instanceId, String nodeId, RunStatusEnum runStatus, Date createTime) {
+    public void updateNodeStatus(String apiId, String instanceId, String nodeId, String instanceNodeId, RunStatusEnum runStatus, Date createTime) {
         ApiInstanceNodePo apiInstanceNodePo = null;
         apiInstanceNodePo = getOne(instanceId, nodeId);
         if (apiInstanceNodePo == null) {
@@ -52,7 +52,7 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
         }
         if (runStatus != null) {
             if (runStatus == RunStatusEnum.执行中) {
-                ExecNode execNodeById = getExecNodeById(instanceId, nodeId);
+                ExecNode execNodeById = getExecNodeById(instanceId, instanceNodeId);
                 List<ExecParamIn> paramInList = execNodeById.getParamInList();
                 JSONObject jsonObject = new JSONObject();
                 for (ExecParamIn execParamIn : paramInList) {
@@ -69,7 +69,7 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
                 ApiInstanceNodePo update = new ApiInstanceNodePo();
                 update.setUuid(apiInstanceNodePo.getUuid());
                 if (runStatus == RunStatusEnum.执行成功) {
-                    ExecNode execNodeById = getExecNodeById(instanceId, nodeId);
+                    ExecNode execNodeById = getExecNodeById(instanceId, instanceNodeId);
                     List<ExecParamOut> paramOutList = execNodeById.getParamOutList();
                     JSONObject jsonObject = new JSONObject();
                     for (ExecParamOut execParamOut : paramOutList) {
@@ -180,9 +180,9 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
         return apiInstanceNodePo;
     }
 
-    public ExecNode getExecNodeById(String instanceId, String nodeId) {
+    public ExecNode getExecNodeById(String instanceId, String instanceNodeId) {
         List<ExecNode> execNodeList = DataBus.getExecNodeList(instanceId);
-        ExecNode execNode1ById = execNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().orElse(null);
+        ExecNode execNode1ById = execNodeList.stream().filter(node -> node.getInstanceNodeId().equals(instanceNodeId)).findFirst().orElse(null);
         return execNode1ById;
     }
 }

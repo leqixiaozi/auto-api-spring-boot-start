@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
+import cn.hutool.core.lang.UUID;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -23,6 +24,8 @@ public class ExecNode implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String uuid;
+
+    private String instanceNodeId;
 
     private String nodeName;
     /**
@@ -50,6 +53,7 @@ public class ExecNode implements Serializable {
 
     public ExecNode(TaskNode taskNode) {
         this.uuid = taskNode.getUuid();
+        this.instanceNodeId = UUID.fastUUID().toString();
         this.nodeName = taskNode.getNodeName();
         this.nodeTag = taskNode.getNodeTag();
         this.nodeType = taskNode.getNodeType();

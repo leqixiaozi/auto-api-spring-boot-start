@@ -13,7 +13,7 @@ import java.util.List;
  */
 public interface ApiInstanceNodeService {
 
-    void updateNodeStatus(String apiId, String instanceId, String nodeId, RunStatusEnum runStatus, Date createTime);
+    void updateNodeStatus(String apiId, String instanceId, String nodeId, String instanceNodeId, RunStatusEnum runStatus, Date createTime);
 
     void appendApiNodeLog(String apiInstanceId, String apiNodeInstanceId, String logContent);
 

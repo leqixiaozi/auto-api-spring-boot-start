@@ -57,7 +57,9 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         if (isIgnore) {
             List<ExecNode> parentNodeList = getParentNodeList(apiId, instanceId, nodeId);
             for (ExecNode parentNode : parentNodeList) {
-                if (!parentNode.getIsIgnore() && !parentNode.getNodeType().equals(NodeTypeEnum.SWITCH.getKey())) {
+                if (!parentNode.getIsIgnore()
+                        && !parentNode.getNodeType().equals(NodeTypeEnum.SWITCH.getKey())
+                        && !parentNode.getNodeType().equals("aiToolsTask")) {
                     isIgnore = false;
                     break;
                 }
@@ -70,8 +72,8 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
         TaskNode taskNode = taskNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().get();
         if (taskNode == null) {
             String logContent = String.format("未找到执行节点,instanceId:{},nodeId:{}", instanceId, nodeId);
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId));
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, LogLevelTypeEnum.ERROR, logContent));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId, null));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, null, LogLevelTypeEnum.ERROR, logContent));
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
             return;
@@ -96,18 +98,18 @@ public class ProcessExecNodeHandler extends ISubscriberAbstract<NodeHandlerMsgDt
                 task.checkAndSetParamsValue();
             }
             // 设置为开始执行状态
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, nodeId));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, nodeId, execNode.getInstanceNodeId()));
             task.handle();
             // 成功通知
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId, isIgnore));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId, execNode.getInstanceNodeId(), isIgnore));
         } catch (Exception e) {
             String stackTrace = ExceptionUtils.getStackTrace(e);
             String logContent = String.format("节点执行失败,api实例id：%s，节点名称:%s,\r error: %s", instanceId, execNode.getNodeName(), stackTrace);
             log.error(logContent, e);
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
             apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId));
-            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, LogLevelTypeEnum.ERROR, logContent));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, nodeId, execNode.getInstanceNodeId()));
+            nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, execNode.getInstanceNodeId(), LogLevelTypeEnum.ERROR, logContent));
             execNode.setNodeExecResultError(logContent);
         }
     }

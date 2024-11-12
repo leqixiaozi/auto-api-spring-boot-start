@@ -145,6 +145,7 @@ public class AiToolsTask extends AbstractExtendTask {
                     } else if (NodeTypeEnum.PROCESS.getKey().equals(taskNode.getNodeType())) {
                         execNode1 = new ExecNodeProcess(taskNode);
                     }
+                    DataBus.addExecNodeList(instanceId, execNode1);
                     AbstractTask task = TaskFactory.getTask(execNode1.getNodeType());
                     task.setApiId(apiId);
                     task.setInstanceId(instanceId);
@@ -159,20 +160,20 @@ public class AiToolsTask extends AbstractExtendTask {
                         // 转换数据类型
                         execParamIn.setDateValue(DataValueUtils.transDataType(paramCode, dateType, dateValue));
                     }
-                    nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, execNode1.getUuid()));
+                    nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, execNode1.getUuid(), execNode1.getInstanceNodeId()));
                     // 执行
                     try {
                         task.run();
                         // 成功通知
-                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, nodeId, false));
+                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.ok(apiId, instanceId, execNode1.getUuid(), execNode1.getInstanceNodeId(), false));
                     } catch (Exception e) {
                         String stackTrace = ExceptionUtils.getStackTrace(e);
                         String logContent = String.format("节点执行失败,api实例id：%s，节点名称:%s,\r error: %s", instanceId, execNode.getNodeName(), stackTrace);
                         log.error(logContent, e);
                         apiPublish.publicMessageByAsync(ApiHandlerMsgDto.error(apiId, instanceId, logContent));
                         apiPublish.publicMessageByAsync(ApiHandlerMsgDto.log(apiId, instanceId, LogLevelTypeEnum.ERROR, logContent));
-                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, execNode1.getUuid()));
-                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode1.getUuid(), LogLevelTypeEnum.ERROR, logContent));
+                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.error(apiId, instanceId, execNode1.getUuid(), execNode1.getInstanceNodeId()));
+                        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode1.getUuid(), execNode1.getInstanceNodeId(), LogLevelTypeEnum.ERROR, logContent));
                         execNode.setNodeExecResultError(logContent);
                     }
                     // 获取结果
@@ -286,15 +287,17 @@ public class AiToolsTask extends AbstractExtendTask {
     @Override
     public List<TaskNode> fitterNextPublishNode(List<TaskNode> nextNodeList) {
         List<TaskNodeRelation> taskNodeRelationList = DataBus.getTaskNodeRelationList(getApiId());
-        TaskNodeRelation relation = taskNodeRelationList.stream().filter(item -> {
+        List<TaskNodeRelation> collect = taskNodeRelationList.stream().filter(item -> {
             return item.getRelationType() == 0 && item.getNodeFromId().equals(getExecNode().getUuid());
-        }).findFirst().orElse(null);
+        }).collect(Collectors.toList());
         List<TaskNode> nextNodes = new ArrayList<>();
-        if (relation != null) {
-            String nextNodeId = relation.getNodeToId();
-            for (TaskNode taskNode : nextNodeList) {
-                if (nextNodeId.equals(taskNode.getUuid())) {
-                    nextNodes.add(taskNode);
+        if (collect.size() > 0) {
+            for (TaskNodeRelation relation : collect) {
+                String nextNodeId = relation.getNodeToId();
+                for (TaskNode taskNode : nextNodeList) {
+                    if (nextNodeId.equals(taskNode.getUuid())) {
+                        nextNodes.add(taskNode);
+                    }
                 }
             }
         }
