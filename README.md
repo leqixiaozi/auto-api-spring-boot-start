@@ -5,7 +5,21 @@
 
 使用[样例地址](https://gitee.com/pucong/auto-flow-springboot-demo)
 
+### 系统登录
+![log.png](data%2Fimg%2Flog.png)
+登录默认用户名密码：admin/123456
+
+### 服务管理
+![apis.png](data%2Fimg%2Fapis.png)
+
+### 编排设计
 ![design.jpg](data%2Fimg%2Fdesign.jpg)
+
+### aop设置
+![aop.png](data%2Fimg%2Faop.png)
+
+### 日志查阅
+![log.png](data%2Fimg%2Flog.png)
 
 ### 实现方式：
 
