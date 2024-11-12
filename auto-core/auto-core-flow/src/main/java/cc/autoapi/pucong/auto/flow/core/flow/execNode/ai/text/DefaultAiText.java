@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.text;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.TransAiHandlerSend;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.AiTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
@@ -31,7 +32,7 @@ public class DefaultAiText extends AbstractAiText {
     public String getText(String desc, String content) {
         AbstractAiSendSendTool aiSendSendTool = getAiSendSendTool();
         if (aiSendSendTool == null) {
-            throw new RuntimeException("aiSendSendTool is null");
+            throw new AutoDesignException("aiSendSendTool is null");
         }
         AiTypeEnum aiType = AiTypeEnum.生成text内容;
         String promptFromJsonFile = AiJsonUtils.getPromptFromJsonFile(aiType);

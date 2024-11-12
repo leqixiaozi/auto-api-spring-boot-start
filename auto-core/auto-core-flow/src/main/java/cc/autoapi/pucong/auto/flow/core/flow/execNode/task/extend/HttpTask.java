@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import cn.hutool.http.HttpRequest;
@@ -142,7 +143,7 @@ public class HttpTask extends AbstractExtendTask {
                     .contentType(contentType)
                     .execute();
         } else {
-            throw new RuntimeException("API 请求类型设置错误，请重新检查url信息");
+            throw new AutoDesignException("API 请求类型设置错误，请重新检查url信息");
         }
         int status = response.getStatus();
         String res = response.body();
@@ -159,7 +160,7 @@ public class HttpTask extends AbstractExtendTask {
             HashMap map = JSONObject.parseObject(jsonString, HashMap.class);
             return map;
         } catch (Exception e) {
-            throw new RuntimeException("HTTP接口，传入参数JSON格式错误，请检查");
+            throw new AutoDesignException("HTTP接口，传入参数JSON格式错误，请检查");
         }
     }
 
@@ -172,7 +173,7 @@ public class HttpTask extends AbstractExtendTask {
             HashMap map = JSONObject.parseObject(jsonString, HashMap.class);
             return map;
         } catch (Exception e) {
-            throw new RuntimeException("HTTP接口，传入参数JSON格式错误，请检查");
+            throw new AutoDesignException("HTTP接口，传入参数JSON格式错误，请检查");
         }
     }
 

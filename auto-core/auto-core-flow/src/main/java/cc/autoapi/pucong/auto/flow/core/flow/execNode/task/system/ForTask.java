@@ -4,6 +4,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
@@ -52,7 +53,7 @@ public class ForTask extends ProcessTask {
         if (forDataType == 1) {
             String paramValueId = JSONArray.parseArray(forValue).getString(1);
             if (StringUtils.isBlank(paramValueId)) {
-                throw new RuntimeException("for循环参数值错误");
+                throw new AutoDesignException("for循环参数值错误");
             }
             // 获取值
             List<TaskNodeParamOut> taskNodeParamsOutList = DataBus.getTaskNodeParamsOutList(getApiId());
@@ -75,7 +76,7 @@ public class ForTask extends ProcessTask {
             String propertyCode = com.alibaba.fastjson2.JSONArray.parseArray(forValue).getString(1);
             PropertiesVo property = DataBus.getProperty(propertyCode);
             if (property == null) {
-                throw new RuntimeException("for循环参数值错误");
+                throw new AutoDesignException("for循环参数值错误");
             }
             dateValue = property.getPropertiesValue();
         }
@@ -88,7 +89,7 @@ public class ForTask extends ProcessTask {
                 dateValue instanceof String) {
             forDataList = dateValue;
         } else {
-            throw new RuntimeException("不支持的循环类型");
+            throw new AutoDesignException("不支持的循环类型");
         }
         // 获取中断参数
         List<ExecParamOut> paramOutList = execNode.getParamOutList();
@@ -186,7 +187,7 @@ public class ForTask extends ProcessTask {
                 }
             }
         } else {
-            throw new RuntimeException("不支持的循环类型");
+            throw new AutoDesignException("不支持的循环类型");
         }
         // 需要等待所有子节点执行完成
         if (forAsync) {
@@ -209,7 +210,7 @@ public class ForTask extends ProcessTask {
             result = submit.get(30, TimeUnit.SECONDS);
         } catch (Exception e) {
             log.error("执行子流程异常: ", e);
-            throw new RuntimeException("执行子流程异常:" + e.getMessage());
+            throw new AutoDesignException("执行子流程异常:" + e.getMessage());
         }
         RunStatusEnum runStatus = result.getRunStatus();
         if (runStatus == RunStatusEnum.执行成功) {
@@ -242,7 +243,7 @@ public class ForTask extends ProcessTask {
                 }
             }
         } else if (runStatus == RunStatusEnum.执行失败) {
-            throw new RuntimeException(result.getErrorLog());
+            throw new AutoDesignException(result.getErrorLog());
         }
         return false;
     }

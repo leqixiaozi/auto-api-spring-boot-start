@@ -4,6 +4,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDt
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeHandlerMsgDto;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.TaskNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecNodePublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
@@ -48,7 +49,7 @@ public class ProcessExecStart implements ProcessExecInterface {
         Assert.notBlank(instanceId);
         List<TaskNode> taskNodeList = DataBus.getTaskNodeList(apiId);
         if (taskNodeList == null || taskNodeList.size() == 0) {
-            throw new RuntimeException("该服务未发布,apiId: " + apiId);
+            throw new AutoDesignException("该服务未发布,apiId: " + apiId);
         }
     }
 

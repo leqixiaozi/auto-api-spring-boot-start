@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.provider.properties.manager;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.root.utils.AESEncryptUtil;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
 import cc.autoapi.pucong.auto.flow.persistence.po.properties.PropertiesInfoPo;
@@ -56,7 +57,7 @@ public class PropertiesInfoManager {
         // 校验编码是否重复
         long count = propertiesInfoService.getCountByCode(dto.getPropertiesCode());
         if (count > 0) {
-            throw new RuntimeException("编码重复");
+            throw new AutoDesignException("编码重复");
         }
         PropertiesInfoPo propertiesInfo = PropertiesInfoConvert.INSTANCE.dto2po(dto);
         String id = UUID.uuid();
@@ -77,7 +78,7 @@ public class PropertiesInfoManager {
         // 校验编码是否重复
         long count = propertiesInfoService.getCountByCode(id, dto.getPropertiesCode());
         if (count > 0) {
-            throw new RuntimeException("编码重复");
+            throw new AutoDesignException("编码重复");
         }
         PropertiesInfoPo byId = propertiesInfoService.getById(id);
         PropertiesInfoPo propertiesInfoUpdate = PropertiesInfoConvert.INSTANCE.dto2po(dto);

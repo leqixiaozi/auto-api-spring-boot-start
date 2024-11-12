@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.JythonUtils;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
@@ -35,7 +36,7 @@ public class PythonScriptTask extends AbstractTask {
     public void run() {
         String content = getExecNode().getNodeScript();
         if (StringUtils.isBlank(content)) {
-            throw new RuntimeException("脚本内容不能为空！,节点名称：" + getExecNode().getNodeName());
+            throw new AutoDesignException("脚本内容不能为空！,节点名称：" + getExecNode().getNodeName());
         }
         // 执行脚本
         ExecNode execNode = getExecNode();

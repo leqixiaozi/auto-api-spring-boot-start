@@ -8,6 +8,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.TaskNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.TaskNodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.TaskNodeRelation;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.ProcessExecStart;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.ParamPositionEnum;
@@ -273,13 +274,13 @@ public class ApiInfoManager {
             }
         }
         if (apiCount > 0 && cronCount > 0) {
-            throw new RuntimeException("节点中不能同时存在api节点和定时节点");
+            throw new AutoDesignException("节点中不能同时存在api节点和定时节点");
         }
         if (apiCount > 1 || cronCount > 1) {
-            throw new RuntimeException("节点中只能存在一个api节点或定时节点");
+            throw new AutoDesignException("节点中只能存在一个api节点或定时节点");
         }
         if (apiCount == 0 && cronCount == 0) {
-            throw new RuntimeException("节点中必须存在api节点或定时节点");
+            throw new AutoDesignException("节点中必须存在api节点或定时节点");
         }
     }
 
@@ -497,7 +498,7 @@ public class ApiInfoManager {
                     headerMap.put(paramCode, dateValue1 == null ? null : dateValue1.toString());
                     break;
                 default:
-                    throw new RuntimeException("传入参数位置错误");
+                    throw new AutoDesignException("传入参数位置错误");
             }
         }
         // 创建实例信息

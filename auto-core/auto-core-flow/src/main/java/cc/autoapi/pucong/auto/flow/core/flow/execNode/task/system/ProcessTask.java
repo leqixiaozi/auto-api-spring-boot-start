@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.ProcessExecStart;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
@@ -35,12 +36,12 @@ public class ProcessTask extends AbstractTask {
         ExecNodeProcess execNode = (ExecNodeProcess) getExecNode();
         String processId = execNode.getProcessId();
         if (StringUtils.isBlank(processId)) {
-            throw new RuntimeException("执行子流程为空！,节点名称：" + execNode.getNodeName());
+            throw new AutoDesignException("执行子流程为空！,节点名称：" + execNode.getNodeName());
         }
         List<TaskNode> taskNodeList = DataBus.getTaskNodeList(processId);
         TaskNode taskNode = taskNodeList.stream().filter(node -> NodeTypeEnum.API_CONFIG.getKey().equals(node.getNodeType()) || NodeTypeEnum.CRON_CONFIG.getKey().equals(node.getNodeType())).findFirst().orElse(null);
         if (taskNode == null) {
-            throw new RuntimeException("找不到子流程！,节点名称：" + execNode.getNodeName());
+            throw new AutoDesignException("找不到子流程！,节点名称：" + execNode.getNodeName());
         }
         // 同步执行
         Future<ApiExecResult> apiExecResultFuture = processExec(processId);
@@ -49,7 +50,7 @@ public class ProcessTask extends AbstractTask {
             result = apiExecResultFuture.get(30, TimeUnit.SECONDS);
         } catch (Exception e) {
             log.error("执行子流程异常: ", e);
-            throw new RuntimeException("执行子流程异常:" + e.getMessage());
+            throw new AutoDesignException("执行子流程异常:" + e.getMessage());
         }
         RunStatusEnum runStatus = result.getRunStatus();
         List<ExecParamOut> paramOutList = execNode.getParamOutList();
@@ -58,7 +59,7 @@ public class ProcessTask extends AbstractTask {
             Object data = result.getData();
             Object parse = JSON.toJSON(data);
             if (!(parse instanceof JSONObject)) {
-                throw new RuntimeException("子流程输出参数错误，只能是对象");
+                throw new AutoDesignException("子流程输出参数错误，只能是对象");
             }
             JSONObject jsonObject = (JSONObject) parse;
             for (ExecParamOut execParamOut : paramOutList) {
@@ -66,7 +67,7 @@ public class ProcessTask extends AbstractTask {
                 setParamOutValue(paramCode, jsonObject.get(paramCode));
             }
         } else if (runStatus == RunStatusEnum.执行失败) {
-            throw new RuntimeException(result.getErrorLog());
+            throw new AutoDesignException(result.getErrorLog());
         }
     }
 
@@ -75,7 +76,7 @@ public class ProcessTask extends AbstractTask {
         ExecNode execNode = getExecNode();
         if (taskNodeList == null || taskNodeList.size() == 0) {
             String nodeName = execNode.getNodeName();
-            throw new RuntimeException("该子流程的服务未发布，节点名称：" + nodeName);
+            throw new AutoDesignException("该子流程的服务未发布，节点名称：" + nodeName);
         }
         List<ExecParamIn> paramInList = execNode.getParamInList();
         Map<String, Object> queryMap = new HashMap<>(16);
@@ -96,7 +97,7 @@ public class ProcessTask extends AbstractTask {
                     headerMap.put(paramCode, dateValue1.toString());
                     break;
                 default:
-                    throw new RuntimeException("传入参数位置错误");
+                    throw new AutoDesignException("传入参数位置错误");
             }
         }
         // 创建实例信息

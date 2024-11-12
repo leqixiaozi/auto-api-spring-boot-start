@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.NodeParamOut;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.ParamPositionEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
 import org.apache.commons.lang3.StringUtils;
@@ -47,13 +48,13 @@ public class ApiConfigTask extends AbstractTask {
                     value = headerParamMap.get(paramCode);
                     break;
                 default:
-                    throw new RuntimeException("传入参数位置错误");
+                    throw new AutoDesignException("传入参数位置错误");
             }
             if (value == null && needValue) {
-                throw new RuntimeException("API必填参数为空：" + paramCode);
+                throw new AutoDesignException("API必填参数为空：" + paramCode);
             }
             if (value != null && needValue && value instanceof String && StringUtils.isBlank(value.toString())) {
-                throw new RuntimeException("API必填参数为空：" + paramCode);
+                throw new AutoDesignException("API必填参数为空：" + paramCode);
             }
             execParamIn.setDateValue(value);
         }

@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.script;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.AiNodeScriptParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.AiNodeScriptParamOut;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.AiTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.Kimi8kAiHandlerSend;
@@ -38,7 +39,7 @@ public class DefaultAiScript extends AbstractAiScript {
     public String getScript(String nodeName, String desc, List<AiNodeScriptParamIn> ins, List<AiNodeScriptParamOut> outs, String nodeType) {
         AbstractAiSendSendTool aiSendSendTool = getAiSendSendTool();
         if (aiSendSendTool == null) {
-            throw new RuntimeException("aiSendSendTool is null");
+            throw new AutoDesignException("aiSendSendTool is null");
         }
         AiTypeEnum aiType = AiTypeEnum.生成js脚本;
         if (nodeType.equals(NodeTypeEnum.JS_SCRIPT.getKey())) {

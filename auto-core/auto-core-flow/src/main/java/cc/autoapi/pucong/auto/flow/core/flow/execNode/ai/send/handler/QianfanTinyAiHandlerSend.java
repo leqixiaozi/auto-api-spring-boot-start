@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowThreadPoolUtils;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
@@ -78,7 +79,7 @@ public class QianfanTinyAiHandlerSend extends AbstractAiSendSendTool {
             JSONObject jsonObject = JSONObject.parseObject(res);
             token = jsonObject.getString("access_token");
         } else {
-            throw new RuntimeException(res);
+            throw new AutoDesignException(res);
         }
     }
 
@@ -128,7 +129,7 @@ public class QianfanTinyAiHandlerSend extends AbstractAiSendSendTool {
             JSONObject jsonObject = JSONObject.parseObject(res);
             return jsonObject.getString("result");
         }
-        throw new RuntimeException(res);
+        throw new AutoDesignException(res);
     }
 
     @Override

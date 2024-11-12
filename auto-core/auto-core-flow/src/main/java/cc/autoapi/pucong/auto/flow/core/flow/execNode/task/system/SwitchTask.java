@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
@@ -35,7 +36,7 @@ public class SwitchTask extends AbstractTask {
         Object dateValue = taskParamIn.getDateValue();
         nextNodeName = dateValue.toString();
         if (StringUtils.isBlank(nextNodeName)) {
-            throw new RuntimeException("下一个执行节点名称为空！,节点名称：" + execNode.getNodeName());
+            throw new AutoDesignException("下一个执行节点名称为空！,节点名称：" + execNode.getNodeName());
         }
     }
 

@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecNode;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamIn;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.ExecParamOut;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.TaskNode;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
@@ -34,7 +35,7 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
             List<TaskNode> taskNodeList = DataBus.getTaskNodeList(apiId);
             TaskNode po = taskNodeList.stream().filter(node -> node.getUuid().equals(nodeId)).findFirst().orElse(null);
             if (po == null) {
-                throw new RuntimeException("未找到该节点信息");
+                throw new AutoDesignException("未找到该节点信息");
             }
             apiInstanceNodePo = new ApiInstanceNodePo();
             apiInstanceNodePo.setUuid(UUID.uuid());

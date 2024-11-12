@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowThreadPoolUtils;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
@@ -92,7 +93,7 @@ public class Kimi8kAiHandlerSend extends AbstractAiSendSendTool {
             String msg = jsonObject.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content");
             return msg;
         }
-        throw new RuntimeException(res);
+        throw new AutoDesignException(res);
     }
 
     @Override

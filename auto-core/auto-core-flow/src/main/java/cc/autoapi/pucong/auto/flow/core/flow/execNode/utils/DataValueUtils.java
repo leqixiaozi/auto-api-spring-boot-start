@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.utils;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
@@ -98,7 +99,7 @@ public class DataValueUtils {
             }
         } catch (Exception e) {
             log.error("数据类型转换异常", e);
-            throw new RuntimeException(String.format("节点参数值转换错误，参数编码：%s,数据类型转换失败: %s -> %s", paramCode, dateType.name(), dateValue));
+            throw new AutoDesignException(String.format("节点参数值转换错误，参数编码：%s,数据类型转换失败: %s -> %s", paramCode, dateType.name(), dateValue));
         }
         return dateValue;
     }

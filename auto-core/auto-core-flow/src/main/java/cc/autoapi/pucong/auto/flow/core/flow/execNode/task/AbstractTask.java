@@ -5,6 +5,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDt
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecNodePublish;
@@ -119,12 +120,12 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
                         dateValue = headerMap.get(paramCode);
                         break;
                     default:
-                        throw new RuntimeException("传入参数位置错误");
+                        throw new AutoDesignException("传入参数位置错误");
                 }
             } else {
                 String paramValue = execParamIn.getParamValue();
                 if (StringUtils.isBlank(paramValue) && needValue) {
-                    throw new RuntimeException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
+                    throw new AutoDesignException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
                 } else if (StringUtils.isBlank(paramValue) && !needValue) {
                     continue;
                 }
@@ -133,7 +134,7 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
                 if (paramDataType == 1) {
                     String paramValueId = JSONArray.parseArray(paramValue).getString(1);
                     if (StringUtils.isBlank(paramValueId) && needValue) {
-                        throw new RuntimeException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
+                        throw new AutoDesignException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
                     }
                     // 是循环取值，跳过
                     if ("itemKey".equals(paramValueId) || "itemValue".equals(paramValueId)) {
@@ -160,16 +161,16 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
                     String propertyCode = JSONArray.parseArray(paramValue).getString(1);
                     PropertiesVo property = DataBus.getProperty(propertyCode);
                     if (property == null) {
-                        throw new RuntimeException("节点参数配置错误，节点使用全局参数不存在，请检查节点参数配置:" + paramCode);
+                        throw new AutoDesignException("节点参数配置错误，节点使用全局参数不存在，请检查节点参数配置:" + paramCode);
                     }
                     dateValue = property.getPropertiesValue();
                 }
             }
             if (dateValue == null && needValue) {
-                throw new RuntimeException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
+                throw new AutoDesignException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
             }
             if (dateValue != null && needValue && dateValue instanceof String && StringUtils.isBlank(dateValue.toString())) {
-                throw new RuntimeException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
+                throw new AutoDesignException("节点参数配置错误，节点参数为必填项，请检查节点参数配置:" + paramCode);
             }
             // 转换数据类型
             execParamIn.setDateValue(DataValueUtils.transDataType(paramCode, dateType, dateValue));

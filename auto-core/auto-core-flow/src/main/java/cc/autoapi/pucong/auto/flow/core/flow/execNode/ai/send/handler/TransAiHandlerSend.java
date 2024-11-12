@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.IStreamSubscriber;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.streamBus.StreamPublisher;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowThreadPoolUtils;
@@ -79,7 +80,7 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
             JSONObject data = jsonObject.getJSONObject("data");
             token = data.getString("access_token");
         } else {
-            throw new RuntimeException(res);
+            throw new AutoDesignException(res);
         }
     }
 
@@ -130,7 +131,7 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
             String msg = jsonObject.getJSONObject("data").getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content");
             return msg;
         }
-        throw new RuntimeException(res);
+        throw new AutoDesignException(res);
     }
 
     @Override
@@ -172,12 +173,12 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
             JSONObject jsonObject = JSONObject.parseObject(res);
             String resStatus = jsonObject.getString("status");
             if (!"200".equals(resStatus)) {
-                throw new RuntimeException(jsonObject.getString("message"));
+                throw new AutoDesignException(jsonObject.getString("message"));
             }
             JSONObject jsonObject1 = jsonObject.getJSONObject("data").getJSONArray("choices").getJSONObject(0).getJSONObject("message");
             return jsonObject1;
         }
-        throw new RuntimeException(res);
+        throw new AutoDesignException(res);
     }
 
     @Override

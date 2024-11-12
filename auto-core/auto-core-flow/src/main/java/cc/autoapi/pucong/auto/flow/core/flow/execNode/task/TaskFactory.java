@@ -39,7 +39,7 @@ public class TaskFactory {
             t = (T) Class.forName(nodeType.getTaskClass().getName()).newInstance();
         } catch (Exception e) {
             log.error("获取任务类型失败", e);
-            throw new RuntimeException("获取任务类型失败");
+            throw new AutoDesignException("获取任务类型失败");
         }
         return t;
     }
@@ -51,13 +51,13 @@ public class TaskFactory {
         }
         Class<? extends AbstractExtendTask> aClass = taskMap.get(taskCode);
         if (aClass == null) {
-            throw new RuntimeException("任务类型不存在，找不到任务类");
+            throw new AutoDesignException("任务类型不存在，找不到任务类");
         }
         T t = null;
         try {
             t = (T) aClass.newInstance();
         } catch (Exception e) {
-            throw new RuntimeException("获取任务类型失败");
+            throw new AutoDesignException("获取任务类型失败");
         }
         return t;
     }

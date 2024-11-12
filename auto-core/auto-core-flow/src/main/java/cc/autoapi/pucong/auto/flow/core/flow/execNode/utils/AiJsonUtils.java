@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.utils;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.AiTypeEnum;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
@@ -49,7 +50,7 @@ public class AiJsonUtils {
             return null;
         } catch (Exception e) {
             log.error("搜索配置文件解析异常", e);
-            throw new RuntimeException("搜索配置文件解析异常");
+            throw new AutoDesignException("搜索配置文件解析异常");
         }
     }
 
@@ -67,7 +68,7 @@ public class AiJsonUtils {
             return array;
         } catch (Exception e) {
             log.error("tools配置文件解析异常", e);
-            throw new RuntimeException("tools配置文件解析异常");
+            throw new AutoDesignException("tools配置文件解析异常");
         }
     }
 

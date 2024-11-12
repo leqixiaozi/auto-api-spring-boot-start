@@ -1,6 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend;
 
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.javaLoader.DynamicLoader;
 import cn.hutool.core.util.ReUtil;
 import com.alibaba.fastjson2.JSONObject;
@@ -125,7 +126,7 @@ public class ExtendTaskInstance {
             t = (T) invoke(script).newInstance();
         } catch (Exception e) {
             log.error("getTask error", e);
-            throw new RuntimeException("获取任务类型失败");
+            throw new AutoDesignException("获取任务类型失败");
         }
         return t;
     }

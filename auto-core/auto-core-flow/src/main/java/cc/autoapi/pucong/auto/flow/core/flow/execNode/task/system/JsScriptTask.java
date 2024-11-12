@@ -2,6 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
 import cn.hutool.script.ScriptUtil;
 import com.alibaba.fastjson2.JSONArray;
@@ -28,7 +29,7 @@ public class JsScriptTask extends AbstractTask {
     public void run() {
         String nodeScript = getExecNode().getNodeScript();
         if (StringUtils.isBlank(nodeScript)) {
-            throw new RuntimeException("脚本内容不能为空！,节点名称：" + getExecNode().getNodeName());
+            throw new AutoDesignException("脚本内容不能为空！,节点名称：" + getExecNode().getNodeName());
         }
         // 执行脚本
         ExecNode execNode = getExecNode();
@@ -62,7 +63,7 @@ public class JsScriptTask extends AbstractTask {
                 setParamOutValue(paramCode, jsonObject.get(paramCode));
             }
         } else {
-            throw new RuntimeException("脚本返回值只能是对象！,节点名称：" + getExecNode().getNodeName());
+            throw new AutoDesignException("脚本返回值只能是对象！,节点名称：" + getExecNode().getNodeName());
         }
     }
 

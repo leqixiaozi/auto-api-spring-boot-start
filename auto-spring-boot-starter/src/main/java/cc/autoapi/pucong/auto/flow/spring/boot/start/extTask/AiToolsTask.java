@@ -16,6 +16,7 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.extend.AbstractExtendTask;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
+import cn.hutool.extra.pinyin.PinyinUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
@@ -200,7 +201,7 @@ public class AiToolsTask extends AbstractExtendTask {
                 JSONObject tool = new JSONObject();
                 tool.put("type", "function");
                 JSONObject function = new JSONObject();
-                function.put("name", execNode1.getNodeName());
+                function.put("name", getPinYin(execNode1.getNodeName()));
                 function.put("description", execNode1.getNodeDesc());
                 JSONObject parameters = new JSONObject();
                 // 输入参数
@@ -229,6 +230,13 @@ public class AiToolsTask extends AbstractExtendTask {
             }
         }
         return tools;
+    }
+
+    private String getPinYin(String nodeName) {
+        String pinyin = PinyinUtil.getPinyin(nodeName, "");
+        int end = pinyin.length() > 100 ? 100 : pinyin.length();
+        pinyin = pinyin.substring(0, end);
+        return pinyin;
     }
 
     private String getToolsDataType(DataTypeEnum dateType) {

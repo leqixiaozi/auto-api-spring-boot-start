@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.persistence.utils.jdbc;
 
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.AutoFlowJdbcUtil;
@@ -452,7 +453,7 @@ public class DatabaseUtils {
         } catch (NoSuchMethodException | InstantiationException | IllegalAccessException |
                  InvocationTargetException e) {
             e.printStackTrace();
-            throw new RuntimeException("Failed to convert map to object", e);
+            throw new AutoDesignException("Failed to convert map to object");
         }
     }
 
