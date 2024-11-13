@@ -48,14 +48,16 @@ public class AiChatTask extends AbstractExtendTask {
     public void run() {
         ExecParamIn system = getParamInInfo("system");
         Object systemObj = system.getDateValue();
-        String systemStr = systemObj.toString();
 
         ExecParamIn question = getParamInInfo("question");
         Object questionObj = question.getDateValue();
         String questionStr = questionObj.toString();
 
         AbstractAiSendSendTool sendSendTool = (AbstractAiSendSendTool) ApplicationContextUtil.getBean(AbstractAiSendSendTool.class);
-        sendSendTool.initSystem(systemStr);
+        if (systemObj != null) {
+            String systemStr = systemObj.toString();
+            sendSendTool.initSystem(systemStr);
+        }
 
         String s = sendSendTool.sendToAi(questionStr);
         setParamOutValue("msg", s);
