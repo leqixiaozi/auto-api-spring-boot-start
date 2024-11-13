@@ -95,13 +95,16 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
 
         Map<String, Object> bodyMap = new HashMap<>(16);
         JSONArray messages = new JSONArray();
-        JSONObject systemMsg = new JSONObject();
-        systemMsg.put("role", "system");
-        systemMsg.put("content", getSystem());
+        String system = getSystem();
+        if (StringUtils.isNotBlank(system)) {
+            JSONObject systemMsg = new JSONObject();
+            systemMsg.put("role", "system");
+            systemMsg.put("content", system);
+            messages.add(systemMsg);
+        }
         JSONObject userMsg = new JSONObject();
         userMsg.put("role", "user");
         userMsg.put("content", question);
-        messages.add(systemMsg);
         messages.add(userMsg);
         bodyMap.put("messages", messages);
         bodyMap.put("temperature", 0.2);
