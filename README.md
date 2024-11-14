@@ -3,11 +3,22 @@
 ## 介绍
 服务编排，可以用于快速开发接口、RAG、任务执行等
 
-使用[样例地址](https://gitee.com/pucong/auto-flow-springboot-demo)
+使用[集成样例地址](https://gitee.com/pucong/auto-flow-springboot-demo)
+
+访问[demo地址](https://autoapi.cc/auto-flow-demo/auto-flow-web/index.html)
+```
+demo登录用户名密码：
+admin/123456
+```
 
 ### 系统登录
+
 ![login.png](data%2Fimg%2Flogin.png)
-登录默认用户名密码：admin/123456
+
+```
+登录默认用户名密码：
+admin/123456
+```
 
 ### 服务管理
 ![apis.png](data%2Fimg%2Fapis.png)
