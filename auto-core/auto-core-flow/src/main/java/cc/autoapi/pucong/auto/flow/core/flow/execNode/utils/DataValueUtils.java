@@ -9,7 +9,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -49,6 +48,12 @@ public class DataValueUtils {
                         }
                     }
                 } else if (dateValue instanceof BigDecimal) {
+                    return dateValue;
+                } else if (dateValue instanceof Double) {
+                    return dateValue;
+                } else if (dateValue instanceof Float) {
+                    return dateValue;
+                } else if (dateValue instanceof Integer) {
                     return dateValue;
                 } else {
                     return Integer.parseInt(dateValue.toString());
