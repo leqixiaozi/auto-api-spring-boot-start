@@ -15,6 +15,7 @@ public interface PropertiesInfoService {
 
     void putCache(PropertiesInfoPo po);
 
+    List<PropertiesInfoPo> list();
     List<PropertiesInfoPo> list(String groupId, String propertiesCode);
 
     PropertiesInfoPo getById(String id);

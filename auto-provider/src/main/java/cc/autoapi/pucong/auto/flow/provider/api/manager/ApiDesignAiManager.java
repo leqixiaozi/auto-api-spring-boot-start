@@ -2,8 +2,6 @@ package cc.autoapi.pucong.auto.flow.provider.api.manager;
 
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.AbstractAiSendSendTool;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.Kimi8kAiHandlerSend;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.ai.send.handler.TransAiHandlerSend;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeParamsVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeRelationVo;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.design.ApiNodeVo;
@@ -14,7 +12,9 @@ import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.AiJsonUtils;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.FlowDesignUtils;
 import cc.autoapi.pucong.auto.flow.core.root.properties.AutoFlowDesignConfiguration;
+import cc.autoapi.pucong.auto.flow.persistence.po.properties.PropertiesInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiNodeService;
+import cc.autoapi.pucong.auto.flow.persistence.repository.properties.PropertiesInfoService;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.dto.ApiDesignAiDto;
 import cc.autoapi.pucong.auto.flow.provider.api.entity.vo.ApiDesignAiVo;
 import com.alibaba.fastjson2.JSON;
@@ -49,6 +49,10 @@ public class ApiDesignAiManager {
     private AbstractAiSendSendTool aiSendSendTool;
 
 
+    @Resource
+    private PropertiesInfoService propertiesInfoService;
+
+
     private static final Map<String, JSONArray> aiMsgs = new HashMap<>(16);
 
     private static String prompt = " 你是一个流程编排大师。根据提供组件列表、画布中已存在的组件实例、已存在的组件实例关系和功能描述，调用工具完成流程编排。\n" +
@@ -71,6 +75,9 @@ public class ApiDesignAiManager {
             "            8. 添加了实例组件后，需要添加关系，才能生成正确的流程图。\n" +
             "            9. 不能添加输入和输出参数的组件，不能调用添加输入和输出参数的工具。\n" +
             "            \n" +
+            "            全局参数：\n" +
+            "            {globalParams}\n" +
+            "                        \n" +
             "            组件列表：\n" +
             "            {nodes}\n" +
             "                        \n" +
@@ -90,6 +97,7 @@ public class ApiDesignAiManager {
     public synchronized ApiDesignAiVo aiDesign(String chatId, ApiDesignAiDto dto) {
         JSONArray messages = aiMsgs.get(chatId);
         if (messages == null) {
+            messages = new JSONArray();
             List<ApiNodeRelationVo> addRelateList = new ArrayList<>();
             List<ApiNodeVo> addNodeList = new ArrayList<>();
             List<ApiNodeParamsVo> apiNodeParamsVoList = new ArrayList<>();
@@ -102,8 +110,7 @@ public class ApiDesignAiManager {
 
             // 可用组件
             String system = prompt.replace("{nodes}", getNodes());
-            messages = new JSONArray();
-
+            system = system.replace("{globalParams}", getGlobalParams());
             system = system.replace("{nodeInstances}", getNodeInstances(taskNodeList));
             system = system.replace("{nodeInsRelations}", getNodeInsRelations(taskNodeRelationList));
             system = system.replace("{desc}", getFirstNodeDesc(addNodeList));
@@ -146,10 +153,10 @@ public class ApiDesignAiManager {
         messages.add(message);
         JSONArray toolCalls = message.getJSONArray("tool_calls");
         if (toolCalls == null) {
-            System.out.println("发送");
-            System.out.println(messages.toJSONString(JSONWriter.Feature.PrettyFormat));
-            System.out.println("回答");
-            System.out.println(message.toJSONString(JSONWriter.Feature.PrettyFormat));
+            log.debug("发送");
+            log.debug(messages.toJSONString(JSONWriter.Feature.PrettyFormat));
+            log.debug("回答");
+            log.debug(message.toJSONString(JSONWriter.Feature.PrettyFormat));
             ApiDesignAiVo vo = new ApiDesignAiVo();
             vo.setFinish(true);
             return vo;
@@ -159,6 +166,19 @@ public class ApiDesignAiManager {
         vo.setCallTools(toolCalls);
         vo.setFinish(false);
         return vo;
+    }
+
+    private String getGlobalParams() {
+        List<PropertiesInfoPo> list = propertiesInfoService.list();
+        JSONArray nodes = new JSONArray();
+        for (PropertiesInfoPo po : list) {
+            JSONObject node = new JSONObject();
+            node.put("id", po.getUuid());
+            node.put("参数编码", po.getPropertiesCode());
+            node.put("描述", po.getPropertiesDesc());
+            nodes.add(node);
+        }
+        return nodes.toJSONString();
     }
 
 

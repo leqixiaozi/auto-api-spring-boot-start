@@ -41,6 +41,7 @@ public class PropertiesInfoServiceImpl implements PropertiesInfoService {
         DataBus.setProperty(propertiesVo.getPropertiesCode(), propertiesVo);
     }
 
+    @Override
     public List<PropertiesInfoPo> list() {
         List<Object> params = new ArrayList<>();
         StringBuffer sqlBf = new StringBuffer();
