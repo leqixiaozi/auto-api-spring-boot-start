@@ -13,7 +13,7 @@ admin/123456
 
 视频介绍
 
-<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=113481793668023&bvid=BV1FqmDYqEbn&cid=26760121125&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+<iframe height="400" width="600" src="//player.bilibili.com/player.html?isOutside=true&aid=113481793668023&bvid=BV1FqmDYqEbn&cid=26760121125&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
 
 ### 系统登录
 
