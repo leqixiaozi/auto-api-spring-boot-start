@@ -11,9 +11,7 @@ demo登录用户名密码：
 admin/123456
 ```
 
-视频介绍
-
-<iframe height="400" width="600" src="//player.bilibili.com/player.html?isOutside=true&aid=113481793668023&bvid=BV1FqmDYqEbn&cid=26760121125&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+【可视化规则引擎，服务编排和AIGC工具介绍】 https://www.bilibili.com/video/BV1FqmDYqEbn/?share_source=copy_web&vd_source=ea9a2c7ed3431d57929cb1fc895443eb
 
 ### 系统登录
 
