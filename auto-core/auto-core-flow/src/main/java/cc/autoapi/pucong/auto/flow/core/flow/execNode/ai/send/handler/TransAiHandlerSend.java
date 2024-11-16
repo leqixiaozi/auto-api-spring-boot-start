@@ -19,6 +19,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -35,6 +36,9 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
     private String appKey;
     private String token;
 
+    private LocalDateTime authTime;
+    private Integer expiresIn;
+
     public TransAiHandlerSend(String appId, String appKey) {
         this.appId = appId;
         this.appKey = appKey;
@@ -43,6 +47,13 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
     public String getToken() {
         if (StringUtils.isBlank(token)) {
             initToken();
+        } else {
+            // 是否过期
+            LocalDateTime now = LocalDateTime.now();
+            LocalDateTime authTime2 = authTime.plusSeconds(expiresIn);
+            if (authTime2.isBefore(now)) {
+                initToken();
+            }
         }
         return token;
     }
@@ -79,6 +90,8 @@ public class TransAiHandlerSend extends AbstractAiSendSendTool {
             JSONObject jsonObject = JSONObject.parseObject(res);
             JSONObject data = jsonObject.getJSONObject("data");
             token = data.getString("access_token");
+            expiresIn = data.getInteger("expires_in");
+            authTime = LocalDateTime.now();
         } else {
             throw new AutoDesignException(res);
         }
