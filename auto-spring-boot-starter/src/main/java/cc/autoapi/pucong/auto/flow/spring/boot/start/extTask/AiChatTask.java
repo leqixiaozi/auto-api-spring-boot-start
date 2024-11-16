@@ -70,7 +70,7 @@ public class AiChatTask extends AbstractExtendTask {
 
     @Override
     public String getTaskDesc() {
-        return "本组件是可以进行ai对话,返回AI的回答结果。";
+        return "本组件是可以进行ai对话,返回AI的回答结果。system是提示词，question是用户的问题，msg是AI输出的内容。";
     }
 
     @Override
