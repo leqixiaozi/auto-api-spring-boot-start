@@ -85,10 +85,7 @@ public class ApiDesignAiManager {
             "            {nodeInstances}\n" +
             "                        \n" +
             "            画布中的组件关系：\n" +
-            "            {nodeInsRelations}\n" +
-            "                        \n" +
-            "            功能描述：\n" +
-            "            {desc}";
+            "            {nodeInsRelations}\n";
 
     public void removeChat(String chatId) {
         aiMsgs.remove(chatId);
@@ -113,15 +110,19 @@ public class ApiDesignAiManager {
             system = system.replace("{globalParams}", getGlobalParams());
             system = system.replace("{nodeInstances}", getNodeInstances(taskNodeList));
             system = system.replace("{nodeInsRelations}", getNodeInsRelations(taskNodeRelationList));
-            system = system.replace("{desc}", getFirstNodeDesc(addNodeList));
 
-            JSONObject userMsg = new JSONObject();
-            userMsg.put("role", "user");
-            userMsg.put("content", system);
-            messages.add(userMsg);
+            JSONObject system2 = new JSONObject();
+            system2.put("role", "system");
+            system2.put("content", system);
+            messages.add(system2);
 
             aiMsgs.put(chatId, messages);
         }
+        JSONObject userMsg = new JSONObject();
+        userMsg.put("role", "user");
+        userMsg.put("content", dto.getQuestion());
+        messages.add(userMsg);
+
         JSONArray tools = AiJsonUtils.getToolsJon();
         if (tools != null) {
             aiSendSendTool.initTools(tools);

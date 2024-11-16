@@ -17,6 +17,8 @@ public class ApiDesignAiDto implements Serializable {
 
     private String apiJson;
 
+    private String question;
+
     /**
      * 执行后的tools
      */
