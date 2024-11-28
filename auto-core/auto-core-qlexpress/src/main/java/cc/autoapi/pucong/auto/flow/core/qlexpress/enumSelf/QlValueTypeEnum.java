@@ -2,7 +2,7 @@ package cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf;
 
 public enum QlValueTypeEnum {
     输入值(0, "输入值"),
-    选择输出参数(1, "选择输出参数"),
+    设置输出参数(1, "设置输出参数"),
     选择常量(2, "选择常量"),
     选择输入参数(3, "选择输入参数"),
 
