@@ -10,4 +10,6 @@ public class EntityDosomeNode extends EntityBase {
     public EntityDosomeNode() {
         super(NodeTypeEnum.动作);
     }
+
+
 }

@@ -1,6 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf;
 
-public enum OperationTypeEnum {
+public enum CompareTypeEnum {
     GT("gt", "大于"),
     LT("lt", "小于"),
     GE("ge", "大于等于"),
@@ -27,13 +27,13 @@ public enum OperationTypeEnum {
     private String code;
     private String desc;
 
-    private OperationTypeEnum(String code, String desc) {
+    private CompareTypeEnum(String code, String desc) {
         this.code = code;
         this.desc = desc;
     }
 
-    public static OperationTypeEnum getEnumByCode(String code) {
-        for (OperationTypeEnum e : OperationTypeEnum.values()) {
+    public static CompareTypeEnum getEnumByCode(String code) {
+        for (CompareTypeEnum e : CompareTypeEnum.values()) {
             if (e.getCode().equals(code)) {
                 return e;
             }
