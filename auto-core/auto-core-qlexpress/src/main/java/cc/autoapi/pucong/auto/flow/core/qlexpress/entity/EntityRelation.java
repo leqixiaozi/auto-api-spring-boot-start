@@ -1,6 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 
-public class EntityRelation extends EntityBase {
+public class EntityRelation {
 
     private String fromId;
     private String toId;
