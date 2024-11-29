@@ -3,7 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.QlValueTypeEnum;
 
-public class EntityComputerNode {
+public class EntityComputer {
     /**
      * 常量、变量、输入值
      */

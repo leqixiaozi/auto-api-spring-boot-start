@@ -7,9 +7,26 @@ import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.NodeTypeEnum;
  */
 public class EntityDosomeNode extends EntityBase {
 
-    public EntityDosomeNode() {
-        super(NodeTypeEnum.动作);
+    private String paramsId;
+    private String paramsValue;
+
+    public String getParamsId() {
+        return paramsId;
     }
 
+    public void setParamsId(String paramsId) {
+        this.paramsId = paramsId;
+    }
 
+    public String getParamsValue() {
+        return paramsValue;
+    }
+
+    public void setParamsValue(String paramsValue) {
+        this.paramsValue = paramsValue;
+    }
+
+    public EntityDosomeNode() {
+        super(NodeTypeEnum.变量赋值);
+    }
 }

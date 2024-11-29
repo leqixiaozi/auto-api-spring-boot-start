@@ -1,8 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 
-import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.NodeTypeEnum;
-import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.QlValueTypeEnum;
 
 import java.util.List;
 
@@ -11,13 +9,13 @@ import java.util.List;
  */
 public class EntityValueNode extends EntityBase {
 
-    private List<EntityComputerNode> computerNodeList;
+    private List<EntityComputer> computerNodeList;
 
-    public List<EntityComputerNode> getComputerNodeList() {
+    public List<EntityComputer> getComputerNodeList() {
         return computerNodeList;
     }
 
-    public void setComputerNodeList(List<EntityComputerNode> computerNodeList) {
+    public void setComputerNodeList(List<EntityComputer> computerNodeList) {
         this.computerNodeList = computerNodeList;
     }
 

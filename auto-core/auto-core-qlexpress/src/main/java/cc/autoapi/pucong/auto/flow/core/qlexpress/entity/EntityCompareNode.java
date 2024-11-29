@@ -14,13 +14,13 @@ public class EntityCompareNode extends EntityBase {
     }
 
     private CompareTypeEnum compareType;
-    private List<EntityComputerNode> computerNodeList;
+    private List<EntityComputer> computerNodeList;
 
-    public List<EntityComputerNode> getComputerNodeList() {
+    public List<EntityComputer> getComputerNodeList() {
         return computerNodeList;
     }
 
-    public void setComputerNodeList(List<EntityComputerNode> computerNodeList) {
+    public void setComputerNodeList(List<EntityComputer> computerNodeList) {
         this.computerNodeList = computerNodeList;
     }
 
