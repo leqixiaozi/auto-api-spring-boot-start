@@ -5,11 +5,11 @@ import com.ql.util.express.ExpressRunner;
 
 public class TestRunTask {
 
-    public EntityNode runNode(String id) {
-        EntityNode entityQlepressNode = new EntityNode("1");
-        entityQlepressNode.setUuid(id);
-        return entityQlepressNode;
-    }
+//    public EntityNode runNode(String id) {
+//        EntityNode entityQlepressNode = new EntityNode("1");
+//        entityQlepressNode.setUuid(id);
+//        return entityQlepressNode;
+//    }
 
     public static void main(String[] args) throws Exception {
         addFunction();
