@@ -234,7 +234,6 @@ public class NodeInfoManager {
     }
 
     public String getNodeSvgByCode(String code) {
-        // 先从系统拿
         AbstractTask task = TaskFactory.getTask(code);
         if (task != null) {
             return task.getTaskSvgIcon();
