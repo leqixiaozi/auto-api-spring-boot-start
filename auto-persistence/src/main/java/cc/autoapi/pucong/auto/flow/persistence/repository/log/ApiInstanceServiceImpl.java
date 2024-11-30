@@ -24,7 +24,11 @@ public class ApiInstanceServiceImpl implements ApiInstanceService {
         ApiInstancePo apiInstancePo = getById(apiInstanceId);
         if (apiInstancePo != null) {
             String logContent = apiInstancePo.getLogContent();
-            logContent = logContent + "\n" + string;
+            if (logContent == null) {
+                logContent = string;
+            } else {
+                logContent = logContent + "\n" + string;
+            }
             ApiInstancePo update = new ApiInstancePo();
             update.setUuid(apiInstancePo.getUuid());
             update.setLogContent(logContent);

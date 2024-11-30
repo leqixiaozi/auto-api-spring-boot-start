@@ -104,7 +104,11 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
         ApiInstanceNodePo apiInstanceNodePo = getOne(apiInstanceId, apiNodeId);
         if (apiInstanceNodePo != null) {
             String logContent = apiInstanceNodePo.getLogContent();
-            logContent = logContent + "\n" + string;
+            if (logContent == null) {
+                logContent = string;
+            } else {
+                logContent = logContent + "\n" + string;
+            }
             ApiInstanceNodePo update = new ApiInstanceNodePo();
             update.setUuid(apiInstanceNodePo.getUuid());
             update.setLogContent(logContent);
