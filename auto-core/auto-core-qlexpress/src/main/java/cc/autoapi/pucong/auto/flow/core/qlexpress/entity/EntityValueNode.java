@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 
+import cc.autoapi.pucong.auto.flow.core.qlexpress.builder.FlowLogicBuilder;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.CompareTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.NodeTypeEnum;
@@ -56,17 +57,17 @@ public class EntityValueNode extends EntityBase {
         return this;
     }
 
-    public EntityValueNode addChoiceGlobal(String value) {
-        addComputer(QlValueTypeEnum.选择常量, value);
+    public EntityValueNode addChoiceGlobal(String globalId) {
+        addComputer(QlValueTypeEnum.选择常量, globalId);
         return this;
     }
 
-    public EntityValueNode addChoiceParam(String value) {
-        addComputer(QlValueTypeEnum.选择输入参数, value);
+    public EntityValueNode addChoiceParam(String paramId) {
+        addComputer(QlValueTypeEnum.选择输入参数, paramId);
         return this;
     }
 
-    public EntityValueNode addOperation(ComputerTypeEnum computerType) {
+    public EntityValueNode addComputer(ComputerTypeEnum computerType) {
         addComputer(QlValueTypeEnum.操作符, computerType);
         return this;
     }
@@ -74,5 +75,10 @@ public class EntityValueNode extends EntityBase {
     public EntityValueNode addCompare(CompareTypeEnum compareType) {
         addComputer(QlValueTypeEnum.比较符, compareType);
         return this;
+    }
+
+    public FlowLogicBuilder then() {
+        FlowLogicBuilder flowLogicBuilder = new FlowLogicBuilder();
+        return flowLogicBuilder;
     }
 }

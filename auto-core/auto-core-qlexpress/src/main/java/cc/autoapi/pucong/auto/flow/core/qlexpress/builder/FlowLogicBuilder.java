@@ -3,6 +3,7 @@ package cc.autoapi.pucong.auto.flow.core.qlexpress.builder;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.entity.EntityBase;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.entity.EntityValueNode;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.CompareTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.NodeTypeEnum;
 import lombok.Getter;
 
@@ -62,8 +63,16 @@ public class FlowLogicBuilder {
         return valueNode;
     }
 
+    public EntityValueNode addOperation(ComputerTypeEnum computerType) {
+        EntityValueNode valueNode = new EntityValueNode();
+        valueNode.setNodeType(NodeTypeEnum.变量);
+        valueNode.addComputer(computerType);
+        return valueNode;
+    }
+
     public static void main(String[] args) {
         FlowLogicBuilder start = FlowLogicBuilder.start();
-        start.choiceParams("12").addCompare(CompareTypeEnum.EQ).addChoiceGlobal("qwasdadrq");
+        EntityValueNode valueNode = start.choiceParams("12").addCompare(CompareTypeEnum.EQ).addChoiceGlobal("qwasdadrq");
+        valueNode.then();
     }
 }
