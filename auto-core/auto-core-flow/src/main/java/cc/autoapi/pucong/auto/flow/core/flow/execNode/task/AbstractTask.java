@@ -113,11 +113,14 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             jsonObject.put("是否必填", execParamIn.getNeedValue() ? "必填" : "选填");
             // 参数类型 0静态值 1前置接口返回值 2全局参数
             jsonObject.put("参数类型 0静态值 1前置接口返回值 2全局参数", execParamIn.getParamDataType());
-            jsonObject.put("参数位置", execParamIn.getParamPosition().name());
+            jsonObject.put("参数位置", execParamIn.getParamPosition() == null ? null : execParamIn.getParamPosition().name());
             jsonObject.put("数据类型", execParamIn.getDateType().getName());
             mess.add(jsonObject);
         }
-        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("输入参数", mess);
+        String jsonString = jsonObject.toJSONString(JSONWriter.Feature.PrettyFormat);
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
         nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode.getUuid(), execNode.getInstanceNodeId(), LogLevelTypeEnum.INFO, jsonString));
     }
@@ -134,7 +137,10 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             jsonObject.put("数据类型", execParamOut.getDateType().getName());
             mess.add(jsonObject);
         }
-        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("输出参数", mess);
+        String jsonString = jsonObject.toJSONString(JSONWriter.Feature.PrettyFormat);
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
         nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode.getUuid(), execNode.getInstanceNodeId(), LogLevelTypeEnum.INFO, jsonString));
     }

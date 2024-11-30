@@ -208,7 +208,10 @@ public class AiToolsTask extends AbstractExtendTask {
         }
         String apiId = getApiId();
         String instanceId = getInstanceId();
-        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("输入参数", mess);
+        String jsonString = jsonObject.toJSONString(JSONWriter.Feature.PrettyFormat);
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
         nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, instanceNodeId, LogLevelTypeEnum.INFO, jsonString));
     }
@@ -226,7 +229,10 @@ public class AiToolsTask extends AbstractExtendTask {
         }
         String apiId = getApiId();
         String instanceId = getInstanceId();
-        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("输出参数", mess);
+        String jsonString = jsonObject.toJSONString(JSONWriter.Feature.PrettyFormat);
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
         nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, instanceNodeId, LogLevelTypeEnum.INFO, jsonString));
     }
