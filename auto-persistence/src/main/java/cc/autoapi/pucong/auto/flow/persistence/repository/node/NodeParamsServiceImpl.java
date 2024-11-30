@@ -23,6 +23,9 @@ public class NodeParamsServiceImpl implements NodeParamsService {
             return new ArrayList<>();
         }
         List<Object> params = new ArrayList<>();
+        for (String nodeInfoId : nodeInfoIds) {
+            params.add(nodeInfoId);
+        }
         StringBuffer sqlBf = new StringBuffer();
         sqlBf.append("select * from auto_flow_node_params where 1=1 and node_id in (");
         for (int i = 0; i < nodeInfoIds.size(); i++) {

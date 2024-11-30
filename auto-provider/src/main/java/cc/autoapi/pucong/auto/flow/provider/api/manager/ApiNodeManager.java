@@ -157,21 +157,23 @@ public class ApiNodeManager {
                 List<NodeParamsPo> nodeParamsPos = execParamOutMap.get(nodeInfoPo.getUuid());
                 List<ApiNodeParamsInVo> paramsInList = new ArrayList<>();
                 List<ApiNodeParamsOutVo> paramsOutList = new ArrayList<>();
-                for (NodeParamsPo nodeParamsPo : nodeParamsPos) {
-                    if (nodeParamsPo.getParamType() == 0) {
-                        ApiNodeParamsInVo apiNodeParamsInVo = new ApiNodeParamsInVo();
-                        apiNodeParamsInVo.setParamCode(nodeParamsPo.getParamCode());
-                        apiNodeParamsInVo.setDateType(nodeParamsPo.getDateType());
-                        apiNodeParamsInVo.setDefaultValue(null);
-                        apiNodeParamsInVo.setNeedValue(nodeParamsPo.getNeedValue() == 1);
-                        apiNodeParamsInVo.setDesc(nodeParamsPo.getParamDesc());
-                        paramsInList.add(apiNodeParamsInVo);
-                    } else {
-                        ApiNodeParamsOutVo apiNodeParamsOutVo = new ApiNodeParamsOutVo();
-                        apiNodeParamsOutVo.setParamCode(nodeParamsPo.getParamCode());
-                        apiNodeParamsOutVo.setDateType(nodeParamsPo.getDateType());
-                        apiNodeParamsOutVo.setDesc(nodeParamsPo.getParamDesc());
-                        paramsOutList.add(apiNodeParamsOutVo);
+                if (nodeParamsPos != null) {
+                    for (NodeParamsPo nodeParamsPo : nodeParamsPos) {
+                        if (nodeParamsPo.getParamType() == 0) {
+                            ApiNodeParamsInVo apiNodeParamsInVo = new ApiNodeParamsInVo();
+                            apiNodeParamsInVo.setParamCode(nodeParamsPo.getParamCode());
+                            apiNodeParamsInVo.setDateType(nodeParamsPo.getDateType());
+                            apiNodeParamsInVo.setDefaultValue(null);
+                            apiNodeParamsInVo.setNeedValue(nodeParamsPo.getNeedValue() == 1);
+                            apiNodeParamsInVo.setDesc(nodeParamsPo.getParamDesc());
+                            paramsInList.add(apiNodeParamsInVo);
+                        } else {
+                            ApiNodeParamsOutVo apiNodeParamsOutVo = new ApiNodeParamsOutVo();
+                            apiNodeParamsOutVo.setParamCode(nodeParamsPo.getParamCode());
+                            apiNodeParamsOutVo.setDateType(nodeParamsPo.getDateType());
+                            apiNodeParamsOutVo.setDesc(nodeParamsPo.getParamDesc());
+                            paramsOutList.add(apiNodeParamsOutVo);
+                        }
                     }
                 }
                 extend1.setParamsInList(paramsInList);
@@ -269,8 +271,8 @@ public class ApiNodeManager {
                     } else if (apiNodePo.getNodeType().equals(NodeTypeEnum.CRON_CONFIG.getKey())) {
                         continue;
                     } else if (!apiNodePo.getNodeType().equals(NodeTypeEnum.API_CONFIG.getKey())
-                               && !apiNodePo.getNodeType().equals(NodeTypeEnum.CRON_CONFIG.getKey())
-                               && apiNodeParamsPo.getParamType() != 1) {
+                            && !apiNodePo.getNodeType().equals(NodeTypeEnum.CRON_CONFIG.getKey())
+                            && apiNodeParamsPo.getParamType() != 1) {
                         continue;
                     }
                     ApiNodePreTreeVo tree = new ApiNodePreTreeVo();
