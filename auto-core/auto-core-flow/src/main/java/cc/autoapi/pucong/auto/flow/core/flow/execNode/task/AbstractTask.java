@@ -3,18 +3,19 @@ package cc.autoapi.pucong.auto.flow.core.flow.execNode.task;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDto;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.PropertiesVo;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.log.LogNodeHandlerMsgDto;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.node.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.NodeExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exception.AutoDesignException;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.DataBus;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecApiPublish;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecLogPublish;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.exec.publish.ProcessExecNodePublish;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.NodeTypeEnum;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.ParamPositionEnum;
-import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.RunStatusEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.*;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONWriter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
@@ -84,6 +85,8 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             // 设置节点状态
             execNode.setNodeExecResultIgnore();
         } else {
+            // 插入执行日志
+            printInLog();
             // 前置执行
             preHandle();
             // 执行
@@ -92,9 +95,48 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
             afterHandle();
             // 设置节点状态
             execNode.setNodeExecResultOk();
+            // 插入执行日志
+            printOutLog();
         }
         // 执行下一节点
         publish2NextNode();
+    }
+
+    private void printInLog() {
+        List<ExecParamIn> execNodeParamInList = execNode.getParamInList();
+        JSONArray mess = new JSONArray();
+        for (ExecParamIn execParamIn : execNodeParamInList) {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("paramCode", execParamIn.getParamCode());
+            jsonObject.put("参数值", execParamIn.getParamValue());
+            jsonObject.put("值", execParamIn.getDateValue());
+            jsonObject.put("是否必填", execParamIn.getNeedValue() ? "必填" : "选填");
+            // 参数类型 0静态值 1前置接口返回值 2全局参数
+            jsonObject.put("参数类型 0静态值 1前置接口返回值 2全局参数", execParamIn.getParamDataType());
+            jsonObject.put("参数位置", execParamIn.getParamPosition().name());
+            jsonObject.put("数据类型", execParamIn.getDateType().getName());
+            mess.add(jsonObject);
+        }
+        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+        ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
+        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode.getUuid(), execNode.getInstanceNodeId(), LogLevelTypeEnum.INFO, jsonString));
+    }
+
+    private void printOutLog() {
+        List<ExecParamOut> paramOutList = execNode.getParamOutList();
+        JSONArray mess = new JSONArray();
+        for (ExecParamOut execParamOut : paramOutList) {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("paramCode", execParamOut.getParamCode());
+            jsonObject.put("值", execParamOut.getDateValue());
+            jsonObject.put("是否是流程返回值", execParamOut.getReturnValue());
+            jsonObject.put("是否循环结束", execParamOut.getIsBreakParams());
+            jsonObject.put("数据类型", execParamOut.getDateType().getName());
+            mess.add(jsonObject);
+        }
+        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+        ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
+        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, execNode.getUuid(), execNode.getInstanceNodeId(), LogLevelTypeEnum.INFO, jsonString));
     }
 
     public final void checkAndSetParamsValue() {

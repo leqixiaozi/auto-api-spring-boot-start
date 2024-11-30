@@ -19,6 +19,7 @@ import cc.autoapi.pucong.auto.flow.core.root.utils.ApplicationContextUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONWriter;
 import lombok.extern.slf4j.Slf4j;
 import net.sourceforge.pinyin4j.PinyinHelper;
 import net.sourceforge.pinyin4j.format.HanyuPinyinCaseType;
@@ -161,6 +162,7 @@ public class AiToolsTask extends AbstractExtendTask {
                         execParamIn.setDateValue(DataValueUtils.transDataType(paramCode, dateType, dateValue));
                     }
                     nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, execNode1.getUuid(), execNode1.getInstanceNodeId()));
+                    printSelfInLog(instanceId, execNode1.getUuid(), paramInList);
                     // 执行
                     try {
                         task.run();
@@ -183,10 +185,50 @@ public class AiToolsTask extends AbstractExtendTask {
                         String paramCode = execParamOut.getParamCode();
                         result.put(paramCode, dataValue);
                     }
+                    printSelfOutLog(instanceId, execNode1.getUuid(), paramOutList);
                 }
             }
         }
         return result;
+    }
+
+    private void printSelfInLog(String nodeId, String instanceNodeId, List<ExecParamIn> execNodeParamInList) {
+        JSONArray mess = new JSONArray();
+        for (ExecParamIn execParamIn : execNodeParamInList) {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("paramCode", execParamIn.getParamCode());
+            jsonObject.put("参数值", execParamIn.getParamValue());
+            jsonObject.put("值", execParamIn.getDateValue());
+            jsonObject.put("是否必填", execParamIn.getNeedValue() ? "必填" : "选填");
+            // 参数类型 0静态值 1前置接口返回值 2全局参数
+            jsonObject.put("参数类型 0静态值 1前置接口返回值 2全局参数", execParamIn.getParamDataType());
+            jsonObject.put("参数位置", execParamIn.getParamPosition() == null ? null : execParamIn.getParamPosition().name());
+            jsonObject.put("数据类型", execParamIn.getDateType().getName());
+            mess.add(jsonObject);
+        }
+        String apiId = getApiId();
+        String instanceId = getInstanceId();
+        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+        ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
+        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, instanceNodeId, LogLevelTypeEnum.INFO, jsonString));
+    }
+
+    private void printSelfOutLog(String nodeId, String instanceNodeId, List<ExecParamOut> paramOutList) {
+        JSONArray mess = new JSONArray();
+        for (ExecParamOut execParamOut : paramOutList) {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("paramCode", execParamOut.getParamCode());
+            jsonObject.put("值", execParamOut.getDateValue());
+            jsonObject.put("是否是流程返回值", execParamOut.getReturnValue());
+            jsonObject.put("是否循环结束", execParamOut.getIsBreakParams());
+            jsonObject.put("数据类型", execParamOut.getDateType().getName());
+            mess.add(jsonObject);
+        }
+        String apiId = getApiId();
+        String instanceId = getInstanceId();
+        String jsonString = mess.toJSONString(JSONWriter.Feature.PrettyFormat);
+        ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
+        nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, instanceNodeId, LogLevelTypeEnum.INFO, jsonString));
     }
 
     private JSONArray getToolsInfo() {
