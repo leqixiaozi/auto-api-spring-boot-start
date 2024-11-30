@@ -73,10 +73,7 @@ public class ApiInstanceNodeServiceImpl implements ApiInstanceNodeService {
                     List<ExecParamOut> paramOutList = execNodeById.getParamOutList();
                     JSONObject jsonObject = new JSONObject();
                     for (ExecParamOut execParamOut : paramOutList) {
-                        Boolean returnValue = execParamOut.getReturnValue();
-                        if (returnValue) {
-                            jsonObject.put(execParamOut.getParamCode(), execParamOut.getDateValue());
-                        }
+                        jsonObject.put(execParamOut.getParamCode(), execParamOut.getDateValue());
                     }
                     String result = jsonObject.toJSONString();
                     update.setExeStatus(1);
