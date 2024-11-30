@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 
+import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.CompareTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.QlValueTypeEnum;
 import lombok.Data;
@@ -12,4 +13,5 @@ public class EntityComputer {
     private String value;
     private QlValueTypeEnum valueType;
     private ComputerTypeEnum computerType;
+    private CompareTypeEnum compareType;
 }

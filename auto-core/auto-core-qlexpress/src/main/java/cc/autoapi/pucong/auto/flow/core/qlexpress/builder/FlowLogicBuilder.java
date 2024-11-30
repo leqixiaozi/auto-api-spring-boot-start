@@ -2,10 +2,8 @@ package cc.autoapi.pucong.auto.flow.core.qlexpress.builder;
 
 import cc.autoapi.pucong.auto.flow.core.qlexpress.entity.EntityBase;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.entity.EntityValueNode;
-import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.CompareTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.NodeTypeEnum;
-import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.QlValueTypeEnum;
-import cc.autoapi.pucong.auto.flow.core.qlexpress.exception.FlowPressException;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -25,47 +23,47 @@ public class FlowLogicBuilder {
         return flowLogicBuilder;
     }
 
-    public EntityValueNode choiceParams(QlValueTypeEnum qlValueType, ComputerTypeEnum computerType, String value) {
+    /**
+     * 选择输入参数
+     *
+     * @param value
+     * @return
+     */
+    public EntityValueNode choiceParams(String value) {
         EntityValueNode valueNode = new EntityValueNode();
         valueNode.setNodeType(NodeTypeEnum.变量);
-        switch (qlValueType) {
-            case 输入值:
-                valueNode.addComputerInput(value);
-                break;
-            case 选择常量:
-                valueNode.addChoiceGlobal(value);
-                break;
-            case 选择输入参数:
-                valueNode.addChoiceParam(value);
-                break;
-            case 操作符:
-                valueNode.addOperation(computerType);
-                break;
-        }
+        valueNode.addChoiceParam(value);
         return valueNode;
     }
 
-    public EntityValueNode choiceParams(QlValueTypeEnum qlValueType, String value) {
+    /**
+     * 选择全局参数
+     *
+     * @param value
+     * @return
+     */
+    public EntityValueNode choiceGlobal(String value) {
         EntityValueNode valueNode = new EntityValueNode();
         valueNode.setNodeType(NodeTypeEnum.变量);
-        switch (qlValueType) {
-            case 输入值:
-                valueNode.addComputerInput(value);
-                break;
-            case 选择常量:
-                valueNode.addChoiceGlobal(value);
-                break;
-            case 选择输入参数:
-                valueNode.addChoiceParam(value);
-                break;
-            default:
-                throw new FlowPressException("逻辑设置错误！操作类型只能是输入值、选择常量、选择输入参数");
-        }
+        valueNode.addChoiceGlobal(value);
+        return valueNode;
+    }
+
+    /**
+     * 输入静态值
+     *
+     * @param value
+     * @return
+     */
+    public EntityValueNode inputValue(String value) {
+        EntityValueNode valueNode = new EntityValueNode();
+        valueNode.setNodeType(NodeTypeEnum.变量);
+        valueNode.addComputerInput(value);
         return valueNode;
     }
 
     public static void main(String[] args) {
         FlowLogicBuilder start = FlowLogicBuilder.start();
-        start.choiceParams(QlValueTypeEnum.输入值, "12");
+        start.choiceParams("12").addCompare(CompareTypeEnum.EQ).addChoiceGlobal("qwasdadrq");
     }
 }

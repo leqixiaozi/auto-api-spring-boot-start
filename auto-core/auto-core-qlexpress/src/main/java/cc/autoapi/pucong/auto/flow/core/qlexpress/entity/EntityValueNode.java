@@ -1,5 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.entity;
 
+import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.CompareTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.ComputerTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.NodeTypeEnum;
 import cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf.QlValueTypeEnum;
@@ -43,6 +44,13 @@ public class EntityValueNode extends EntityBase {
         computerNodeList.add(computer);
     }
 
+    public void addComputer(QlValueTypeEnum qlValueType, CompareTypeEnum compareType) {
+        EntityComputer computer = new EntityComputer();
+        computer.setValueType(qlValueType);
+        computer.setCompareType(compareType);
+        computerNodeList.add(computer);
+    }
+
     public EntityValueNode addComputerInput(String value) {
         addComputer(QlValueTypeEnum.输入值, value);
         return this;
@@ -60,6 +68,11 @@ public class EntityValueNode extends EntityBase {
 
     public EntityValueNode addOperation(ComputerTypeEnum computerType) {
         addComputer(QlValueTypeEnum.操作符, computerType);
+        return this;
+    }
+
+    public EntityValueNode addCompare(CompareTypeEnum compareType) {
+        addComputer(QlValueTypeEnum.比较符, compareType);
         return this;
     }
 }
