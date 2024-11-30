@@ -40,6 +40,12 @@ public class NodeInfoController extends AutoFlowBaseController implements AutoFl
         return Res.ok(nodeInfoDto);
     }
 
+    @GetMapping("/getNodeSvgByCode/{code}")
+    public Res<String> getNodeSvgByCode(@PathVariable("code") String code) {
+        String svg = nodeInfoManager.getNodeSvgByCode(code);
+        return Res.ok(svg);
+    }
+
     @PostMapping("/javaExeTest")
     public Res<NodeExeTestVo> javaExeTest(@Validated @RequestBody NodeExeTestDto dto) {
         NodeExeTestVo i = nodeInfoManager.javaExeTest(dto);

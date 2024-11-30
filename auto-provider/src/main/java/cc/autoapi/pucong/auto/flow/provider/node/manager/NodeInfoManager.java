@@ -1,27 +1,27 @@
 package cc.autoapi.pucong.auto.flow.provider.node.manager;
 
 
-import cc.autoapi.pucong.auto.flow.provider.node.entity.dto.*;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum.DataTypeEnum;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.AbstractTask;
+import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.TaskFactory;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.DataValueUtils;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.utils.JythonUtils;
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import cc.autoapi.pucong.auto.flow.core.root.selfenum.CommonBoolenEnum;
 import cc.autoapi.pucong.auto.flow.core.root.utils.UUID;
-import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.persistence.po.node.NodeInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.po.sys.GroupInfoPo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.node.NodeInfoService;
+import cc.autoapi.pucong.auto.flow.persistence.utils.UserRequest;
 import cc.autoapi.pucong.auto.flow.provider.group.service.GroupInfoService;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.NodeInfoConvert;
-
+import cc.autoapi.pucong.auto.flow.provider.node.entity.dto.*;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.qo.NodeInfoQo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeInfoDetailVo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsJsTestVo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeParamsTestVo;
 import cc.autoapi.pucong.auto.flow.provider.node.entity.vo.NodeTreeVo;
-import javax.annotation.Resource;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.python.core.PyObject;
@@ -30,6 +30,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -230,5 +231,14 @@ public class NodeInfoManager {
         nodeInfoUpdate.setNodeScript(dto.getNodeScript());
         Boolean i = nodeInfoService.updateById(nodeInfoUpdate);
         return i;
+    }
+
+    public String getNodeSvgByCode(String code) {
+        // 先从系统拿
+        AbstractTask task = TaskFactory.getTask(code);
+        if (task != null) {
+            return task.getTaskSvgIcon();
+        }
+        return "";
     }
 }
