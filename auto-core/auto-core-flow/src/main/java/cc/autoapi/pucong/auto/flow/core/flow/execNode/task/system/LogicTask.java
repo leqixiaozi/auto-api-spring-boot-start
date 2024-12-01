@@ -25,7 +25,10 @@ public class LogicTask extends AbstractTask {
     @Override
     public void run() {
         ExecNode execNode = getExecNode();
+        // 执行逻辑表达式
 
+        // 设置输出信息
+        
     }
 
     @Override
