@@ -1,8 +1,6 @@
 package cc.autoapi.pucong.auto.flow.provider.api.manager;
 
 
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.api.ApiHandlerMsgDto;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.entity.task.ApiExecResult;
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.eventBus.ISubscriberAbstract;
@@ -15,9 +13,14 @@ import cc.autoapi.pucong.auto.flow.persistence.po.log.ApiInstancePo;
 import cc.autoapi.pucong.auto.flow.persistence.repository.api.ApiInfoService;
 import cc.autoapi.pucong.auto.flow.persistence.repository.log.ApiInstanceService;
 import cc.autoapi.pucong.auto.flow.provider.log.manager.LogManager;
-import javax.annotation.Resource;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONWriter;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +31,7 @@ import java.util.Map;
  * @create: 2024-10-08 10:02
  **/
 @Service
+@Slf4j
 public class ApiHandler extends ISubscriberAbstract<ApiHandlerMsgDto> {
 
 
@@ -47,6 +51,7 @@ public class ApiHandler extends ISubscriberAbstract<ApiHandlerMsgDto> {
 
     @Override
     public void receiveMessage(ApiHandlerMsgDto message) {
+        log.debug("api日志打印：" + JSON.toJSONString(message, JSONWriter.Feature.PrettyFormat));
         String instanceId = message.getInstanceId();
         String apiId = message.getApiId();
         RunStatusEnum runStatusEnum = message.getRunStatus();

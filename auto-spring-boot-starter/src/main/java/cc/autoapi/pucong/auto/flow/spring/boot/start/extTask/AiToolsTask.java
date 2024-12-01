@@ -162,7 +162,7 @@ public class AiToolsTask extends AbstractExtendTask {
                         execParamIn.setDateValue(DataValueUtils.transDataType(paramCode, dateType, dateValue));
                     }
                     nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.start(apiId, instanceId, execNode1.getUuid(), execNode1.getInstanceNodeId()));
-                    printSelfInLog(instanceId, execNode1.getUuid(), paramInList);
+                    printSelfInLog(execNode1.getUuid(), execNode1.getInstanceNodeId(), paramInList);
                     // 执行
                     try {
                         task.run();
@@ -185,7 +185,7 @@ public class AiToolsTask extends AbstractExtendTask {
                         String paramCode = execParamOut.getParamCode();
                         result.put(paramCode, dataValue);
                     }
-                    printSelfOutLog(instanceId, execNode1.getUuid(), paramOutList);
+                    printSelfOutLog(execNode1.getUuid(), execNode1.getInstanceNodeId(), paramOutList);
                 }
             }
         }

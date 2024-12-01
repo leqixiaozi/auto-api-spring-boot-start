@@ -21,7 +21,10 @@ public class AutoFlowException extends RuntimeException {
     }
 
     private static String getBusinessExceptionMessage(String code, String... args) {
-        return code + "," + String.join(",", args);
+        if (args != null) {
+            return code + "," + String.join(",", args);
+        }
+        return code;
     }
 
     public String getCode() {

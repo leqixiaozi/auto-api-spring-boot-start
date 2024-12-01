@@ -21,7 +21,10 @@ public class FlowPressException extends RuntimeException {
     }
 
     private static String getBusinessExceptionMessage(String code, String... args) {
-        return "code:" + code + ",args:" + args;
+        if (args != null) {
+            return code + "," + String.join(",", args);
+        }
+        return code;
     }
 
     public String getCode() {

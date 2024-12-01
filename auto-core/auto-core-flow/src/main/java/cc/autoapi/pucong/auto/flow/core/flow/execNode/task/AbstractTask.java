@@ -282,8 +282,7 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
                 // 通知执行下一节点
                 if (finish) {
                     // 通知执行
-                    NodeHandlerMsgDto nodeHandlerMsgDto = new NodeHandlerMsgDto(apiId, instanceId, nextId, !runNodeIdList.contains(nextId));
-                    nodeExecPublish.publicMessageByAsync(nodeHandlerMsgDto);
+                    nodeExecPublish.publicMessageByAsync(new NodeHandlerMsgDto(apiId, instanceId, nextId, !runNodeIdList.contains(nextId)));
                 }
             }
         }
