@@ -201,7 +201,7 @@ public class AiToolsTask extends AbstractExtendTask {
             jsonObject.put("值", execParamIn.getDateValue());
             jsonObject.put("是否必填", execParamIn.getNeedValue() ? "必填" : "选填");
             // 参数类型 0静态值 1前置接口返回值 2全局参数
-            jsonObject.put("参数类型 0静态值 1前置接口返回值 2全局参数", execParamIn.getParamDataType());
+            jsonObject.put("参数类型", getParamDataType(execParamIn.getParamDataType()));
             jsonObject.put("参数位置", execParamIn.getParamPosition() == null ? null : execParamIn.getParamPosition().name());
             jsonObject.put("数据类型", execParamIn.getDateType().getName());
             mess.add(jsonObject);
@@ -214,6 +214,23 @@ public class AiToolsTask extends AbstractExtendTask {
         String jsonString = jsonObject.toJSONString(JSONWriter.Feature.PrettyFormat);
         ProcessExecLogPublish nodeLogPublish = DataBus.getNodeLogPublish();
         nodeLogPublish.publicMessageByAsync(LogNodeHandlerMsgDto.log(apiId, instanceId, nodeId, instanceNodeId, LogLevelTypeEnum.INFO, jsonString));
+    }
+
+    /**
+     * 参数类型 0静态值 1前置接口返回值 2全局参数
+     *
+     * @param paramDataType
+     * @return
+     */
+    private String getParamDataType(Integer paramDataType) {
+        if (paramDataType == 0) {
+            return "静态值";
+        } else if (paramDataType == 1) {
+            return "前置接口返回值";
+        } else if (paramDataType == 2) {
+            return "全局参数";
+        }
+        return null;
     }
 
     private void printSelfOutLog(String nodeId, String instanceNodeId, List<ExecParamOut> paramOutList) {
