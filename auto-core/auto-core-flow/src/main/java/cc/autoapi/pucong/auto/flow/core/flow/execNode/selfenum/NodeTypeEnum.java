@@ -1,7 +1,6 @@
 package cc.autoapi.pucong.auto.flow.core.flow.execNode.selfenum;
 
 import cc.autoapi.pucong.auto.flow.core.flow.execNode.task.system.*;
-
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -19,7 +18,8 @@ public enum NodeTypeEnum {
     JAVA_SCRIPT("javaScript", JavaScriptTask.class),
     JS_SCRIPT("jsScript", JsScriptTask.class),
     PYTHON_SCRIPT("pythonScript", PythonScriptTask.class),
-    PROCESS("process", ProcessTask.class);
+    PROCESS("process", ProcessTask.class),
+    LOGIC("logic", LogicTask.class);
 
     private String key;
     private Class taskClass;

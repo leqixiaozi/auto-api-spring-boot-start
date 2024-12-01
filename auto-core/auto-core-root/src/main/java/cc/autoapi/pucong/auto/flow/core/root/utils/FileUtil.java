@@ -2,13 +2,13 @@ package cc.autoapi.pucong.auto.flow.core.root.utils;
 
 import cc.autoapi.pucong.auto.flow.core.root.exception.AutoFlowException;
 import com.alibaba.fastjson2.JSONObject;
-
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
+import com.alibaba.fastjson2.JSONWriter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.ServletOutputStream;
+import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -201,7 +201,7 @@ public class FileUtil {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             file.createNewFile();
             // 使用 try-with-resources 语句确保资源在使用后自动关闭
-            writer.write(jo.toJSONString());
+            writer.write(jo.toJSONString(JSONWriter.Feature.PrettyFormat));
         } catch (IOException e) {
             log.error("写入文件失败", e);
             throw new AutoFlowException("写入文件失败");
