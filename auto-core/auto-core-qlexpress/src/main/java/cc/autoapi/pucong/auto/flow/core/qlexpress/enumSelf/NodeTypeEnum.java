@@ -1,7 +1,7 @@
 package cc.autoapi.pucong.auto.flow.core.qlexpress.enumSelf;
 
 public enum NodeTypeEnum {
-    变量("value", "选择的变量"),
+    变量("variable", "选择的变量"),
     比较符("compare", "比较符号"),
     变量赋值("setValue", "变量赋值"),
 
