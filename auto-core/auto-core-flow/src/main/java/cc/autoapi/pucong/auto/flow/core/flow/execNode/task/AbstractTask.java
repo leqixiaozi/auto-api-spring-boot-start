@@ -300,7 +300,9 @@ public abstract class AbstractTask implements InterfaceTask<Boolean> {
      * @return
      */
     private String getParamDataType(Integer paramDataType) {
-        if (paramDataType == 0) {
+        if (paramDataType == null) {
+            return null;
+        } else if (paramDataType == 0) {
             return "静态值";
         } else if (paramDataType == 1) {
             return "前置接口返回值";
